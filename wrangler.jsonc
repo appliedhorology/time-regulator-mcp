@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "time-regulator-mcp",
+  "main": "build/worker/shim.mjs",
+  "compatibility_date": "2026-08-01",
+  "build": {
+    "command": "cargo install -q worker-build && worker-build --release"
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+  // Custom domains (mcp.appliedhorology.com, api.appliedhorology.com) are
+  // added at launch. Until then this deploys to workers.dev only.
+}

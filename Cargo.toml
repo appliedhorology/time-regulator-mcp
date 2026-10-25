@@ -1,0 +1,23 @@
+[workspace]
+members = [".", "core"]
+resolver = "2"
+
+[package]
+name = "time-regulator-mcp"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Time you can audit, for AI agents. MCP server for current time and timezone conversion."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+trm-core = { path = "core" }
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+worker = "0.8.7"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

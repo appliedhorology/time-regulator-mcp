@@ -1,0 +1,22 @@
+[package]
+name = "trm-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = "1"
+base64 = "0.22"
+
+[[bin]]
+name = "engine_eval"
+path = "src/bin/engine_eval.rs"
+
+[[test]]
+name = "dst"
+path = "../tests/dst.rs"
+
+[[test]]
+name = "mcp"
+path = "../tests/mcp.rs"
