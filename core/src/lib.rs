@@ -29,15 +29,21 @@ pub fn tzdata_version() -> &'static str {
 pub struct ToolError {
     pub code: &'static str,
     pub message: String,
+    /// One or two plain sentences for a human or model reader.
+    pub summary: Option<String>,
     pub details: Value,
 }
 
 impl ToolError {
     fn new(code: &'static str, message: impl Into<String>) -> Self {
-        Self { code, message: message.into(), details: Value::Null }
+        Self { code, message: message.into(), summary: None, details: Value::Null }
     }
     fn with(mut self, details: Value) -> Self {
         self.details = details;
+        self
+    }
+    fn summarized(mut self, summary: String) -> Self {
+        self.summary = Some(summary);
         self
     }
 }
@@ -101,6 +107,13 @@ fn parse_tz(field: &str, s: &str) -> Result<Zone, ToolError> {
     })
 }
 
+/// Wall time from the parsed input (never the raw user text), for sentences.
+fn wall_label(wall: DateTime) -> String {
+    let w = fmt_civil(wall);
+    let w = w.strip_suffix(".000").unwrap_or(&w);
+    format!("{} {}", w.get(11..).unwrap_or(w), w.get(..10).unwrap_or(""))
+}
+
 fn local_view(zone: &Zone, ts: Timestamp) -> Value {
     let info = zone.tz.to_offset_info(ts);
     let local = zone.tz.to_datetime(ts);
@@ -117,6 +130,32 @@ fn local_view(zone: &Zone, ts: Timestamp) -> Value {
         "abbreviation": info.abbreviation(),
         "is_dst": info.dst().is_dst(),
     })
+}
+
+/// A candidate instant for an ambiguous or nonexistent wall time. `read_with_offset`
+/// and `read_with_abbreviation` are the ones used to read the wall time into this
+/// instant, taken from the zone's rules at `read_with`. For an overlap that is the
+/// instant itself. For a gap it is the instant on the other side of the jump.
+fn candidate(zone: &Zone, instant: Timestamp, read_with: Timestamp) -> Value {
+    let info = zone.tz.to_offset_info(read_with);
+    json!({
+        "instant": fmt_utc(instant),
+        "read_with_offset": fmt_offset(info.offset().seconds()),
+        "read_with_abbreviation": info.abbreviation(),
+    })
+}
+
+/// "06:30Z on 2026-03-08 (read with EDT, -04:00)" style label for the summary sentence.
+fn label(c: &Value) -> String {
+    let t = c["instant"].as_str().unwrap_or("");
+    let hhmm = t.get(11..16).unwrap_or(t);
+    format!(
+        "{}Z on {} (read with {}, {})",
+        hhmm,
+        t.get(..10).unwrap_or(""),
+        c["read_with_abbreviation"].as_str().unwrap_or(""),
+        c["read_with_offset"].as_str().unwrap_or("")
+    )
 }
 
 fn check_year(year: i16) -> Result<(), ToolError> {
@@ -300,11 +339,17 @@ pub fn convert(
                     );
                     match disambiguation {
                         Disambiguation::Reject => {
+                            let (e, l) = (candidate(&from, first, first), candidate(&from, second, second));
+                            let summary = format!(
+                                "{} happens twice in {} because clocks go back. The earlier instant is {}; the later is {}. Set disambiguation to earlier or later.",
+                                wall_label(wall), from.name, label(&e), label(&l)
+                            );
                             return Err(ToolError::new(
                                 "ambiguous_local_time",
                                 format!("{msg} Set disambiguation to earlier or later."),
                             )
-                            .with(json!({ "earlier": fmt_utc(first), "later": fmt_utc(second) })))
+                            .summarized(summary)
+                            .with(json!({ "earlier": e, "later": l })))
                         }
                         Disambiguation::Earlier => (first, "ambiguous_earlier", format!("{msg} Chose the earlier instant (offset {fo}).")),
                         Disambiguation::Later => (second, "ambiguous_later", format!("{msg} Chose the later instant (offset {so}).")),
@@ -319,11 +364,19 @@ pub fn convert(
                     );
                     match disambiguation {
                         Disambiguation::Reject => {
+                            // The earlier instant reads the wall time with the post-jump offset
+                            // (the zone's state at `second`), the later one with the pre-jump offset.
+                            let (e, l) = (candidate(&from, first, second), candidate(&from, second, first));
+                            let summary = format!(
+                                "{} does not exist in {} because clocks jump forward. Read with the new offset it is {}; read with the old offset it is {}. Set disambiguation to earlier or later, or pick another time.",
+                                wall_label(wall), from.name, label(&e), label(&l)
+                            );
                             return Err(ToolError::new(
                                 "nonexistent_local_time",
                                 format!("{msg} Set disambiguation to earlier or later, or pick a different time."),
                             )
-                            .with(json!({ "earlier": fmt_utc(first), "later": fmt_utc(second) })))
+                            .summarized(summary)
+                            .with(json!({ "earlier": e, "later": l })))
                         }
                         // The earlier instant reads the wall time with the offset in force after the jump,
                         // which is the offset at the later instant.

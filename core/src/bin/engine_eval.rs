@@ -28,7 +28,7 @@ fn main() {
         };
         let v = match result {
             Ok(v) => v,
-            Err(e) => json!({ "error": { "code": e.code, "details": e.details } }),
+            Err(e) => json!({ "error": { "code": e.code, "summary": e.summary, "details": e.details } }),
         };
         writeln!(out, "{v}").unwrap();
         out.flush().unwrap(); // the driver reads line by line

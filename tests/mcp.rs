@@ -52,6 +52,18 @@ fn discover() {
 }
 
 #[test]
+fn convert_description_says_earlier_and_later_are_instants() {
+    let (_, b) = modern("tools/list", None, json!({}));
+    let tools = b.unwrap()["result"]["tools"].clone();
+    let convert = tools.as_array().unwrap().iter().find(|t| t["name"] == "convert").unwrap();
+    let desc = convert["description"].as_str().unwrap();
+    assert!(desc.contains("`earlier` and `later` are instants"), "{desc}");
+    assert!(desc.contains("read_with_offset") && desc.contains("read_with_abbreviation"), "{desc}");
+    let d = convert["inputSchema"]["properties"]["disambiguation"]["description"].as_str().unwrap();
+    assert!(d.contains("by UTC time"), "{d}");
+}
+
+#[test]
 fn tools_list_has_two_tools() {
     let (s, b) = modern("tools/list", None, json!({}));
     assert_eq!(s, 200);
@@ -82,6 +94,8 @@ fn tool_error_is_a_tool_result_with_context() {
     let r = &b.unwrap()["result"];
     assert_eq!(r["isError"], true);
     assert_eq!(r["structuredContent"]["error"]["code"], "nonexistent_local_time");
+    assert!(r["structuredContent"]["error"]["summary"].as_str().unwrap().contains("does not exist"));
+    assert_eq!(r["structuredContent"]["error"]["details"]["earlier"]["read_with_abbreviation"], "EDT");
     assert_eq!(r["structuredContent"]["clock_source"], "cloudflare-host");
 }
 

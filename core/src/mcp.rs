@@ -233,14 +233,14 @@ fn tool_definitions() -> Value {
         {
             "name": "convert",
             "title": "Convert time between timezones",
-            "description": "Convert a time from one IANA timezone to another with correct DST. A wall time that does not exist (DST gap) or happens twice (DST overlap) is rejected with both candidate instants unless `disambiguation` is set.",
+            "description": "Convert a time from one IANA timezone to another with correct DST. A wall time that does not exist (DST gap) or happens twice (DST overlap) is rejected with both candidate instants, unless `disambiguation` is set. Each candidate gives `read_with_offset` and `read_with_abbreviation`, the offset used to read the wall time into that instant. `earlier` and `later` are instants on the UTC timeline, not wall-clock readings.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "time": { "type": "string", "description": "ISO 8601 date and time. Without an offset (2026-03-08T02:30:00) it is wall time in from_tz. With an offset or Z it must match from_tz at that instant.", "maxLength": 64 },
                     "from_tz": { "type": "string", "description": "IANA timezone of the input time.", "maxLength": 64 },
                     "to_tz": { "type": "string", "description": "IANA timezone to convert to.", "maxLength": 64 },
-                    "disambiguation": { "type": "string", "enum": ["reject", "earlier", "later"], "description": "How to resolve a DST gap or overlap. `reject` (default) returns an error. `earlier` and `later` pick the earlier or later of the two candidate instants." }
+                    "disambiguation": { "type": "string", "enum": ["reject", "earlier", "later"], "description": "How to resolve a DST gap or overlap. `reject` (default) returns an error. `earlier` and `later` pick the earlier or later of the two candidate instants (by UTC time, not by wall clock)." }
                 },
                 "required": ["time", "from_tz", "to_tz"],
                 "additionalProperties": false
@@ -256,6 +256,7 @@ fn str_arg<'a>(args: &'a Map<String, Value>, key: &str) -> Result<&'a str, ToolE
         _ => Err(ToolError {
             code: "invalid_argument",
             message: format!("Argument '{key}' is required and must be a string."),
+            summary: None,
             details: Value::Null,
         }),
     }
@@ -274,6 +275,7 @@ fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Val
                 Some(_) => return Err(ToolError {
                     code: "invalid_argument",
                     message: "disambiguation must be one of: reject, earlier, later.".into(),
+                    summary: None,
                     details: Value::Null,
                 }),
             };
@@ -285,6 +287,9 @@ fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Val
         Ok(v) => tool_result(v, false),
         Err(e) => {
             let mut err = json!({ "code": e.code, "message": e.message });
+            if let Some(summary) = e.summary {
+                err["summary"] = json!(summary);
+            }
             if !e.details.is_null() {
                 err["details"] = e.details;
             }

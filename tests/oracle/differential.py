@@ -143,6 +143,26 @@ def expect_now(name, z, ts):
     return v
 
 
+def cand(inst: datetime, read: datetime) -> dict:
+    """A candidate instant plus the offset and abbreviation used to read the
+    wall time into it. `read` is the fold=0 or fold=1 reading of the wall time."""
+    return {"instant": fmt_utc(inst),
+            "read_with_offset": fmt_off(read.utcoffset()),
+            "read_with_abbreviation": read.tzname()}
+
+
+def label(c: dict) -> str:
+    t = c["instant"]
+    return f"{t[11:16]}Z on {t[:10]} (read with {c['read_with_abbreviation']}, {c['read_with_offset']})"
+
+
+def wall_label(naive: datetime) -> str:
+    w = naive.strftime("%H:%M:%S")
+    if naive.microsecond:
+        w += f".{naive.microsecond // 1000:03}"
+    return f"{w} {naive.strftime('%Y-%m-%d')}"
+
+
 def expect_convert(name, z, to_name, to_z, naive: datetime, d: str):
     """Returns the expected engine answer for a wall time, or an error stub."""
     d0 = naive.replace(tzinfo=z, fold=0)
@@ -156,8 +176,13 @@ def expect_convert(name, z, to_name, to_z, naive: datetime, d: str):
         early, late = min(u0, u1), max(u0, u1)
         if d == "reject":
             code = "ambiguous_local_time" if kind == "overlap" else "nonexistent_local_time"
-            return {"error": {"code": code,
-                              "details": {"earlier": fmt_utc(early), "later": fmt_utc(late)}}}, kind
+            # Each candidate carries the offset/abbreviation of the reading that produced it.
+            reads = {u0: d0, u1: d1}
+            e, l = cand(early, reads[early]), cand(late, reads[late])
+            parts = [wall_label(naive), name, label(e), label(l),
+                     "happens twice" if kind == "overlap" else "does not exist"]
+            return {"error": {"code": code, "details": {"earlier": e, "later": l}},
+                    "_summary_parts": parts}, kind
         inst = early if d == "earlier" else late
     res = {
         "utc": fmt_utc(inst),
@@ -282,7 +307,16 @@ def run_zone_group(args):
                     stats["gap" if exp["error"]["code"].startswith("nonexistent") else "overlap"] += 1
                 elif exp["resolution"] == "unique":
                     stats["unique"] += 1
+            parts = exp.pop("_summary_parts", None)
             d = compare(q, exp, got)
+            if parts is not None:
+                summary = got.get("error", {}).get("summary")
+                if not isinstance(summary, str):
+                    d.append((".error.summary", "<string>", summary))
+                else:
+                    for part in parts:
+                        if part not in summary:
+                            d.append((".error.summary", f"contains {part!r}", summary))
             if d:
                 mismatches.append({"query": q, "diffs": d[:4]})
         writer.join()

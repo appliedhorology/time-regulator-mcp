@@ -25,8 +25,49 @@ fn utc(v: &Value) -> &str {
 fn new_york_spring_forward_gap_is_rejected_with_candidates() {
     let e = conv("2026-03-08T02:30:00", "America/New_York", "UTC", D::Reject).unwrap_err();
     assert_eq!(e.code, "nonexistent_local_time");
-    assert_eq!(e.details["earlier"], "2026-03-08T06:30:00.000Z");
-    assert_eq!(e.details["later"], "2026-03-08T07:30:00.000Z");
+    assert_eq!(e.details["earlier"]["instant"], "2026-03-08T06:30:00.000Z");
+    assert_eq!(e.details["later"]["instant"], "2026-03-08T07:30:00.000Z");
+}
+
+#[test]
+fn gap_candidates_carry_the_offset_used_to_read_the_wall_time() {
+    // 02:30 read as EDT (-04:00) is 06:30Z; read as EST (-05:00) is 07:30Z.
+    let e = conv("2026-03-08T02:30:00", "America/New_York", "UTC", D::Reject).unwrap_err();
+    assert_eq!(
+        e.details["earlier"],
+        serde_json::json!({"instant": "2026-03-08T06:30:00.000Z", "read_with_offset": "-04:00", "read_with_abbreviation": "EDT"})
+    );
+    assert_eq!(
+        e.details["later"],
+        serde_json::json!({"instant": "2026-03-08T07:30:00.000Z", "read_with_offset": "-05:00", "read_with_abbreviation": "EST"})
+    );
+    let s = e.summary.unwrap();
+    assert!(s.contains("02:30:00 2026-03-08") && s.contains("does not exist in America/New_York"), "{s}");
+    assert!(s.contains("06:30Z on 2026-03-08 (read with EDT, -04:00)") && s.contains("07:30Z on 2026-03-08 (read with EST, -05:00)"), "{s}");
+}
+
+#[test]
+fn overlap_candidates_carry_offset_and_abbreviation() {
+    let e = conv("2026-11-01T01:30:00", "America/New_York", "UTC", D::Reject).unwrap_err();
+    assert_eq!(
+        e.details["earlier"],
+        serde_json::json!({"instant": "2026-11-01T05:30:00.000Z", "read_with_offset": "-04:00", "read_with_abbreviation": "EDT"})
+    );
+    assert_eq!(
+        e.details["later"],
+        serde_json::json!({"instant": "2026-11-01T06:30:00.000Z", "read_with_offset": "-05:00", "read_with_abbreviation": "EST"})
+    );
+    let s = e.summary.unwrap();
+    assert!(s.contains("happens twice in America/New_York"), "{s}");
+    assert!(s.contains("05:30Z on 2026-11-01 (read with EDT, -04:00)") && s.contains("06:30Z on 2026-11-01 (read with EST, -05:00)"), "{s}");
+}
+
+#[test]
+fn error_summary_never_echoes_raw_input() {
+    // Time text is rebuilt from the parsed value, so only digits can reach the summary.
+    let e = conv("2026-03-08 02:30:00", "America/New_York", "UTC", D::Reject).unwrap_err();
+    assert!(e.summary.unwrap().starts_with("02:30:00 2026-03-08"));
+    assert!(conv("2026-03-08T02:30:00", "UTC", "UTC", D::Reject).is_ok(), "no summary on success");
 }
 
 #[test]
@@ -76,8 +117,8 @@ fn lord_howe_thirty_minute_gap() {
     let r = conv("2026-10-04T02:30:00", "Australia/Lord_Howe", "UTC", D::Reject).unwrap();
     assert_eq!(r["from"]["utc_offset"], "+11:00");
     let e = conv("2026-10-04T02:15:00", "Australia/Lord_Howe", "UTC", D::Reject).unwrap_err();
-    let a: Timestamp = e.details["earlier"].as_str().unwrap().parse().unwrap();
-    let b: Timestamp = e.details["later"].as_str().unwrap().parse().unwrap();
+    let a: Timestamp = e.details["earlier"]["instant"].as_str().unwrap().parse().unwrap();
+    let b: Timestamp = e.details["later"]["instant"].as_str().unwrap().parse().unwrap();
     assert_eq!(b.duration_since(a), SignedDuration::from_mins(30));
 }
 
@@ -86,8 +127,8 @@ fn samoa_skipped_whole_day() {
     // Pacific/Apia skipped 2011-12-30 entirely.
     let e = conv("2011-12-30T12:00:00", "Pacific/Apia", "UTC", D::Reject).unwrap_err();
     assert_eq!(e.code, "nonexistent_local_time");
-    let a: Timestamp = e.details["earlier"].as_str().unwrap().parse().unwrap();
-    let b: Timestamp = e.details["later"].as_str().unwrap().parse().unwrap();
+    let a: Timestamp = e.details["earlier"]["instant"].as_str().unwrap().parse().unwrap();
+    let b: Timestamp = e.details["later"]["instant"].as_str().unwrap().parse().unwrap();
     assert_eq!(b.duration_since(a), SignedDuration::from_hours(24));
     let r = conv("2011-12-31T12:00:00", "Pacific/Apia", "UTC", D::Reject).unwrap();
     assert_eq!(r["from"]["utc_offset"], "+14:00");
@@ -99,8 +140,8 @@ fn samoa_skipped_whole_day() {
 fn new_york_fall_back_overlap() {
     let e = conv("2026-11-01T01:30:00", "America/New_York", "UTC", D::Reject).unwrap_err();
     assert_eq!(e.code, "ambiguous_local_time");
-    assert_eq!(e.details["earlier"], "2026-11-01T05:30:00.000Z");
-    assert_eq!(e.details["later"], "2026-11-01T06:30:00.000Z");
+    assert_eq!(e.details["earlier"]["instant"], "2026-11-01T05:30:00.000Z");
+    assert_eq!(e.details["later"]["instant"], "2026-11-01T06:30:00.000Z");
 
     let r = conv("2026-11-01T01:30:00", "America/New_York", "UTC", D::Earlier).unwrap();
     assert_eq!(r["from"]["local_time"], "2026-11-01T01:30:00-04:00");
@@ -138,8 +179,8 @@ fn sydney_fall_back_overlap() {
 fn lord_howe_thirty_minute_overlap() {
     let e = conv("2026-04-05T01:45:00", "Australia/Lord_Howe", "UTC", D::Reject).unwrap_err();
     assert_eq!(e.code, "ambiguous_local_time");
-    let a: Timestamp = e.details["earlier"].as_str().unwrap().parse().unwrap();
-    let b: Timestamp = e.details["later"].as_str().unwrap().parse().unwrap();
+    let a: Timestamp = e.details["earlier"]["instant"].as_str().unwrap().parse().unwrap();
+    let b: Timestamp = e.details["later"]["instant"].as_str().unwrap().parse().unwrap();
     assert_eq!(b.duration_since(a), SignedDuration::from_mins(30));
 }
 
