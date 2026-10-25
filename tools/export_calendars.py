@@ -63,6 +63,8 @@ EXCHANGES = {
     "XMIL": ("XMIL", "Euronext Milan", ["MILAN"]),
     "XOSL": ("XOSL", "Euronext Oslo", ["OSLO"]),
     "XLON": ("XLON", "London Stock Exchange", ["LSE"]),
+    # XFRA (Frankfurt floor) has the identical calendar in exchange_calendars and is not exported.
+    "XETR": ("XETR", "Xetra", ["XETRA"]),
 }
 # Euronext began trading in September 2000, so its venues are covered from 2001.
 # Earlier years would be the separate national bourses (Paris Bourse, Amsterdam, ...).
@@ -70,6 +72,7 @@ EXCHANGE_START_YEAR = {k: 2001 for k in ("XPAR", "XAMS", "XBRU", "XLIS", "XDUB",
 # London is covered from 2001 too: the library models one fixed 08:00-16:30 session for every
 # year, and earlier trading hours and closures are not verified.
 EXCHANGE_START_YEAR["XLON"] = 2001
+EXCHANGE_START_YEAR["XETR"] = 2001
 
 
 def ymd(d) -> int:

@@ -250,7 +250,7 @@ fn tool_definitions() -> Value {
         {
             "name": "is_business_day",
             "title": "Is it a business day",
-            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, GB (United Kingdom, England and Wales bank holidays; UK also accepted), any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE)). National holidays only; the United Kingdom uses the England and Wales list (Scotland and Northern Ireland differ and are not modeled), no other regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
+            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, GB (United Kingdom, England and Wales bank holidays; UK also accepted), any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra)). National holidays only; the United Kingdom uses the England and Wales list (Scotland and Northern Ireland differ and are not modeled), no other regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -281,11 +281,11 @@ fn tool_definitions() -> Value {
         {
             "name": "market_status",
             "title": "Market open or closed",
-            "description": "Whether an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE)) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
+            "description": "Whether an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra)) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE.", "maxLength": 16 },
+                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE, XETR, XETRA.", "maxLength": 16 },
                     "at": { "type": "string", "description": "Optional instant to check, ISO 8601 with a UTC offset (2026-11-27T15:00:00Z). Defaults to now.", "maxLength": 64 }
                 },
                 "required": ["exchange"],
@@ -296,11 +296,11 @@ fn tool_definitions() -> Value {
         {
             "name": "next_market_open",
             "title": "Next market open",
-            "description": "The next time an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE)) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
+            "description": "The next time an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra)) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE.", "maxLength": 16 },
+                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE, XETR, XETRA.", "maxLength": 16 },
                     "at": { "type": "string", "description": "Optional instant to search after, ISO 8601 with a UTC offset. Defaults to now.", "maxLength": 64 }
                 },
                 "required": ["exchange"],

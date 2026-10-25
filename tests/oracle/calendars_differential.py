@@ -45,7 +45,7 @@ COUNTRIES = "US AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL P
 # public name -> (MIC, first year covered). Euronext venues start in 2001 (Euronext began trading in 2000).
 EXCHANGES = {"NYSE": ("XNYS", 1990), "NASDAQ": ("XNAS", 1990), "XPAR": ("XPAR", 2001), "XAMS": ("XAMS", 2001),
              "XBRU": ("XBRU", 2001), "XLIS": ("XLIS", 2001), "XDUB": ("XDUB", 2001), "XMIL": ("XMIL", 2001),
-             "XOSL": ("XOSL", 2001), "XLON": ("XLON", 2001)}
+             "XOSL": ("XOSL", 2001), "XLON": ("XLON", 2001), "XETR": ("XETR", 2001)}
 N_VALUES = [-10, -1, 0, 1, 5, 22]
 DAY = dt.timedelta(days=1)
 

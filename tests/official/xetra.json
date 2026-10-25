@@ -1,0 +1,280 @@
+{
+ "calendars": {
+  "2014": {
+   "closed": [
+    "2014-01-01",
+    "2014-04-18",
+    "2014-04-21",
+    "2014-05-01",
+    "2014-10-03",
+    "2014-12-24",
+    "2014-12-25",
+    "2014-12-26",
+    "2014-12-31"
+   ],
+   "sha256": "2ff2d4b1d0f96a24b0afb74dc9422eca3cc1bb4829cc2536d2e129d9a5f7f563",
+   "url": "https://www.eurexchange.com/resource/blob/281576/967747fbc75fa120c2142e05d2e40711/data/trading-calendar-2014.pdf"
+  },
+  "2015": {
+   "closed": [
+    "2015-01-01",
+    "2015-04-03",
+    "2015-04-06",
+    "2015-05-01",
+    "2015-05-25",
+    "2015-12-24",
+    "2015-12-25",
+    "2015-12-31"
+   ],
+   "sha256": "de88e22fbe02148cd3f4f3fd1b60e91aa2a79ba06263660dea5f5754d7e9bfe9",
+   "url": "https://www.eurexchange.com/resource/blob/252786/26a3eefdbb8b939be91ec1d3d1986347/data/trading-calendar-2015.pdf"
+  },
+  "2016": {
+   "closed": [
+    "2016-01-01",
+    "2016-03-25",
+    "2016-03-28",
+    "2016-05-16",
+    "2016-10-03",
+    "2016-12-26"
+   ],
+   "sha256": "685f132fa36e9c2a64cad212d2e8a79e8587f0fa90c5f84c891a20537a21c4de",
+   "url": "https://www.eurexchange.com/resource/blob/259998/85c710e77ed5d595695f5b1d6418eac7/data/trading-calendar-2016.pdf"
+  },
+  "2017": {
+   "closed": [
+    "2017-04-14",
+    "2017-04-17",
+    "2017-05-01",
+    "2017-06-05",
+    "2017-10-03",
+    "2017-10-31",
+    "2017-12-25",
+    "2017-12-26"
+   ],
+   "sha256": "4dbfb46a4507ef84e87d2e1e6002a240951f6d4abc7cdb208c4dcae02d26c4a5",
+   "url": "https://www.eurexchange.com/resource/blob/336572/247517da046f56e5b4dae39723f29b00/data/trading-calendar-2017.pdf"
+  },
+  "2018": {
+   "closed": [
+    "2018-01-01",
+    "2018-03-30",
+    "2018-04-02",
+    "2018-05-01",
+    "2018-05-21",
+    "2018-10-03",
+    "2018-12-24",
+    "2018-12-25",
+    "2018-12-26",
+    "2018-12-31"
+   ],
+   "sha256": "6109fc3a393a3f7aa848ee681cd6182aed267c1795585001d25dd7261f52d9b2",
+   "url": "https://www.eurexchange.com/resource/blob/154430/366c1c9be4ce7cdb923bbf246db1d1bf/data/trading-calendar-2018.pdf"
+  },
+  "2019": {
+   "closed": [
+    "2019-01-01",
+    "2019-04-19",
+    "2019-04-22",
+    "2019-05-01",
+    "2019-06-10",
+    "2019-10-03",
+    "2019-12-24",
+    "2019-12-25",
+    "2019-12-26",
+    "2019-12-31"
+   ],
+   "sha256": "14297839055d795ae9aa4c8a17f0428554710ffe6af9eb0ed10aa7534b553fca",
+   "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/1406548/6de0eba301a5433abb110fa3c96a5778/data/xetra-trading-calendar-2019.pdf"
+  },
+  "2020": {
+   "closed": [
+    "2020-01-01",
+    "2020-04-10",
+    "2020-04-13",
+    "2020-05-01",
+    "2020-06-01",
+    "2020-12-24",
+    "2020-12-25",
+    "2020-12-31"
+   ],
+   "sha256": "6d7fc1b53875541344bcf589dc667739cb521273148588040210cc487d782d06",
+   "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/1665534/112856375187d3e93671aa3d731d09d3/data/xetra-trading-calendar-2020.pdf"
+  },
+  "2021": {
+   "closed": [
+    "2021-01-01",
+    "2021-04-02",
+    "2021-04-05",
+    "2021-05-24",
+    "2021-12-24",
+    "2021-12-31"
+   ],
+   "sha256": "c74c7e9bc4ed1da058b42239c23c1fccba3a8bf473ede97761cb2a24fabcc59b",
+   "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/2344982/ddbcd31a616628a7ffa09dc709467ec4/data/xetra-trading-calendar-2021.pdf"
+  },
+  "2022": {
+   "closed": [
+    "2022-04-15",
+    "2022-04-18",
+    "2022-12-26"
+   ],
+   "sha256": "d009abe3947c99b0df78d7ac276a7653d1a871c4784e95afbd2888c431f0d4ac",
+   "url": "https://www.eurexchange.com/resource/blob/2833162/2f53999770c09ce9c0bee8194c1fe60d/data/xetra-trading-calendar-2022.pdf"
+  },
+  "2023": {
+   "closed": [
+    "2023-04-07",
+    "2023-04-10",
+    "2023-05-01",
+    "2023-12-25",
+    "2023-12-26"
+   ],
+   "sha256": "33a083ba124695c5793ddecafef34e9e717683b5ed761e832ee32f1e87ad509b",
+   "url": "https://www.eurexchange.com/resource/blob/3317408/4c8fbfbfeea62fd44600f6fe3f14f84e/data/xetra-trading-calendar-2023.pdf"
+  },
+  "2024": {
+   "closed": [
+    "2024-01-01",
+    "2024-03-29",
+    "2024-04-01",
+    "2024-05-01",
+    "2024-12-24",
+    "2024-12-25",
+    "2024-12-26",
+    "2024-12-31"
+   ],
+   "sha256": "05d70c3a23ecbb701aeeaa37aa84817eb20895c7952467ff3469720c239386d9",
+   "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/3559262/98ebe1fde231df56c9f116bc766533b2/data/xetra-trading-calendar-2024.pdf"
+  },
+  "2025": {
+   "closed": [
+    "2025-01-01",
+    "2025-04-18",
+    "2025-04-21",
+    "2025-05-01",
+    "2025-12-24",
+    "2025-12-25",
+    "2025-12-26",
+    "2025-12-31"
+   ],
+   "sha256": "d6ceddde16f140c9cdcac6e57dc1c7c6cb4f62339c32b5862832578c797628a4",
+   "url": "https://cashmarket.deutsche-boerse.com/resource/blob/4302124/bc43304f7bdce4d4fe4f38eb2bd79d00/data/xetra-trading-calendar-2025.pdf"
+  },
+  "2026": {
+   "closed": [
+    "2026-01-01",
+    "2026-04-03",
+    "2026-04-06",
+    "2026-05-01",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31"
+   ],
+   "sha256": "1edfc7b737ae1f5fe93179bfa9af59223b3c9d11cc8deddd127b386fb87e44b6",
+   "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/4481276/1b643791fcb4d60bdd7f25efad3f4626/data/deutsche-boerse-trading-calendar-2026.pdf"
+  }
+ },
+ "page": {
+  "closed_by_year": {
+   "2026": [
+    "2026-01-01",
+    "2026-04-03",
+    "2026-04-06",
+    "2026-05-01",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-31"
+   ],
+   "2027": [
+    "2027-01-01",
+    "2027-03-26",
+    "2027-03-29",
+    "2027-05-01",
+    "2027-12-24",
+    "2027-12-25",
+    "2027-12-26",
+    "2027-12-31"
+   ],
+   "2028": [
+    "2028-01-01",
+    "2028-04-14",
+    "2028-04-17",
+    "2028-05-01",
+    "2028-12-24",
+    "2028-12-25",
+    "2028-12-26",
+    "2028-12-31"
+   ],
+   "2029": [
+    "2029-01-01",
+    "2029-03-30",
+    "2029-04-02",
+    "2029-05-01",
+    "2029-12-24",
+    "2029-12-25",
+    "2029-12-26",
+    "2029-12-31"
+   ],
+   "2030": [
+    "2030-01-01",
+    "2030-04-19",
+    "2030-04-22",
+    "2030-05-01",
+    "2030-12-24",
+    "2030-12-25",
+    "2030-12-26",
+    "2030-12-31"
+   ],
+   "2031": [
+    "2031-01-01",
+    "2031-04-11",
+    "2031-04-14",
+    "2031-05-01",
+    "2031-12-24",
+    "2031-12-25",
+    "2031-12-26",
+    "2031-12-31"
+   ],
+   "2032": [
+    "2032-01-01",
+    "2032-03-26",
+    "2032-03-29",
+    "2032-05-01",
+    "2032-12-24",
+    "2032-12-25",
+    "2032-12-26",
+    "2032-12-31"
+   ]
+  },
+  "regular_hours": {
+   "close": "17:30",
+   "open": "09:00"
+  },
+  "regular_trading_on_holidays_2026": [
+   [
+    "Ascension Day",
+    "14 May 2026"
+   ],
+   [
+    "Whit Monday",
+    "25 May 2026"
+   ],
+   [
+    "Corpus Christi",
+    "4 June 2026"
+   ]
+  ],
+  "sha256": "aa11b317f6705e906b58894a683c610acbf3c05ebd492534d33d0341ec458675",
+  "url": "https://cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours"
+ },
+ "retrieved": "2026-10-25",
+ "year_end": {
+  "2020-12-30": {
+   "closing_auction_call_starts": "14:00",
+   "sha256": "d3492e2da1eed24b7ccd7a63250d26b3bbf16670f3a6f51ce9455555fa982492",
+   "url": "https://eurexchange.com/resource/blob/2344902/c4b2893e5f343601983c8d84e988d1cf/data/Bekanntmachung%20FWB%20zur%20Jahresschlussb%C3%B6rse%202020.pdf"
+  }
+ }
+}

@@ -432,3 +432,27 @@ fn gb_calendar_uses_england_and_wales_list() {
     let r = add("2026-08-28", 1, "GB").unwrap();
     assert_eq!(r["result_date"], "2026-09-01");
 }
+
+// ---- Xetra ----
+
+#[test]
+fn xetra_has_its_own_trading_calendar_not_the_german_holidays() {
+    // Open on German public holidays that Deutsche Boerse trades through (2026 calendar):
+    // Ascension 14 May, Whit Monday 25 May, German Unity Day 2026-10-03 is a Saturday.
+    for d in ["2026-05-14", "2026-05-25", "2026-06-04", "2024-10-03", "2022-06-06"] {
+        let r = markets::market_status("XETRA", Some(&format!("{d}T11:00:00Z")), clock()).unwrap();
+        assert_eq!(r["state"], "open", "{d}");
+        assert_eq!(r["exchange"]["requested"], "XETRA");
+        assert_eq!(r["exchange"]["code"], "XETR");
+    }
+    assert_eq!(ibd("2026-05-14", "DE").unwrap()["reason"], "holiday");
+    // Closed: Christmas Eve and New Year's Eve 2026, Good Friday.
+    for d in ["2026-12-24", "2026-12-31", "2026-04-03", "2026-04-06", "2026-05-01"] {
+        assert_eq!(markets::market_status("XETR", Some(&format!("{d}T11:00:00Z")), clock()).unwrap()["reason"], "holiday", "{d}");
+    }
+    // Year-end session on 30 December 2020 ends at the 14:00 closing auction call.
+    let r = markets::market_status("XETR", Some("2020-12-30T11:00:00Z"), clock()).unwrap();
+    assert_eq!(r["session"]["early_close"], true);
+    assert!(r["session"]["closes_at_local"].as_str().unwrap().contains("T14:00"));
+    assert_eq!(code(ibd("2000-12-29", "XETR")), "out_of_coverage");
+}
