@@ -355,3 +355,40 @@ fn exchange_aliases_show_requested_name_and_mic() {
         assert_eq!(r["calendar"], mic);
     }
 }
+
+// ---- Euronext ----
+
+#[test]
+fn euronext_venues_differ_where_euronext_publishes_differences() {
+    let at = "2026-12-24T11:00:00Z"; // 12:00 CET, 11:00 in Lisbon and Dublin
+    for (ex, early_close) in [("XPAR", "14:05"), ("XAMS", "14:05"), ("XBRU", "14:05"), ("XLIS", "13:05"), ("XDUB", "12:28")] {
+        let r = markets::market_status(ex, Some(at), clock()).unwrap();
+        assert_eq!(r["state"], "open", "{ex}");
+        assert_eq!(r["session"]["early_close"], true, "{ex}");
+        assert!(r["session"]["closes_at_local"].as_str().unwrap().contains(&format!("T{early_close}")), "{ex}");
+        assert_eq!(r["status"], "projected");
+    }
+    // Milan and Oslo are closed on 24 December 2026.
+    for ex in ["XMIL", "XOSL", "MILAN", "oslo"] {
+        let r = markets::market_status(ex, Some(at), clock()).unwrap();
+        assert_eq!((r["state"].clone(), r["reason"].clone()), ("closed".into(), "holiday".into()), "{ex}");
+    }
+    // Irish May Bank Holiday 2026-05-04: Dublin closed, Paris open.
+    assert_eq!(markets::market_status("DUBLIN", Some("2026-05-04T12:00:00Z"), clock()).unwrap()["reason"], "holiday");
+    assert_eq!(markets::market_status("PARIS", Some("2026-05-04T12:00:00Z"), clock()).unwrap()["state"], "open");
+    // Ascension 2026-05-14: only Oslo closed.
+    assert_eq!(markets::market_status("XOSL", Some("2026-05-14T12:00:00Z"), clock()).unwrap()["reason"], "holiday");
+    assert_eq!(markets::market_status("XAMS", Some("2026-05-14T12:00:00Z"), clock()).unwrap()["state"], "open");
+    // Milan Ferragosto 2025-08-15 closed, Paris open.
+    assert_eq!(markets::market_status("XMIL", Some("2025-08-15T12:00:00Z"), clock()).unwrap()["reason"], "holiday");
+    assert_eq!(markets::market_status("XPAR", Some("2025-08-15T12:00:00Z"), clock()).unwrap()["state"], "open");
+}
+
+#[test]
+fn euronext_coverage_starts_2001() {
+    assert_eq!(code(ibd("2000-12-29", "XPAR")), "out_of_coverage");
+    assert_eq!(ibd("2001-01-02", "XPAR").unwrap()["is_business_day"], true);
+    let r = markets::next_market_open("XOSL", Some("2026-04-01T20:00:00Z"), clock()).unwrap();
+    // Wednesday 1 April 2026 is Oslo's half day; Maundy Thursday and Good Friday, Easter Monday follow.
+    assert_eq!(r["next_open"]["date"], "2026-04-07");
+}

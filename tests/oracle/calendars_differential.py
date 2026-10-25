@@ -42,7 +42,10 @@ NY = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
 
 COUNTRIES = "US AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
-EXCHANGES = {"NYSE": "XNYS", "NASDAQ": "XNAS"}
+# public name -> (MIC, first year covered). Euronext venues start in 2001 (Euronext began trading in 2000).
+EXCHANGES = {"NYSE": ("XNYS", 1990), "NASDAQ": ("XNAS", 1990), "XPAR": ("XPAR", 2001), "XAMS": ("XAMS", 2001),
+             "XBRU": ("XBRU", 2001), "XLIS": ("XLIS", 2001), "XDUB": ("XDUB", 2001), "XMIL": ("XMIL", 2001),
+             "XOSL": ("XOSL", 2001)}
 N_VALUES = [-10, -1, 0, 1, 5, 22]
 DAY = dt.timedelta(days=1)
 
@@ -137,17 +140,17 @@ def country_oracle(code):
     return Oracle(code, first, WIN_LAST, lambda d: d.weekday() in wk, lambda d: h.get(d), bd)
 
 
-def exchange_cal(mic):
+def exchange_cal(mic, first):
     import exchange_calendars as xc
-    return xc.get_calendar(mic, start=str(WIN_FIRST), end=str(WIN_LAST))
+    return xc.get_calendar(mic, start=str(first), end=str(WIN_LAST))
 
 
-def exchange_oracle(public, mic):
-    cal = exchange_cal(mic)
+def exchange_oracle(public, mic, first):
+    cal = exchange_cal(mic, first)
     sessions = {s.date() for s in cal.sessions}
     bd = sorted(sessions)
     # Holiday names are not compared for exchanges; 'holiday' only needs to mean "closed weekday".
-    return Oracle(mic, WIN_FIRST, WIN_LAST, lambda d: d.weekday() >= 5,
+    return Oracle(mic, first, WIN_LAST, lambda d: d.weekday() >= 5,
                   lambda d: "closed" if d not in sessions else None, bd), cal
 
 
@@ -199,8 +202,8 @@ def diff(e, g, path):
 
 # ---- jobs ----
 
-def bd_cases(public, o, exchange, step):
-    days = list(daterange(WIN_FIRST - 3 * DAY, WIN_LAST + 3 * DAY))[::step]
+def bd_cases(public, o, exchange, step, first=WIN_FIRST):
+    days = list(daterange(first - 3 * DAY, WIN_LAST + 3 * DAY))[::step]
     for d in days:
         yield {"op": "is_business_day", "date": d.isoformat(), "cal": public}, o.expect_is_bd(d, exchange)
     for d in days:
@@ -220,16 +223,17 @@ def country_job(args):
     return code, len(cases), bad
 
 
-def local_noon(d):
-    return dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=NY).astimezone(UTC)
+def local_noon(d, tz):
+    return dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=tz).astimezone(UTC)
 
 
 def ts_of(t):
     return int(t.timestamp())
 
 
-def market_cases(public, mic, cal, o, step):
+def market_cases(public, mic, cal, o, step, first):
     import pandas as pd
+    NY = ZoneInfo(cal.tz.key)  # the exchange's own zone
     sched = cal.schedule
     early = {x.date() for x in cal.early_closes}
     first_min, last_min = cal.first_minute, cal.last_minute
@@ -283,9 +287,9 @@ def market_cases(public, mic, cal, o, step):
                               "early_close": nd in early},
                 "status": status_for(max(d, nd))}
 
-    days = list(daterange(WIN_FIRST, WIN_LAST))[::step]
+    days = list(daterange(first, WIN_LAST))[::step]
     for d in days:
-        t = local_noon(d)
+        t = local_noon(d, NY)
         yield {"op": "market_status", "ex": public, "ts": ts_of(t)}, status_exp(t, d)
         yield {"op": "next_market_open", "ex": public, "ts": ts_of(t)}, next_exp(t, d)
     one = dt.timedelta(minutes=1)
@@ -303,11 +307,12 @@ def market_cases(public, mic, cal, o, step):
 
 def exchange_job(args):
     public, step = args
-    mic = EXCHANGES[public]
-    o, cal = exchange_oracle(public, mic)
+    mic, first_year = EXCHANGES[public]
+    first = dt.date(first_year, 1, 1)
+    o, cal = exchange_oracle(public, mic, first)
     o.bd_set = set(o.bd)
     eng = Engine()
-    cases = list(bd_cases(public, o, True, step)) + list(market_cases(public, mic, cal, o, step))
+    cases = list(bd_cases(public, o, True, step, first)) + list(market_cases(public, mic, cal, o, step, first))
     bad = eng.run(cases)
     eng.close()
     return public, len(cases), bad

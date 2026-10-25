@@ -16,6 +16,7 @@ worker-build --release                           # Worker bundle (build/)
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tests/oracle/calendars_differential.py   # calendars vs holidays and exchange_calendars, 1990-2040
 python3 tests/oracle/official_schedules.py                # NYSE and Nasdaq vs their published schedules
+python3 tests/oracle/official_euronext.py                 # Euronext venues vs Euronext's published calendars
 ```
 
 Timezone data is IANA tzdata compiled by `tools/build_tzdata.py` into
@@ -23,7 +24,7 @@ Timezone data is IANA tzdata compiled by `tools/build_tzdata.py` into
 `python3 tools/build_tzdata.py`, then the tests. `--verify` rebuilds the locked
 release and checks it matches what is committed.
 
-Calendar data (holidays for the US and EU member states, NYSE and Nasdaq
+Calendar data (holidays for the US and EU member states, NYSE, Nasdaq and Euronext
 sessions) is exported by `tools/export_calendars.py` into
 `core/data/calendars/`. Re-run it to refresh, then run the tests;
 `--check` confirms the committed data matches a fresh export. Third-party data

@@ -49,7 +49,18 @@ EXCHANGES = {
     # exchange_calendars defines XNAS as an alias of the XNYS calendar. It is
     # exported as its own file so it can be verified and corrected separately.
     "XNAS": ("XNAS", "Nasdaq", ["NASDAQ"]),
+    # Euronext cash markets that exchange_calendars models (each has its own calendar).
+    "XPAR": ("XPAR", "Euronext Paris", ["PARIS"]),
+    "XAMS": ("XAMS", "Euronext Amsterdam", ["AMSTERDAM"]),
+    "XBRU": ("XBRU", "Euronext Brussels", ["BRUSSELS"]),
+    "XLIS": ("XLIS", "Euronext Lisbon", ["LISBON"]),
+    "XDUB": ("XDUB", "Euronext Dublin", ["DUBLIN"]),
+    "XMIL": ("XMIL", "Euronext Milan", ["MILAN"]),
+    "XOSL": ("XOSL", "Euronext Oslo", ["OSLO"]),
 }
+# Euronext began trading in September 2000, so its venues are covered from 2001.
+# Earlier years would be the separate national bourses (Paris Bourse, Amsterdam, ...).
+EXCHANGE_START_YEAR = {k: 2001 for k in ("XPAR", "XAMS", "XBRU", "XLIS", "XDUB", "XMIL", "XOSL")}
 
 
 def ymd(d) -> int:
@@ -163,7 +174,8 @@ def export_exchange(key: str) -> dict:
     import pandas as pd
 
     mic, display, aliases = EXCHANGES[key]
-    cal = xc.get_calendar(mic, start=str(WINDOW_START), end=str(WINDOW_END))
+    start = dt.date(EXCHANGE_START_YEAR.get(key, WINDOW_START.year), 1, 1)
+    cal = xc.get_calendar(mic, start=str(start), end=str(WINDOW_END))
     tzname = cal.tz.key
     weekend = [i for i, c in enumerate(cal.weekmask) if c == "0"]
     if getattr(cal, "break_start_nanos", None) is not None and cal.has_break:
@@ -172,7 +184,7 @@ def export_exchange(key: str) -> dict:
         sys.exit("odd weekmask")
 
     sess = {s.date() for s in cal.sessions}
-    closed_names, early_names = build_name_maps(cal, WINDOW_START, WINDOW_END)
+    closed_names, early_names = build_name_maps(cal, start, WINDOW_END)
     names, idx = [], {}
 
     def nm(n):
@@ -185,7 +197,7 @@ def export_exchange(key: str) -> dict:
     close_eras = era_list(cal.close_times)
 
     closed, exceptions = [], []
-    d = WINDOW_START
+    d = start
     sched = cal.schedule
     one = dt.timedelta(days=1)
     while d <= WINDOW_END:
@@ -211,15 +223,15 @@ def export_exchange(key: str) -> dict:
     out = {
         "schema": 1, "kind": "exchange", "code": mic, "name": display, "aliases": aliases,
         "source": "exchange_calendars", "tz": tzname,
-        "from": ymd(WINDOW_START), "to": ymd(WINDOW_END),
+        "from": ymd(start), "to": ymd(WINDOW_END),
         "weekend": weekend, "open_times": open_eras, "close_times": close_eras,
         "names": names, "closed": closed, "exceptions": exceptions,
     }
-    self_check_exchange(out, cal)
+    self_check_exchange(out, cal, start)
     return out
 
 
-def self_check_exchange(data, cal):
+def self_check_exchange(data, cal, start):
     """Rebuild every session from the exported rules and compare with the library."""
     import pandas as pd
     from zoneinfo import ZoneInfo
@@ -228,7 +240,7 @@ def self_check_exchange(data, cal):
     closed = {r[0] for r in data["closed"]}
     exc = {r[0]: r for r in data["exceptions"]}
     got = {}
-    d = WINDOW_START
+    d = start
     while d <= WINDOW_END:
         k = ymd(d)
         if d.weekday() not in data["weekend"] and k not in closed:

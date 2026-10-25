@@ -47,8 +47,8 @@ pub struct Session {
     pub note: Option<String>,
 }
 
-pub fn supported_exchanges() -> &'static str {
-    "NYSE, NASDAQ"
+pub fn supported_exchanges() -> String {
+    calendars::exchange_codes()
 }
 
 thread_local! {

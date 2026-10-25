@@ -1,0 +1,1156 @@
+{
+ "prose_blocks": {
+  "2019": "Calendar of business days 2019\n\n \n\n\n \n\n \n\n \n\n \n\n\n \n\n \n \n\n\n\n \n\n \n \n \n\n \nEuronext\u2019s Cash and Derivatives markets will be open Monday to Friday throughout 2019 except on the following days:\n\n\nTuesday 1 January 2019 (New Year\u2019s Day)\n\nFriday 19 April 2019 (Good Friday)\n\nMonday 22 April 2019 (Easter Monday)\n\nWednesday 1 May 2019 (Labour Day)\n\nWednesday 25 December 2019 (Christmas Day)\n\nThursday 26 December 2019 (Boxing Day).\n\n\nOn Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Eve), trading on the Euronext Amsterdam, Brussels, Lisbon and Paris Cash Markets will be half day trading, with all instruments closing by 14:05 CET (Warrants & Certificates will close at 13:55 CET).\nOn Euronext Dublin, trading will be half day trading, with all instruments closing:\n\n\nFor Equities between 13:28-13:30 CET (12:28-12:30 Dublin time)\n\nFor ETF at 14:00 CET (13:00 Dublin time)\n\n\nContracts on the Derivatives Markets will close at various times, commencing at 13:55 CET.",
+  "2020": "Calendar of business days 2020\n\n \n\n\n \n\n \n\n \n\n \n\n\n \n\n \n \n\n\n\n \n\n \n \n \n\n \n \nThe update concerns the closure of Oslo and Dublin Markets on specific dates.\n\n\n\n\nThe Euronext Cash Markets, Euronext Block, and the Euronext Derivatives Markets will be open Monday to Friday throughout 2020 except on the following days:\n\n\n\n\n \nWednesday 1 January 2020 (New Year\u2019s Day)\n\n \nFriday 10 April 2020 (Good Friday)\n\n \nMonday 13 April 2020 (Easter Monday)\n\n \nFriday 1 May 2020 (Labour Day)\n\n \nFriday 25 December 2020 (Christmas Day).\n\n \nMonday 28 December 2020 (Euronext Dublin Closed: substitute for St Stephen\u2019s Day / Boxing Day)\n\n\n\n\n\nOn Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day trading, with the exception of \nOslo B\u00f8rs which will be closed for the entire day\n. Closing times for other markets will be as follows:\n\n\n\n\n \nOn the Euronext Amsterdam, Brussels, Lisbon and Paris Cash Markets, all instruments will close by 14:05 CET (Warrants & Certificates will close at 13:55 CET)\n\n \nOn Euronext Dublin, all instruments will close:\n \n\n \nFor Equities between 13:28-13:30 CET (12:28-12:30 Dublin time)\n\n \nFor ETFs at 14:00 CET (13:00 Dublin time).\n\n \n\n \n\n \nContracts on the Derivatives Markets will close at various times, commencing at 13:55 CET.\n\n\n\n\n\n\nPlease refer to the Cash and Derivatives Appendices for detailed information on trading times for 24 and 31 December.",
+  "2021": "Calendar of business days 2021\n\n \n\n\n \n\n \n\n \n\n \n\n\n \n\n \n \n\n\n\n \n\n \n \n \n\n \nThe Euronext Cash Markets, Euronext Block, and the Euronext Derivatives Markets will be open Monday to Friday throughout 2021 except on the following days:\n\n\n\n\n \nFriday 1 January 2021 (New Year\u2019s Day)\n\n \nThursday 1 April 2021\n (Oslo B\u00f8rs\n \nclosed: Maundy Thursday)\n\n\n \nFriday 2 April 2021 (Good Friday)\n\n \nMonday 5 April 2021 (Easter Monday)\n\n \nMonday 3 May 2021\n (Euronext Dublin closed: May Day)\n\n\n \nThursday 13 May 2021\n (Oslo B\u00f8rs\n \nclosed: Ascension Day)\n\n\n \nMonday 17 May 2021\n (Oslo B\u00f8rs\n \nclosed: Constitution Day)\n\n\n \nMonday 24 May 2021\n (Oslo B\u00f8rs\n \nclosed: Whit Monday)\n\n\n \nMonday 27 December 2021\n (Euronext Dublin closed: substitute for Christmas Day)\n\n\n \nTuesday 28 December 2021\n (Euronext Dublin closed: substitute for St Stephens Day / Boxing Day)\n\n\n\n\n\n\nOn Wednesday 31 March 2021\n trading on Oslo B\u00f8rs will be half day trading (for the Wednesday before Easter).\n\n\n\n\nOn Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve), trading will be half day trading \nwith the exception of Oslo B\u00f8rs, which will be closed for the entire day\n. Closing hours for other markets will be as follows:\n\n\n\n\n \nOn the Euronext Amsterdam, Brussels, Lisbon and Paris Cash Markets, all instruments will close by 14:05 CET (Warrants & Certificates will close at 13:55 CET)\n\n \nOn Euronext Dublin, all instruments will close:\n \n\n \nFor Equities between 13:28-13:30 CET (12:28-12:30 Dublin time)\n\n \nFor ET"
+ },
+ "retrieved": "2026-10-25",
+ "sha256": "35190d0515f31b0a28673973d300c2bb517f4937aed193f4aab00793c26ea2a4",
+ "source": "https://live.euronext.com/en/resources/trading-hours-holidays",
+ "years": {
+  "2019": {
+   "XAMS": {
+    "closed": [
+     "2019-01-01",
+     "2019-04-19",
+     "2019-04-22",
+     "2019-05-01",
+     "2019-12-25",
+     "2019-12-26"
+    ],
+    "half": [
+     "2019-12-24",
+     "2019-12-31"
+    ],
+    "label": {
+     "2019-01-01": "Tuesday 1 January 2019 (New Year\u2019s Day)",
+     "2019-04-19": "Friday 19 April 2019 (Good Friday)",
+     "2019-04-22": "Monday 22 April 2019 (Easter Monday)",
+     "2019-05-01": "Wednesday 1 May 2019 (Labour Day)",
+     "2019-12-24": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev",
+     "2019-12-25": "Wednesday 25 December 2019 (Christmas Day)",
+     "2019-12-26": "Thursday 26 December 2019 (Boxing Day).",
+     "2019-12-31": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2019-01-01",
+     "2019-04-19",
+     "2019-04-22",
+     "2019-05-01",
+     "2019-12-25",
+     "2019-12-26"
+    ],
+    "half": [
+     "2019-12-24",
+     "2019-12-31"
+    ],
+    "label": {
+     "2019-01-01": "Tuesday 1 January 2019 (New Year\u2019s Day)",
+     "2019-04-19": "Friday 19 April 2019 (Good Friday)",
+     "2019-04-22": "Monday 22 April 2019 (Easter Monday)",
+     "2019-05-01": "Wednesday 1 May 2019 (Labour Day)",
+     "2019-12-24": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev",
+     "2019-12-25": "Wednesday 25 December 2019 (Christmas Day)",
+     "2019-12-26": "Thursday 26 December 2019 (Boxing Day).",
+     "2019-12-31": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev"
+    }
+   },
+   "XDUB": {
+    "closed": [],
+    "half": [
+     "2019-12-24",
+     "2019-12-31"
+    ],
+    "label": {
+     "2019-12-24": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev",
+     "2019-12-31": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2019-01-01",
+     "2019-04-19",
+     "2019-04-22",
+     "2019-05-01",
+     "2019-12-25",
+     "2019-12-26"
+    ],
+    "half": [
+     "2019-12-24",
+     "2019-12-31"
+    ],
+    "label": {
+     "2019-01-01": "Tuesday 1 January 2019 (New Year\u2019s Day)",
+     "2019-04-19": "Friday 19 April 2019 (Good Friday)",
+     "2019-04-22": "Monday 22 April 2019 (Easter Monday)",
+     "2019-05-01": "Wednesday 1 May 2019 (Labour Day)",
+     "2019-12-24": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev",
+     "2019-12-25": "Wednesday 25 December 2019 (Christmas Day)",
+     "2019-12-26": "Thursday 26 December 2019 (Boxing Day).",
+     "2019-12-31": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2019-01-01",
+     "2019-04-19",
+     "2019-04-22",
+     "2019-05-01",
+     "2019-12-25",
+     "2019-12-26"
+    ],
+    "half": [
+     "2019-12-24",
+     "2019-12-31"
+    ],
+    "label": {
+     "2019-01-01": "Tuesday 1 January 2019 (New Year\u2019s Day)",
+     "2019-04-19": "Friday 19 April 2019 (Good Friday)",
+     "2019-04-22": "Monday 22 April 2019 (Easter Monday)",
+     "2019-05-01": "Wednesday 1 May 2019 (Labour Day)",
+     "2019-12-24": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev",
+     "2019-12-25": "Wednesday 25 December 2019 (Christmas Day)",
+     "2019-12-26": "Thursday 26 December 2019 (Boxing Day).",
+     "2019-12-31": "On Tuesday 24 December 2019 (Christmas Eve) and on Tuesday 31 December 2019 (New Year\u2019s Ev"
+    }
+   }
+  },
+  "2020": {
+   "XAMS": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25"
+    ],
+    "half": [
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25"
+    ],
+    "half": [
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25",
+     "2020-12-28"
+    ],
+    "half": [
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-28": "Monday 28 December 2020 (Euronext Dublin Closed: substitute for St Stephen\u2019s Day / Boxing ",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25"
+    ],
+    "half": [
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25",
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "half": [],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2020-01-01",
+     "2020-04-10",
+     "2020-04-13",
+     "2020-05-01",
+     "2020-12-25"
+    ],
+    "half": [
+     "2020-12-24",
+     "2020-12-31"
+    ],
+    "label": {
+     "2020-01-01": "Wednesday 1 January 2020 (New Year\u2019s Day)",
+     "2020-04-10": "Friday 10 April 2020 (Good Friday)",
+     "2020-04-13": "Monday 13 April 2020 (Easter Monday)",
+     "2020-05-01": "Friday 1 May 2020 (Labour Day)",
+     "2020-12-24": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr",
+     "2020-12-25": "Friday 25 December 2020 (Christmas Day).",
+     "2020-12-31": "On Thursday 24 December 2020 and on Thursday 31 December 2020, trading will be half day tr"
+    }
+   }
+  },
+  "2021": {
+   "XAMS": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-02",
+     "2021-04-05"
+    ],
+    "half": [
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-02",
+     "2021-04-05"
+    ],
+    "half": [
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-02",
+     "2021-04-05",
+     "2021-05-03",
+     "2021-12-27",
+     "2021-12-28"
+    ],
+    "half": [
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-05-03": "Monday 3 May 2021 (Euronext Dublin closed: May Day)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-27": "Monday 27 December 2021 (Euronext Dublin closed: substitute for Christmas Day)",
+     "2021-12-28": "Tuesday 28 December 2021 (Euronext Dublin closed: substitute for St Stephens Day / Boxing ",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-02",
+     "2021-04-05"
+    ],
+    "half": [
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-01",
+     "2021-04-02",
+     "2021-04-05",
+     "2021-05-13",
+     "2021-05-17",
+     "2021-05-24",
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "half": [
+     "2021-03-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-03-31": "On Wednesday 31 March 2021 trading on Oslo B\u00f8rs will be half day trading (for the Wednesda",
+     "2021-04-01": "Thursday 1 April 2021 (Oslo B\u00f8rs closed: Maundy Thursday)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-05-13": "Thursday 13 May 2021 (Oslo B\u00f8rs closed: Ascension Day)",
+     "2021-05-17": "Monday 17 May 2021 (Oslo B\u00f8rs closed: Constitution Day)",
+     "2021-05-24": "Monday 24 May 2021 (Oslo B\u00f8rs closed: Whit Monday)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2021-01-01",
+     "2021-04-02",
+     "2021-04-05"
+    ],
+    "half": [
+     "2021-12-24",
+     "2021-12-31"
+    ],
+    "label": {
+     "2021-01-01": "Friday 1 January 2021 (New Year\u2019s Day)",
+     "2021-04-02": "Friday 2 April 2021 (Good Friday)",
+     "2021-04-05": "Monday 5 April 2021 (Easter Monday)",
+     "2021-12-24": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)",
+     "2021-12-31": "On Friday 24 December 2021 (Christmas Eve) and on Friday 31 December 2021 (New Year\u2019s Eve)"
+    }
+   }
+  },
+  "2022": {
+   "XAMS": {
+    "closed": [
+     "2022-04-15",
+     "2022-04-18",
+     "2022-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2022-04-15",
+     "2022-04-18",
+     "2022-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2022-01-03",
+     "2022-04-15",
+     "2022-04-18",
+     "2022-05-02",
+     "2022-12-26",
+     "2022-12-27"
+    ],
+    "half": [
+     "2022-12-23",
+     "2022-12-30"
+    ],
+    "label": {
+     "2022-01-03": "Monday 3 January 2022 (Substitute for New Year\u2019s Day)",
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-05-02": "Monday 2 May 2022 (Irish/UK Bank Holiday)",
+     "2022-12-23": "Friday 23 December 2022 (Substitute for Christmas Eve)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)",
+     "2022-12-27": "Tuesday 27 December 2022 (Substitute for Christmas Day)",
+     "2022-12-30": "Friday 30 December 2022 (Substitute for New Year\u2019s Eve)"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2022-04-15",
+     "2022-04-18",
+     "2022-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2022-04-14",
+     "2022-04-15",
+     "2022-04-18",
+     "2022-05-17",
+     "2022-05-26",
+     "2022-06-06",
+     "2022-12-26"
+    ],
+    "half": [
+     "2022-04-13"
+    ],
+    "label": {
+     "2022-04-13": "Wednesday 13 April 2022 (Wednesday before Easter)",
+     "2022-04-14": "Thursday 14 April 2022 (Maundy Thursday)",
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-05-17": "Tuesday 17 May 2022 (Constitution Day)",
+     "2022-05-26": "Thursday 26 May 2022 (Ascension Day)",
+     "2022-06-06": "Monday 6 June 2022 (Whit Monday)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2022-04-15",
+     "2022-04-18",
+     "2022-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2022-04-15": "Friday 15 April 2022 (Good Friday)",
+     "2022-04-18": "Monday 18 April 2022 (Easter Monday)",
+     "2022-12-26": "Monday 26 December 2022 (Stephen\u2019s Day/Boxing Day)"
+    }
+   }
+  },
+  "2023": {
+   "XAMS": {
+    "closed": [
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2023-01-02",
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [
+     "2023-12-22",
+     "2023-12-29"
+    ],
+    "label": {
+     "2023-01-02": "Monday 2 January 2023(Substitute for New Year's Day)",
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-12-22": "Friday 22 December 2023",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)",
+     "2023-12-29": "Friday 29 December 2023"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   },
+   "XMIL": {
+    "closed": [
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-08-15",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-08-15": "Tuesday 15 August 2023(Ferragosto)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2023-04-06",
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-05-17",
+     "2023-05-18",
+     "2023-05-29",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [
+     "2023-04-05"
+    ],
+    "label": {
+     "2023-04-05": "Wednesday 5 April 2023(Half trading day, Wednesday before Easter)",
+     "2023-04-06": "Thursday 6 April 2023(Maundy Thursday)",
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-05-17": "Wednesday 17 May 2023(Constitution Day)",
+     "2023-05-18": "Thursday 18 May 2023",
+     "2023-05-29": "Monday 29 May 2023(Whit Monday)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2023-04-07",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-25",
+     "2023-12-26"
+    ],
+    "half": [],
+    "label": {
+     "2023-04-07": "Friday 7 April 2023(Good Friday)",
+     "2023-04-10": "Monday 10 April 2023(Easter Monday)",
+     "2023-05-01": "Monday 1 May 2023(May Day)",
+     "2023-12-25": "Monday 25 December 2023(Christmas)",
+     "2023-12-26": "Tuesday 26 December 2023 (St Stephens Day / Boxing Day)"
+    }
+   }
+  },
+  "2024": {
+   "XAMS": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-25",
+     "2024-12-26"
+    ],
+    "half": [
+     "2024-12-24",
+     "2024-12-31"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-25",
+     "2024-12-26"
+    ],
+    "half": [
+     "2024-12-24",
+     "2024-12-31"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-05-06",
+     "2024-12-25",
+     "2024-12-26"
+    ],
+    "half": [
+     "2024-12-24",
+     "2024-12-31"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-05-06": "Monday 6 May (Irish May Bank Holiday)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-25",
+     "2024-12-26"
+    ],
+    "half": [
+     "2024-12-24",
+     "2024-12-31"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XMIL": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-08-15",
+     "2024-12-24",
+     "2024-12-25",
+     "2024-12-26",
+     "2024-12-31"
+    ],
+    "half": [],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-08-15": "Thursday 15 August 2024 (Ferragosto)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-28",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-05-09",
+     "2024-05-17",
+     "2024-05-20",
+     "2024-12-24",
+     "2024-12-25",
+     "2024-12-26",
+     "2024-12-31"
+    ],
+    "half": [
+     "2024-03-27"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-27": "Wednesday 27 March 2024 (Half trading day, Wednesday before Easter)",
+     "2024-03-28": "Thursday 28 March 2024 (Maundy Thursday)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-05-09": "Thursday 9 May 2024 (Ascension Day)",
+     "2024-05-17": "Friday 17 May 2024 (Constitution Day)",
+     "2024-05-20": "Monday 20 May 2024 (Whit Monday)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2024-01-01",
+     "2024-03-29",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-25",
+     "2024-12-26"
+    ],
+    "half": [
+     "2024-12-24",
+     "2024-12-31"
+    ],
+    "label": {
+     "2024-01-01": "Monday 1 January (New Year\u2019s Day)",
+     "2024-03-29": "Friday 29 March 2024 (Good Friday)",
+     "2024-04-01": "Monday 1 April 2024 (Easter Monday)",
+     "2024-05-01": "Wednesday 1 May 2024 (Labour Day)",
+     "2024-12-24": "Tuesday 24 December 2024",
+     "2024-12-25": "Wednesday 25 December 2024 (Christmas)",
+     "2024-12-26": "Thursday 26 December 2024 (St Stephens Day / Boxing Day)",
+     "2024-12-31": "Tuesday 31 December 2024"
+    }
+   }
+  },
+  "2025": {
+   "XAMS": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-25",
+     "2025-12-26"
+    ],
+    "half": [
+     "2025-12-24",
+     "2025-12-31"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-25",
+     "2025-12-26"
+    ],
+    "half": [
+     "2025-12-24",
+     "2025-12-31"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-05-05",
+     "2025-12-25",
+     "2025-12-26"
+    ],
+    "half": [
+     "2025-12-24",
+     "2025-12-31"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-05-05": "Monday 5 May (Irish May Bank Holiday)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-25",
+     "2025-12-26"
+    ],
+    "half": [
+     "2025-12-24",
+     "2025-12-31"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XMIL": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-08-15",
+     "2025-12-24",
+     "2025-12-25",
+     "2025-12-26",
+     "2025-12-31"
+    ],
+    "half": [],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-08-15": "Friday 15 August 2025(Ferragosto)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-17",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-05-29",
+     "2025-06-09",
+     "2025-12-24",
+     "2025-12-25",
+     "2025-12-26",
+     "2025-12-31"
+    ],
+    "half": [
+     "2025-04-16"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-16": "Wednesday 16 April (Half trading day, Wednesday before Easter)",
+     "2025-04-17": "Thursday 17 April 2025 (Maundy Thursday)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-05-29": "Thursday 29 May 2025(Ascension Day)",
+     "2025-06-09": "Monday 9 June 2025(Whit Monday)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2025-01-01",
+     "2025-04-18",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-25",
+     "2025-12-26"
+    ],
+    "half": [
+     "2025-12-24",
+     "2025-12-31"
+    ],
+    "label": {
+     "2025-01-01": "Wednesday 1 January(New Year\u2019s Day)",
+     "2025-04-18": "Friday 18 April 2025(Good Friday)",
+     "2025-04-21": "Monday 21 April 2025(Easter Monday)",
+     "2025-05-01": "Thursday 1 May 2025(Labour Day)",
+     "2025-12-24": "Wednesday 24 December 2025",
+     "2025-12-25": "Thursday 25 December 2025(Christmas)",
+     "2025-12-26": "Friday 26 December 2025 (St Stephens Day / Boxing Day)",
+     "2025-12-31": "Wednesday 31 December 2025"
+    }
+   }
+  },
+  "2026": {
+   "XAMS": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-12-25"
+    ],
+    "half": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XBRU": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-12-25"
+    ],
+    "half": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XDUB": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-05-04",
+     "2026-12-25",
+     "2026-12-28"
+    ],
+    "half": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-05-04": "Monday 4 May 2026 (Irish May Bank Holiday)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-28": "Monday 28 December 2026(Substitute for St Stephen\u2019s Day/Boxing Day)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XLIS": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-12-25"
+    ],
+    "half": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XMIL": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-31"
+    ],
+    "half": [],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XOSL": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-02",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-05-14",
+     "2026-05-25",
+     "2026-12-24",
+     "2026-12-25",
+     "2026-12-31"
+    ],
+    "half": [
+     "2026-04-01"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-01": "Wednesday 1 April (Half trading day, Wednesday before Easter)",
+     "2026-04-02": "Thursday 2 April 2026 (Maundy Thursday)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-05-14": "Thursday 14 May 2026 (Ascension Day)",
+     "2026-05-25": "Monday 25 May 2026 (Whit Monday)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   },
+   "XPAR": {
+    "closed": [
+     "2026-01-01",
+     "2026-04-03",
+     "2026-04-06",
+     "2026-05-01",
+     "2026-12-25"
+    ],
+    "half": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "label": {
+     "2026-01-01": "Thursday 1 January 2026 (New Year\u2019s Day)",
+     "2026-04-03": "Friday 3 April 2026 (Good Friday)",
+     "2026-04-06": "Monday 6 April 2026 (Easter Monday)",
+     "2026-05-01": "Friday 1 May 2026 (Labour Day)",
+     "2026-12-24": "Thursday 24 December 2026",
+     "2026-12-25": "Friday 25 December 2026 (Christmas)",
+     "2026-12-31": "Thursday 31 December 2026"
+    }
+   }
+  }
+ }
+}

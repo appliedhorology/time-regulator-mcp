@@ -167,9 +167,23 @@ impl DayCalendar {
 
 /// Codes accepted by the business-day tools, for error messages.
 pub fn supported_codes() -> String {
-    let mut v: Vec<&str> = HOLIDAY_FILES.iter().map(|f| f.0).collect();
-    v.extend(["NYSE", "NASDAQ"]);
-    v.join(", ")
+    let v: Vec<&str> = HOLIDAY_FILES.iter().map(|f| f.0).collect();
+    let mut out = v.join(", ");
+    out.push_str(", ");
+    out.push_str(&exchange_codes());
+    out
+}
+
+/// Exchange codes and aliases, e.g. "XNYS (NYSE), XPAR (PARIS)".
+pub fn exchange_codes() -> String {
+    EXCHANGE_FILES
+        .iter()
+        .map(|(mic, json)| {
+            let f: ExchangeFile = serde_json::from_str(json).expect("exchange json");
+            if f.aliases.is_empty() { mic.to_string() } else { format!("{mic} ({})", f.aliases.join(", ")) }
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
 fn clean_code(raw: &str, field: &str) -> Result<String, ToolError> {

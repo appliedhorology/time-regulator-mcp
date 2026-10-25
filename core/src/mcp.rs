@@ -250,12 +250,12 @@ fn tool_definitions() -> Value {
         {
             "name": "is_business_day",
             "title": "Is it a business day",
-            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ). National holidays only, no regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
+            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo)). National holidays only, no regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "date": { "type": "string", "description": "Calendar date, YYYY-MM-DD.", "maxLength": 10 },
-                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or NYSE or NASDAQ.", "maxLength": 16 }
+                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or an exchange such as NYSE, NASDAQ, XPAR or PARIS.", "maxLength": 16 }
                 },
                 "required": ["date", "calendar"],
                 "additionalProperties": false
@@ -265,13 +265,13 @@ fn tool_definitions() -> Value {
         {
             "name": "add_business_days",
             "title": "Add business days",
-            "description": "Move a date forward or back by n business days on a calendar, skipping weekends and holidays, and name the holidays skipped. The start date is not counted. n may be negative; n=0 returns the date. |n| is limited to 3650 and the result must stay inside 1990-2040. Calendars as in is_business_day (US, EU member states, NYSE, NASDAQ). Results after today are `projected`.",
+            "description": "Move a date forward or back by n business days on a calendar, skipping weekends and holidays, and name the holidays skipped. The start date is not counted. n may be negative; n=0 returns the date. |n| is limited to 3650 and the result must stay inside 1990-2040. Calendars as in is_business_day (US, EU member states, exchanges). Results after today are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "date": { "type": "string", "description": "Start date, YYYY-MM-DD.", "maxLength": 10 },
                     "n": { "type": "integer", "description": "Business days to add. Negative goes back.", "minimum": -3650, "maximum": 3650 },
-                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or NYSE or NASDAQ.", "maxLength": 16 }
+                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or an exchange such as NYSE, NASDAQ, XPAR or PARIS.", "maxLength": 16 }
                 },
                 "required": ["date", "n", "calendar"],
                 "additionalProperties": false
@@ -281,11 +281,11 @@ fn tool_definitions() -> Value {
         {
             "name": "market_status",
             "title": "Market open or closed",
-            "description": "Whether an exchange (NYSE or NASDAQ) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
+            "description": "Whether an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo)) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "exchange": { "type": "string", "description": "NYSE or NASDAQ.", "maxLength": 16 },
+                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XAMS.", "maxLength": 16 },
                     "at": { "type": "string", "description": "Optional instant to check, ISO 8601 with a UTC offset (2026-11-27T15:00:00Z). Defaults to now.", "maxLength": 64 }
                 },
                 "required": ["exchange"],
@@ -296,11 +296,11 @@ fn tool_definitions() -> Value {
         {
             "name": "next_market_open",
             "title": "Next market open",
-            "description": "The next time an exchange (NYSE or NASDAQ) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
+            "description": "The next time an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo)) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "exchange": { "type": "string", "description": "NYSE or NASDAQ.", "maxLength": 16 },
+                    "exchange": { "type": "string", "description": "An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XAMS.", "maxLength": 16 },
                     "at": { "type": "string", "description": "Optional instant to search after, ISO 8601 with a UTC offset. Defaults to now.", "maxLength": 64 }
                 },
                 "required": ["exchange"],
