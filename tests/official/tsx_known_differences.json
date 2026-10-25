@@ -1,0 +1,35 @@
+{
+ "note": "Days the Toronto Stock Exchange closed in lieu of a holiday that fell on a weekend or was moved. The CA calendar holds Ontario's statutory holidays as the holidays library defines them and does not move Canada Day or New Year's Day to a Monday. The TMX release for each date states the closure.",
+ "differences": [
+  {
+   "calendar": "CA",
+   "date": "2016-12-27",
+   "explanation": "TSX closed Tuesday 27 Dec 2016 in lieu of Boxing Day (Monday 26 Dec was closed in lieu of Christmas Day, a Sunday).",
+   "evidence": "TMX Group Holiday Operating Schedule, 2016-11-30"
+  },
+  {
+   "calendar": "CA",
+   "date": "2017-07-03",
+   "explanation": "Canada Day fell on a Saturday; TSX closed Monday 3 July 2017.",
+   "evidence": "TMX release 'Closed for Canada Day', 2017-06-21"
+  },
+  {
+   "calendar": "CA",
+   "date": "2018-07-02",
+   "explanation": "Canada Day fell on a Sunday; TSX closed Monday 2 July 2018.",
+   "evidence": "TMX release 'Closed for Canada Day', 2018-06-22"
+  },
+  {
+   "calendar": "CA",
+   "date": "2022-12-27",
+   "explanation": "TSX closed Tuesday 27 Dec 2022 in lieu of Boxing Day (Christmas Day was a Sunday).",
+   "evidence": "TMX Group Holiday Operating Schedule, 2022-12-07"
+  },
+  {
+   "calendar": "CA",
+   "date": "2023-07-03",
+   "explanation": "Canada Day fell on a Saturday; TSX closed Monday 3 July 2023.",
+   "evidence": "TMX release 'Closed for Canada Day', 2023-06-28"
+  }
+ ]
+}

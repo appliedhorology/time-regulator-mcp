@@ -44,9 +44,15 @@ COUNTRIES = {
     # Bank holidays are devolved. England and Wales share one list (identical in the library);
     # the London Stock Exchange follows it. Scotland and Northern Ireland differ and are not modeled.
     "GB": "United Kingdom (England and Wales)",
+    # Canada has federal and provincial holidays; the library's province-free list leaves out
+    # Victoria Day, Thanksgiving and Boxing Day. The Toronto Stock Exchange follows Ontario's list
+    # (plus the Civic Holiday, which is not statutory), so the calendar is Ontario's.
+    "CA": "Canada (Ontario)",
 }
-SUBDIV = {"GB": "ENG"}
-SCOPE_NOTES = {"GB": "Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled."}
+EXCHANGE_NOTES = {"XTSE": "Exchange scope: closes on the next weekday when Canada Day, New Year's Day, Christmas Day or Boxing Day falls on a weekend, and closes for the Civic Holiday. The CA calendar does not move Canada Day, and observes only one day for Christmas and Boxing Day when Christmas Day is a Sunday."}
+SUBDIV = {"GB": "ENG", "CA": "ON"}
+SCOPE_NOTES = {"CA": "Calendar scope: Ontario public holidays (the province of Toronto). Federal holidays and other provinces' holidays are not modeled. The Civic Holiday is not a statutory holiday. Canada Day is not moved to the next weekday when it falls on a weekend; New Year's Day, Christmas Day and Boxing Day are. The Toronto Stock Exchange (XTSE) also closes on the next weekday for Canada Day, and closes on both 26 and 27 December when Christmas Day falls on a Sunday.",
+               "GB": "Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled."}
 
 # Public name -> (exchange_calendars code, display name, aliases the engine accepts)
 EXCHANGES = {
@@ -65,6 +71,7 @@ EXCHANGES = {
     "XLON": ("XLON", "London Stock Exchange", ["LSE"]),
     # XFRA (Frankfurt floor) has the identical calendar in exchange_calendars and is not exported.
     "XETR": ("XETR", "Xetra", ["XETRA"]),
+    "XTSE": ("XTSE", "Toronto Stock Exchange", ["TSX"]),
 }
 # Euronext began trading in September 2000, so its venues are covered from 2001.
 # Earlier years would be the separate national bourses (Paris Bourse, Amsterdam, ...).
@@ -73,6 +80,7 @@ EXCHANGE_START_YEAR = {k: 2001 for k in ("XPAR", "XAMS", "XBRU", "XLIS", "XDUB",
 # year, and earlier trading hours and closures are not verified.
 EXCHANGE_START_YEAR["XLON"] = 2001
 EXCHANGE_START_YEAR["XETR"] = 2001
+EXCHANGE_START_YEAR["XTSE"] = 2001
 
 
 def ymd(d) -> int:
@@ -236,6 +244,7 @@ def export_exchange(key: str) -> dict:
                     ])
         d += one
     out = {
+        **({"scope_note": EXCHANGE_NOTES[key]} if key in EXCHANGE_NOTES else {}),
         "schema": 1, "kind": "exchange", "code": mic, "name": display, "aliases": aliases,
         "source": "exchange_calendars", "tz": tzname,
         "from": ymd(start), "to": ymd(WINDOW_END),

@@ -267,7 +267,7 @@ fn market_status_defaults_to_the_host_clock_and_validates_input() {
     // A closed day with no later session involved is confirmed.
     let s = markets::market_status("NYSE", Some("2026-10-24T15:00:00Z"), clock()).unwrap();
     assert_eq!(s["reason"], "weekend");
-    assert_eq!(markets::market_status("TSX", None, clock()).unwrap_err().code, "invalid_exchange");
+    assert_eq!(markets::market_status("XASX", None, clock()).unwrap_err().code, "invalid_exchange");
     for bad in ["2026-11-18T14:30:00", "2026-11-18", "yesterday", "2026-11-18T14:30:00Z[UTC]", ""] {
         let e = markets::market_status("NYSE", Some(bad), clock()).unwrap_err();
         assert_eq!(e.code, "invalid_timestamp", "{bad}");
@@ -455,4 +455,54 @@ fn xetra_has_its_own_trading_calendar_not_the_german_holidays() {
     assert_eq!(r["session"]["early_close"], true);
     assert!(r["session"]["closes_at_local"].as_str().unwrap().contains("T14:00"));
     assert_eq!(code(ibd("2000-12-29", "XETR")), "out_of_coverage");
+}
+
+// ---- Toronto ----
+
+#[test]
+fn tsx_follows_ontario_holidays_plus_civic_holiday() {
+    // 2026: Family Day, Victoria Day, Civic Holiday, Thanksgiving, Boxing Day (observed).
+    for d in ["2026-02-16", "2026-05-18", "2026-08-03", "2026-10-12", "2026-12-28"] {
+        let r = markets::market_status("TSX", Some(&format!("{d}T15:00:00Z")), clock()).unwrap();
+        assert_eq!(r["reason"], "holiday", "{d}");
+        assert_eq!(r["exchange"]["requested"], "TSX");
+        assert_eq!(r["exchange"]["code"], "XTSE");
+    }
+    // Not closed: Remembrance Day, Truth and Reconciliation Day (2026-09-30), Easter Monday.
+    for d in ["2026-11-11", "2026-09-30", "2026-04-06"] {
+        assert_eq!(markets::market_status("XTSE", Some(&format!("{d}T15:00:00Z")), clock()).unwrap()["state"], "open", "{d}");
+    }
+    // Christmas Eve closes at 13:00 Toronto time.
+    let r = markets::market_status("XTSE", Some("2026-12-24T16:00:00Z"), clock()).unwrap();
+    assert_eq!(r["session"]["early_close"], true);
+    assert!(r["session"]["closes_at_local"].as_str().unwrap().contains("T13:00"));
+    assert_eq!(code(ibd("2000-12-29", "XTSE")), "out_of_coverage");
+    // Canada Day on a Saturday (2023-07-01): the exchange closes Monday 3 July, and says so.
+    let r = markets::market_status("XTSE", Some("2023-07-03T15:00:00Z"), clock()).unwrap();
+    assert_eq!(r["reason"], "holiday");
+    assert!(r["explain"].as_str().unwrap().contains("next weekday when Canada Day, New Year's Day"));
+    assert!(r["exchange_scope"].as_str().unwrap().contains("CA calendar does not move Canada Day"));
+    let r = markets::next_market_open("XTSE", Some("2023-06-30T21:00:00Z"), clock()).unwrap();
+    assert_eq!(r["next_open"]["date"], "2023-07-04");
+    assert!(r["explain"].as_str().unwrap().contains("Exchange scope"));
+    assert!(markets::market_status("XNYS", Some("2023-07-03T15:00:00Z"), clock()).unwrap().get("exchange_scope").is_none());
+}
+
+#[test]
+fn ca_calendar_is_ontario_and_says_so() {
+    let r = ibd("2026-05-18", "CA").unwrap();
+    assert_eq!(r["reason"], "holiday");
+    assert_eq!(r["calendar_name"], "Canada (Ontario)");
+    assert!(r["explain"].as_str().unwrap().contains("Ontario"));
+    assert!(r["calendar_scope"].as_str().unwrap().contains("other provinces"));
+    // Canada Day on a Saturday (2023-07-01) is not moved, and the text says so; New Year's Day on a
+    // Sunday (2023-01-01) is observed on the Monday.
+    let r = ibd("2023-07-03", "CA").unwrap();
+    assert_eq!(r["is_business_day"], true);
+    let e = r["explain"].as_str().unwrap();
+    assert!(e.contains("Canada Day is not moved to the next weekday") && e.contains("XTSE"), "{e}");
+    assert_eq!(ibd("2023-01-02", "CA").unwrap()["is_business_day"], false);
+    // The Civic Holiday is not a statutory Ontario holiday.
+    assert_eq!(ibd("2026-08-03", "CA").unwrap()["is_business_day"], true);
+    assert_eq!(ibd("2026-11-11", "CA").unwrap()["is_business_day"], true);
 }

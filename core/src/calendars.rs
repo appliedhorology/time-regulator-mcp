@@ -62,6 +62,8 @@ pub(crate) struct HolidayFile {
 
 #[derive(Deserialize)]
 pub(crate) struct ExchangeFile {
+    #[serde(default)]
+    pub scope_note: Option<String>,
     pub code: String,
     pub name: String,
     pub aliases: Vec<String>,
@@ -136,7 +138,7 @@ impl DayCalendar {
             code: f.code.clone(),
             name: f.name.clone(),
             kind: "exchange",
-            scope_note: None,
+            scope_note: f.scope_note.clone(),
             first: from_ymd(f.from),
             last: from_ymd(f.to),
             weekend: Self::weekend_mask(&f.weekend),

@@ -189,6 +189,10 @@ impl Exchange {
     }
 }
 
+fn scope_suffix(ex: &Exchange) -> String {
+    ex.cal.scope_note.as_ref().map(|n| format!(" {n}")).unwrap_or_default()
+}
+
 fn resolve_at(at: Option<&str>, clock: Timestamp) -> Result<Timestamp, ToolError> {
     match at {
         None => Ok(clock),
@@ -278,8 +282,11 @@ pub fn market_status(exchange: &str, at: Option<&str>, clock: Timestamp) -> Resu
         "is_open": is_open,
         "reason": reason,
         "status": status,
-        "explain": format!("{head}{tail} Regular session only; pre-market and after-hours are not modeled. {status_note}"),
+        "explain": format!("{head}{tail} Regular session only; pre-market and after-hours are not modeled.{} {status_note}", scope_suffix(&ex)),
     });
+    if let Some(n) = &ex.cal.scope_note {
+        out["exchange_scope"] = json!(n);
+    }
     if let Some(n) = closure_name {
         out["closure_name"] = json!(n);
     }
@@ -339,13 +346,17 @@ pub fn next_market_open(exchange: &str, at: Option<&str>, clock: Timestamp) -> R
         "seconds_until_open": next.open.as_second() - at.as_second(),
         "status": status,
         "explain": format!(
-            "Next {} open after the given instant is {}.{}{} Regular session only. {status_note}",
+            "Next {} open after the given instant is {}.{}{} Regular session only.{} {status_note}",
             ex.code,
             ex.local_clock(next.open),
             if next.early_close { " That session closes early." } else { "" },
-            why
+            why,
+            scope_suffix(&ex)
         ),
     });
+    if let Some(n) = &ex.cal.scope_note {
+        out["exchange_scope"] = json!(n);
+    }
     crate::merge(&mut out, meta_with(clock, Some(&ex.cal)));
     Ok(out)
 }

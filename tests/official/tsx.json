@@ -1,0 +1,817 @@
+{
+ "ontario": {
+  "count_text": "nine",
+  "holidays": [
+   "New Year's Day",
+   "Family Day",
+   "Good Friday",
+   "Victoria Day",
+   "Canada Day",
+   "Labour Day",
+   "Thanksgiving Day",
+   "Christmas Day",
+   "Boxing Day"
+  ],
+  "not_required": "While some employers give their employees a holiday on Easter Sunday, Easter Monday, the first Monday in August, or Remembrance Day, the employer is not required to do so under the ",
+  "sha256": "e4cdfd88536a121db905a299c03c127d201731dc7378964012dbdcc23772c7f1",
+  "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays"
+ },
+ "releases": [
+  {
+   "closed": [
+    "2015-10-12"
+   ],
+   "file": "2015/09/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2015-9-29-2015.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "f579b350fe30bd9f6d257b8c94b9a2a377781a6656fa947db78249c14e11e0c5"
+  },
+  {
+   "closed": [
+    "2015-12-25",
+    "2015-12-28",
+    "2016-01-01"
+   ],
+   "early_close": [
+    [
+     "2015-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2015/12/1/TMX-Group-Holiday-Operating-Schedule-2015-12-1-2015.pdf",
+   "kind": "year_end",
+   "sha256": "26d85b39c061127a1dfbc45fa607c4c9189cc29ff304679c4d1e5cb871807f56"
+  },
+  {
+   "closed": [
+    "2016-02-15"
+   ],
+   "file": "2016/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2016-2-2-2016.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "677a453d4f222ceb75e1c2bf9f7e7bfb5631a7aca1c44682faaac6402577c87c"
+  },
+  {
+   "closed": [
+    "2016-10-10"
+   ],
+   "file": "2016/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2016-10-3-2016.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "3f74bc3d4cce74a63d245646cd2c926dfdc030f9a781e7ac32d153da1ab0148e"
+  },
+  {
+   "closed": [
+    "2016-12-26",
+    "2016-12-27",
+    "2017-01-02"
+   ],
+   "early_close": [],
+   "file": "2016/11/1/TMX-Group-Holiday-Operating-Schedule-2016-11-30-2016.pdf",
+   "kind": "year_end",
+   "sha256": "d5ce37e50f9fd8ff848d801e339cbb03c2ab66900be971ca99c77ca6d63711f7"
+  },
+  {
+   "closed": [
+    "2017-02-20"
+   ],
+   "file": "2017/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2017-2-7-2017.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "bc0f063c94b639cd6c7ae67e5eb5fddb5df0647d7d9c6edea45cba331afc5974"
+  },
+  {
+   "closed": [
+    "2017-05-22"
+   ],
+   "file": "2017/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2017-5-16-2017.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "ef1920a8d76742fca8f757aea6249f068f6c1aa84d7d5dba38d7b83d979674e1"
+  },
+  {
+   "closed": [
+    "2017-07-03"
+   ],
+   "file": "2017/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2017-6-21-2017.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "0df6fab50ad11063251f181d621b6694be9a7c1fac538bce1971abc83d1df95f"
+  },
+  {
+   "closed": [
+    "2017-08-07"
+   ],
+   "file": "2017/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2017-7-25-2017.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "0ed9d341fd403eeb99d452772b0cec44322d324c4f9f8004dc2fef7ff2fa8bcb"
+  },
+  {
+   "closed": [
+    "2017-09-04"
+   ],
+   "file": "2017/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2017-8-29-2017.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "ecb19a0de5f0ef9b9f405d444ac1b60221666ef07603b4a0142294d71ee21145"
+  },
+  {
+   "closed": [
+    "2017-10-09"
+   ],
+   "file": "2017/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2017-10-5-2017.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "6351380f06d53cee7b8c4d63acbdcabcad4248fb32f88010bd678424e494f045"
+  },
+  {
+   "closed": [
+    "2017-12-25",
+    "2017-12-26",
+    "2018-01-01"
+   ],
+   "early_close": [],
+   "file": "2017/12/1/TMX-Group-Holiday-Operating-Schedule-2017-12-6-2017.pdf",
+   "kind": "year_end",
+   "sha256": "322831921885e99b0c5d9b2a1c4c5d20735efff3bb316a60499d617aa507f333"
+  },
+  {
+   "closed": [
+    "2018-02-19"
+   ],
+   "file": "2018/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2018-2-9-2018.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "a802f47b9281e50e9fdbe0013aeb72c5758ea1cf7af3f15965afa6cd6af8ef34"
+  },
+  {
+   "closed": [
+    "2018-03-30"
+   ],
+   "file": "2018/03/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2018-3-13-2018.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "19396d054236c3a5c24f8bafee3e9602d0251f0a95825f8b8d28c35aa8e2a689"
+  },
+  {
+   "closed": [
+    "2018-05-21"
+   ],
+   "file": "2018/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2018-5-3-2018.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "5562a62d54f3ddb91e36b6a6b0ccdade725099bd03c5a742301f9744d32ed84c"
+  },
+  {
+   "closed": [
+    "2018-07-02"
+   ],
+   "file": "2018/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2018-6-22-2018.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "a9436d93d187b9a898780b44ba8ab4f592ccb6f5c114d6dc337a8b0f9c05e0c3"
+  },
+  {
+   "closed": [
+    "2018-08-06"
+   ],
+   "file": "2018/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2018-7-24-2018.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "835bf321b7f2aa2f0efa6496a6889ac83dec21df4f6625ba6c11b2a6e39c2ffc"
+  },
+  {
+   "closed": [
+    "2018-09-03"
+   ],
+   "file": "2018/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2018-8-27-2018.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "301b36fd21930a2fddbb8b4504b3df7b86e1e36efdd7e20258d8e571c2ea1c61"
+  },
+  {
+   "closed": [
+    "2018-10-08"
+   ],
+   "file": "2018/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2018-10-1-2018.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "65df3a9999e2ab07d9d8d48954c4d9c5edd89808cace25d7000044720955dba3"
+  },
+  {
+   "closed": [
+    "2018-12-25",
+    "2018-12-26",
+    "2019-01-01"
+   ],
+   "early_close": [
+    [
+     "2018-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2018/11/1/TMX-Group-Holiday-Operating-Schedule-2018-11-26-2018.pdf",
+   "kind": "year_end",
+   "sha256": "581caedbbae09b1b21cc8ecfb30d522a5ee30553ab412b5bf918392da958a0f4"
+  },
+  {
+   "closed": [
+    "2019-02-18"
+   ],
+   "file": "2019/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2019-2-11-2019.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "64d28e9ec1d66fddd5df6e43294d42b8798357c8e0d7732b353dd81a80687d28"
+  },
+  {
+   "closed": [
+    "2019-04-19"
+   ],
+   "file": "2019/04/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2019-4-2-2019.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "2a15d0632d10cdb5c725d3ecd1b22311c5357d703d9e095a1b0071540710b991"
+  },
+  {
+   "closed": [
+    "2019-05-20"
+   ],
+   "file": "2019/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2019-5-7-2019.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "980e364ff9d8508e0058ba266844e4b56868b6284a51778ba17970c550565b2d"
+  },
+  {
+   "closed": [
+    "2019-07-01"
+   ],
+   "file": "2019/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2019-6-19-2019.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "51e211bb4af0da1431cc8c71b77e3e3840c08d37c446e55aed885b4968f2e12d"
+  },
+  {
+   "closed": [
+    "2019-08-05"
+   ],
+   "file": "2019/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2019-7-18-2019.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "1e3acbcee4066ae9b44fbcdb19d3d180a35a84a8469d02c7f84fb19d515d0a5b"
+  },
+  {
+   "closed": [
+    "2019-09-02"
+   ],
+   "file": "2019/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2019-8-27-2019.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "d7ec486c4b13f325880cd8426adad1d3718d74206df82b6477e57db0240d658d"
+  },
+  {
+   "closed": [
+    "2019-10-14"
+   ],
+   "file": "2019/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2019-10-8-2019.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "f315c9dc2186f476e8b97d1fb0eaabdf60771e7609fbe52441b91dcf09f66a28"
+  },
+  {
+   "closed": [
+    "2019-12-25",
+    "2019-12-26",
+    "2020-01-01"
+   ],
+   "early_close": [
+    [
+     "2019-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2019/12/1/TMX-Group-Holiday-Operating-Schedule-2019-12-12-2019.pdf",
+   "kind": "year_end",
+   "sha256": "580edc3d96f825f0ee905d80ec00d9e05847cd939fc0368465690a15a23a2a6d"
+  },
+  {
+   "closed": [
+    "2020-02-17"
+   ],
+   "file": "2020/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2020-2-7-2020.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "10f9d1c2d63ae3d682c442a1d29639cc47ad669418b58c1eeb895138b97defca"
+  },
+  {
+   "closed": [
+    "2020-04-10"
+   ],
+   "file": "2020/04/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2020-4-3-2020.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "c296aa25780035a159fb7889134f777fd30af5cfde47779e4c46c4405b26c94d"
+  },
+  {
+   "closed": [
+    "2020-05-18"
+   ],
+   "file": "2020/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2020-5-13-2020.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "4a92f258b58c07de2b8cddbb6f5386b213c7a775f8c7a949b1e9153a427942d9"
+  },
+  {
+   "closed": [
+    "2020-07-01"
+   ],
+   "file": "2020/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2020-6-25-2020.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "a74b17d32e3ae68d72e66113ff1ddf7b52c7136e2a847938b7a06b8be49b3ea8"
+  },
+  {
+   "closed": [
+    "2020-08-03"
+   ],
+   "file": "2020/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2020-7-22-2020.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "e46515effb2d8a3e130d9ea09044e1b3cc28f1fbe04c1eb78139aa73fcf2df1d"
+  },
+  {
+   "closed": [
+    "2020-09-07"
+   ],
+   "file": "2020/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2020-8-28-2020.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "f4ed19aa0c677fcf3cce632ace7aa19cd61f7997c0d0318cdb22a9b87f98af2d"
+  },
+  {
+   "closed": [
+    "2020-10-12"
+   ],
+   "file": "2020/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2020-10-1-2020.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "cddc35a0975488b07153b809639bc732aa01d878e7d20f7651f6318ad2b141fa"
+  },
+  {
+   "closed": [
+    "2020-12-25",
+    "2020-12-28",
+    "2021-01-01"
+   ],
+   "early_close": [
+    [
+     "2020-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2020/11/1/TMX-Group-Holiday-Operating-Schedule-2020-11-24-2020.pdf",
+   "kind": "year_end",
+   "sha256": "6e2aa9ae53e58bb8c2e370935bacdb9f8c1f48f7d888074f69e50186b5a9de59"
+  },
+  {
+   "closed": [
+    "2021-02-15"
+   ],
+   "file": "2021/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2021-2-8-2021.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "254b00651c80a18da45a6224d3f36cba948da949987bcb62d0af7204943ec837"
+  },
+  {
+   "closed": [
+    "2021-04-02"
+   ],
+   "file": "2021/03/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2021-3-24-2021.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "efc241f2c800aa911915fc4d922cc72daf8f124312f9cc13b92a2b6141ffeac8"
+  },
+  {
+   "closed": [
+    "2021-05-24"
+   ],
+   "file": "2021/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2021-5-18-2021.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "95b6cddeec2a1079198d111adb6a524bda2fcbe12025fcc2a1d58a03df79aaf8"
+  },
+  {
+   "closed": [
+    "2021-07-01"
+   ],
+   "file": "2021/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2021-6-25-2021.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "8d50bf18b5f8a9564ad6330e4597f4b00d143bebf95c196747f88ff9b3447f90"
+  },
+  {
+   "closed": [
+    "2021-08-02"
+   ],
+   "file": "2021/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2021-7-26-2021.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "13f2a592db2a84ce38a063c981f5853cbfe7143b130b9f77f85b0a5ce6938cd6"
+  },
+  {
+   "closed": [
+    "2021-09-06"
+   ],
+   "file": "2021/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2021.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "093bffaa4325623c3e4accc19a1792a5b86f56eb40277e4ae45f918746f8c14b"
+  },
+  {
+   "closed": [
+    "2021-10-11"
+   ],
+   "file": "2021/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2021.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "59a90babcf1bacd2a490a97741287af45cb2fea8f7235b616b22912bf3e07670"
+  },
+  {
+   "closed": [
+    "2021-12-27",
+    "2021-12-28",
+    "2022-01-03"
+   ],
+   "early_close": [
+    [
+     "2021-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2021/11/1/TMX-Group-Holiday-Operating-Schedule-2021.pdf",
+   "kind": "year_end",
+   "sha256": "93ef7eacfb00de861966a55ca1888930f131788cfbb8389cc74708dd964b29c5"
+  },
+  {
+   "closed": [
+    "2022-02-21"
+   ],
+   "file": "2022/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2022.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "1dd725f1a1f8e2ae46223e0c5383bcc6690998d193b104df7603a1b98acf90eb"
+  },
+  {
+   "closed": [
+    "2022-04-15"
+   ],
+   "file": "2022/03/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2022.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "41e7743defc7612207877262504dcca6d2c2d303026f35defdd1f4d8a9f1aebb"
+  },
+  {
+   "closed": [
+    "2022-05-23"
+   ],
+   "file": "2022/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2022.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "d5b2e97b62c84361dee2e2ad47ca19b9302ee2bb00399a7bc02cc3a7ee228a26"
+  },
+  {
+   "closed": [
+    "2022-07-01"
+   ],
+   "file": "2022/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2022.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "34874da245426f37f455f3b8b90158f012fdfbe1781a6d59d1b6afee710a87e5"
+  },
+  {
+   "closed": [
+    "2022-08-01"
+   ],
+   "file": "2022/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2022.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "c85b2cea09b8f12b2cb819ecf15096cbb6b4568f340c756734e32f2667cf3786"
+  },
+  {
+   "closed": [
+    "2022-09-05"
+   ],
+   "file": "2022/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2022.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "ac02206f50be1b53ff0fd828567b8ede2752e5991d862be3cba99ef227c4b6f1"
+  },
+  {
+   "closed": [
+    "2022-10-10"
+   ],
+   "file": "2022/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2022.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "3f43f8c613a238a90405087d9d02d4a9232b457c53ddf906ff80573fdfa1152c"
+  },
+  {
+   "closed": [
+    "2022-12-26",
+    "2022-12-27",
+    "2023-01-02"
+   ],
+   "early_close": [],
+   "file": "2022/12/1/TMX-Group-Holiday-Operating-Schedule-2022.pdf",
+   "kind": "year_end",
+   "sha256": "1a3cd46623e3fb804c521ad12520fb13c01bfc52ae9c73af3ea3177f7f329941"
+  },
+  {
+   "closed": [
+    "2023-02-20"
+   ],
+   "file": "2023/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2023.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "5f579bf6acfcb409830ae390aaf5021778323390725be9c3809130f220991eee"
+  },
+  {
+   "closed": [
+    "2023-04-07"
+   ],
+   "file": "2023/03/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2023.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "e84f80affa8097db01d3ed40b0f67d607793525dbbe4433e5479d78c50adda76"
+  },
+  {
+   "closed": [
+    "2023-05-22"
+   ],
+   "file": "2023/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2023.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "ddb260bcc1cab8db8f95e2d0faf4e2d8fafdffb3e31f025ccadb006d5be43468"
+  },
+  {
+   "closed": [
+    "2023-07-03"
+   ],
+   "file": "2023/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2023.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "dc75e3b2b80a72d3249e442a25158c044ada587c696c687a7e4ba093ed0b53eb"
+  },
+  {
+   "closed": [
+    "2023-08-07"
+   ],
+   "file": "2023/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2023.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "4b4d74c5dbc30272a450f5db727708b2b77f3eb5e8071f7d83204369e5db0049"
+  },
+  {
+   "closed": [
+    "2023-09-04"
+   ],
+   "file": "2023/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2023.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "4066f1668e7399cc2e7f461cd5bffe73617da1aea88f1bdc50b558bb977b5e21"
+  },
+  {
+   "closed": [
+    "2023-10-09"
+   ],
+   "file": "2023/10/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2023.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "4622e900df92615b63f39b3f1419a791c8d049950f02024cfd83504337fdb9c2"
+  },
+  {
+   "closed": [
+    "2023-12-25",
+    "2023-12-26",
+    "2024-01-01"
+   ],
+   "early_close": [],
+   "file": "2023/12/1/TMX-Group-Holiday-Operating-Schedule-2023.pdf",
+   "kind": "year_end",
+   "sha256": "f57e68657ad6550b7059db9033082437f96141296f4022066c5f3b07e3b05bfa"
+  },
+  {
+   "closed": [
+    "2024-02-19"
+   ],
+   "file": "2024/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2024.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "fc7b4482f75776dc6e5d99f0e8c9cd80b02938be3f65857d4a366da20524b146"
+  },
+  {
+   "closed": [
+    "2024-03-29"
+   ],
+   "file": "2024/03/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2024.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "864a050cbb7840c56c2e3b372341022da0c35d3f190afbca57a0eefd83c9a886"
+  },
+  {
+   "closed": [
+    "2024-05-20"
+   ],
+   "file": "2024/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2024.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "26936e8ae0feecdf94fca288bb475c83913ef1f5d3ac0b42a13b8b482546320d"
+  },
+  {
+   "closed": [
+    "2024-08-05"
+   ],
+   "file": "2024/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2024.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "e5d9a75f62ce282ea69fff0f4b8b939dc33974d4804305ea2233125587484c5e"
+  },
+  {
+   "closed": [
+    "2024-09-02"
+   ],
+   "file": "2024/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2024.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "e7a93caf68688a7a9b7fad38ce347fd46f9e5005851fa1925bcb139c9ad17cb9"
+  },
+  {
+   "closed": [
+    "2024-10-14"
+   ],
+   "file": "2024/09/1/TMX-Group-Thanksgiving-Holiday-Market-Closures-2024.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "cbe6802fdc8004704ce0c0e889abef45398ff4f5b5a46d51ec48ff0c4984744b"
+  },
+  {
+   "closed": [
+    "2024-12-25",
+    "2024-12-26",
+    "2025-01-01"
+   ],
+   "early_close": [
+    [
+     "2024-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "2024/12/1/TMX-Group-Holiday-Operating-Schedule-2024.pdf",
+   "kind": "year_end",
+   "sha256": "1f6897c023844c74ab5c0aa8f8965a5b4300ae343ca8df04c5f0b3f4c01bd4b6"
+  },
+  {
+   "closed": [
+    "2025-02-17"
+   ],
+   "file": "2025/02/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Family-Day-2025.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "e981f52c619786b844dee116ac656deb054fdcbb7bedb00992caced944acc154"
+  },
+  {
+   "closed": [
+    "2025-04-18"
+   ],
+   "file": "2025/04/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Good-Friday-2025.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "b2ff658b4178c6c04ef9a49f57d7e25fda022117d5ae71820d3979c4dccddc44"
+  },
+  {
+   "closed": [
+    "2025-05-19"
+   ],
+   "file": "2025/05/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Victoria-Day-2025.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "cc3aa1b3ad6b5910770c099f2320d17aa2fce0960816adaba5ca82c87148ca3a"
+  },
+  {
+   "closed": [
+    "2025-07-01"
+   ],
+   "file": "2025/06/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Canada-Day-2025.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "67d1a92f6170687b95b471667d57fe53ff5ab2b876b2d178de09c5d1b4009d4c"
+  },
+  {
+   "closed": [
+    "2025-08-04"
+   ],
+   "file": "2025/07/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Civic-Holiday-2025.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "e19962f68a520cf1af9021c8d26607c23d473c411a14c0298310dd8dcac74a56"
+  },
+  {
+   "closed": [
+    "2025-09-01"
+   ],
+   "file": "2025/08/1/Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Labour-Day-2025.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "10975568918803fd5a5db6ba8e98244621a3d29e9ef93042b3a81e3caf0b9e0f"
+  },
+  {
+   "closed": [
+    "2025-12-25",
+    "2025-12-26",
+    "2026-01-01"
+   ],
+   "early_close": [
+    [
+     "2025-12-24",
+     "13:00"
+    ]
+   ],
+   "file": "TMX-Group-Holiday-Operating-Schedule-2025.pdf",
+   "kind": "year_end",
+   "sha256": "e77d2935d0a3959e4f3f0fef8214dbdedfa1ec8cec0e14343017335883529aec"
+  },
+  {
+   "closed": [
+    "2025-10-13"
+   ],
+   "file": "TMX-Group-Thanksgiving-Holiday-Market-Closures-2025.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "244420fac4ae6951fe6378ce9f0f2a6ad56eead9398d3efa803a8eae25628612"
+  },
+  {
+   "closed": [
+    "2026-10-12"
+   ],
+   "file": "TMX-Group-Thanksgiving-Holiday-Market-Closures-2026.pdf",
+   "holiday": "Thanksgiving",
+   "kind": "single",
+   "sha256": "df428246daad656a06909ba5c46b092718b6f2f7bf879bc763eb5c5d01ef34c6"
+  },
+  {
+   "closed": [
+    "2026-07-01"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Canada-Day-2026.pdf",
+   "holiday": "Canada Day",
+   "kind": "single",
+   "sha256": "dce560c41ba4d706e7b99fb01309374340478494bc80e1f449c446b1cd789b3b"
+  },
+  {
+   "closed": [
+    "2026-08-03"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Civic-Holiday-2026.pdf",
+   "holiday": "Civic Holiday",
+   "kind": "single",
+   "sha256": "352e5e212cf10e67b608dc3b2824772ab242469f810c4d805cab04e5800e5996"
+  },
+  {
+   "closed": [
+    "2026-04-03"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Good-Friday-2026.pdf",
+   "holiday": "Good Friday",
+   "kind": "single",
+   "sha256": "45c4eceba0e46177aa4ffda333eda925fa6424e27a00c01841243ee78eac9393"
+  },
+  {
+   "closed": [
+    "2026-09-07"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Labour-Day-2026.pdf",
+   "holiday": "Labour Day",
+   "kind": "single",
+   "sha256": "df1ccb8e5a6eb440cf126c791e6758358c08ba7db42d51145ed4d55c5d93b80f"
+  },
+  {
+   "closed": [
+    "2026-05-18"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montral-Exchange-Closed-for-Victoria-Day-2026.pdf",
+   "holiday": "Victoria Day",
+   "kind": "single",
+   "sha256": "bce6f890c6465a76558fa79b961fc2ca140305eb08d0294aaacbfbcd84d1799b"
+  },
+  {
+   "closed": [
+    "2026-02-16"
+   ],
+   "file": "Toronto-Stock-Exchange-TSX-Venture-Exchange-TSX-Alpha-Exchange-and-Montreal-Exchange-Closed-for-Family-Day-2026.pdf",
+   "holiday": "Family Day",
+   "kind": "single",
+   "sha256": "d069ecf39d331cca5ca3ce0da8ef8b096fa6aa770beb3bd0c06fedc8bfb0d267"
+  }
+ ],
+ "retrieved": "2026-10-25"
+}
