@@ -41,7 +41,12 @@ COUNTRIES = {
     "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg", "MT": "Malta",
     "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "RO": "Romania",
     "SK": "Slovakia", "SI": "Slovenia", "ES": "Spain", "SE": "Sweden",
+    # Bank holidays are devolved. England and Wales share one list (identical in the library);
+    # the London Stock Exchange follows it. Scotland and Northern Ireland differ and are not modeled.
+    "GB": "United Kingdom (England and Wales)",
 }
+SUBDIV = {"GB": "ENG"}
+SCOPE_NOTES = {"GB": "Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled."}
 
 # Public name -> (exchange_calendars code, display name, aliases the engine accepts)
 EXCHANGES = {
@@ -57,10 +62,14 @@ EXCHANGES = {
     "XDUB": ("XDUB", "Euronext Dublin", ["DUBLIN"]),
     "XMIL": ("XMIL", "Euronext Milan", ["MILAN"]),
     "XOSL": ("XOSL", "Euronext Oslo", ["OSLO"]),
+    "XLON": ("XLON", "London Stock Exchange", ["LSE"]),
 }
 # Euronext began trading in September 2000, so its venues are covered from 2001.
 # Earlier years would be the separate national bourses (Paris Bourse, Amsterdam, ...).
 EXCHANGE_START_YEAR = {k: 2001 for k in ("XPAR", "XAMS", "XBRU", "XLIS", "XDUB", "XMIL", "XOSL")}
+# London is covered from 2001 too: the library models one fixed 08:00-16:30 session for every
+# year, and earlier trading hours and closures are not verified.
+EXCHANGE_START_YEAR["XLON"] = 2001
 
 
 def ymd(d) -> int:
@@ -89,15 +98,16 @@ def dump(path: Path, obj) -> bytes:
 def export_country(code: str, name: str) -> dict:
     import holidays
 
-    cls = holidays.country_holidays(code, years=2000).__class__
+    sub = SUBDIV.get(code)
+    cls = holidays.country_holidays(code, subdiv=sub, years=2000).__class__
     start_year = getattr(cls, "start_year", 1900)
     from_year = max(WINDOW_START.year, start_year)
     years = range(from_year, WINDOW_END.year + 1)
     try:
-        h = holidays.country_holidays(code, years=years, language="en_US")
+        h = holidays.country_holidays(code, subdiv=sub, years=years, language="en_US")
         lang = "en_US"
     except Exception:
-        h = holidays.country_holidays(code, years=years)
+        h = holidays.country_holidays(code, subdiv=sub, years=years)
         lang = h.default_language or "default"
     names, idx = [], {}
     rows = []
@@ -107,7 +117,9 @@ def export_country(code: str, name: str) -> dict:
             names.append(n)
         rows.append([ymd(d), idx[n]])
     weekend = sorted(h.weekend)
+    extra = {"scope_note": SCOPE_NOTES[code]} if code in SCOPE_NOTES else {}
     return {
+        **extra,
         "schema": 1, "kind": "holidays", "code": code, "name": name,
         "source": "holidays", "names_language": lang,
         "from_year": from_year, "to_year": WINDOW_END.year,

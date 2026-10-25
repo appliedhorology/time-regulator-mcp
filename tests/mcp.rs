@@ -249,7 +249,7 @@ fn new_tool_argument_errors_are_tool_errors() {
         ("add_business_days", json!({"date": "2026-11-20", "n": 99999, "calendar": "US"}), "invalid_argument"),
         ("is_business_day", json!({"date": "2026-11-20", "calendar": "XX"}), "invalid_calendar"),
         ("is_business_day", json!({"date": "2026-11-20"}), "invalid_argument"),
-        ("market_status", json!({"exchange": "LSE"}), "invalid_exchange"),
+        ("market_status", json!({"exchange": "TSX"}), "invalid_exchange"),
         ("market_status", json!({"exchange": "NYSE", "at": 5}), "invalid_argument"),
         ("staleness", json!({"timestamp": "2026-10-25T11:00:00Z", "max_age": "P1Y"}), "invalid_duration"),
         ("staleness", json!({"timestamp": "2026-10-25T11:00:00", "max_age": "5m"}), "invalid_timestamp"),

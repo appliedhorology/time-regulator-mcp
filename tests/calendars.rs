@@ -267,7 +267,7 @@ fn market_status_defaults_to_the_host_clock_and_validates_input() {
     // A closed day with no later session involved is confirmed.
     let s = markets::market_status("NYSE", Some("2026-10-24T15:00:00Z"), clock()).unwrap();
     assert_eq!(s["reason"], "weekend");
-    assert_eq!(markets::market_status("LSE", None, clock()).unwrap_err().code, "invalid_exchange");
+    assert_eq!(markets::market_status("TSX", None, clock()).unwrap_err().code, "invalid_exchange");
     for bad in ["2026-11-18T14:30:00", "2026-11-18", "yesterday", "2026-11-18T14:30:00Z[UTC]", ""] {
         let e = markets::market_status("NYSE", Some(bad), clock()).unwrap_err();
         assert_eq!(e.code, "invalid_timestamp", "{bad}");
@@ -391,4 +391,44 @@ fn euronext_coverage_starts_2001() {
     let r = markets::next_market_open("XOSL", Some("2026-04-01T20:00:00Z"), clock()).unwrap();
     // Wednesday 1 April 2026 is Oslo's half day; Maundy Thursday and Good Friday, Easter Monday follow.
     assert_eq!(r["next_open"]["date"], "2026-04-07");
+}
+
+// ---- London ----
+
+#[test]
+fn lse_follows_england_and_wales_bank_holidays() {
+    // Summer bank holiday 2026-08-31 and Boxing Day substitute 2026-12-28: closed. Scotland's 2 January is not.
+    for d in ["2026-08-31", "2026-12-28", "2026-04-06", "2022-09-19", "2023-05-08"] {
+        let r = markets::market_status("LSE", Some(&format!("{d}T12:00:00Z")), clock()).unwrap();
+        assert_eq!(r["reason"], "holiday", "{d}");
+        assert_eq!(r["exchange"]["requested"], "LSE");
+        assert_eq!(r["exchange"]["code"], "XLON");
+    }
+    assert_eq!(markets::market_status("XLON", Some("2026-01-02T12:00:00Z"), clock()).unwrap()["state"], "open");
+    // Half days close at 12:30 London time.
+    let r = markets::market_status("XLON", Some("2026-12-24T11:00:00Z"), clock()).unwrap();
+    assert_eq!(r["session"]["early_close"], true);
+    assert!(r["session"]["closes_at_local"].as_str().unwrap().contains("T12:30"));
+    // Summer: 08:00 BST is 07:00 UTC.
+    let r = markets::market_status("XLON", Some("2026-07-01T07:00:00Z"), clock()).unwrap();
+    assert_eq!(r["state"], "open");
+    assert_eq!(markets::market_status("XLON", Some("2026-07-01T06:59:59Z"), clock()).unwrap()["reason"], "before_open");
+    assert_eq!(code(ibd("2000-12-29", "XLON")), "out_of_coverage");
+}
+
+#[test]
+fn gb_calendar_uses_england_and_wales_list() {
+    let r = ibd("2026-12-28", "uk").unwrap();
+    assert_eq!(r["calendar"], "GB");
+    assert_eq!(r["calendar_requested"], "UK");
+    assert_eq!(r["reason"], "holiday");
+    assert!(r["calendar_name"].as_str().unwrap().contains("England and Wales"));
+    let explain = r["explain"].as_str().unwrap();
+    assert!(explain.contains("England and Wales") && explain.contains("Scotland and Northern Ireland holidays are not modeled"));
+    assert!(r["calendar_scope"].as_str().unwrap().contains("not modeled"));
+    assert!(add("2026-08-28", 1, "UK").unwrap()["explain"].as_str().unwrap().contains("Scotland and Northern Ireland"));
+    assert!(ibd("2026-12-28", "DE").unwrap().get("calendar_scope").is_none());
+    assert_eq!(ibd("2026-01-02", "GB").unwrap()["is_business_day"], true);
+    let r = add("2026-08-28", 1, "GB").unwrap();
+    assert_eq!(r["result_date"], "2026-09-01");
 }

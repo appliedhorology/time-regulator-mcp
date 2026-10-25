@@ -56,6 +56,8 @@ pub(crate) struct HolidayFile {
     weekend: Vec<i8>,
     names: Vec<String>,
     holidays: Vec<(i32, usize)>,
+    #[serde(default)]
+    scope_note: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -96,6 +98,8 @@ pub struct DayCalendar {
     pub code: String,
     pub name: String,
     pub kind: &'static str,
+    /// Limits of what the calendar covers, e.g. which UK nations are not modeled.
+    pub scope_note: Option<String>,
     pub first: Date,
     pub last: Date,
     weekend: [bool; 7],
@@ -118,6 +122,7 @@ impl DayCalendar {
             code: f.code,
             name: f.name,
             kind: "country",
+            scope_note: f.scope_note,
             first: Date::constant(f.from_year, 1, 1),
             last: Date::constant(f.to_year, 12, 31),
             weekend: Self::weekend_mask(&f.weekend),
@@ -131,6 +136,7 @@ impl DayCalendar {
             code: f.code.clone(),
             name: f.name.clone(),
             kind: "exchange",
+            scope_note: None,
             first: from_ymd(f.from),
             last: from_ymd(f.to),
             weekend: Self::weekend_mask(&f.weekend),
@@ -222,6 +228,8 @@ pub fn load(raw: &str, field: &str) -> Result<Rc<DayCalendar>, ToolError> {
     let mut code = clean_code(raw, field)?;
     if code == "EL" {
         code = "GR".into(); // EU code for Greece
+    } else if code == "UK" {
+        code = "GB".into(); // common alias for the ISO code
     }
     if let Some(hit) = CACHE.with(|c| c.borrow().get(&code).cloned()) {
         return Ok(hit);
@@ -304,6 +312,10 @@ fn day_label(d: Date) -> String {
 
 // ---- tools ----
 
+fn scope_suffix(cal: &DayCalendar) -> String {
+    cal.scope_note.as_ref().map(|n| format!(" {n}")).unwrap_or_default()
+}
+
 pub fn is_business_day(date: &str, calendar: &str, clock: Timestamp) -> Result<Value, ToolError> {
     let cal = load(calendar, "calendar")?;
     let d = parse_date("date", date)?;
@@ -330,9 +342,12 @@ pub fn is_business_day(date: &str, calendar: &str, clock: Timestamp) -> Result<V
         "is_business_day": reason == "business_day",
         "reason": reason,
         "status": status,
-        "explain": format!("{why} {status_note}"),
+        "explain": format!("{why}{} {status_note}", scope_suffix(&cal)),
         "calendar_coverage": cal.coverage_text(),
     });
+    if let Some(n) = &cal.scope_note {
+        out["calendar_scope"] = json!(n);
+    }
     if let Some(h) = holiday {
         out["holiday_name"] = json!(h);
     }
@@ -420,9 +435,12 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
         "skipped_holiday_count": holidays.len(),
         "skipped_holidays": holidays.iter().take(MAX_SKIPPED_LISTED).map(|(d, n)| json!({"date": d.to_string(), "name": n})).collect::<Vec<_>>(),
         "status": status,
-        "explain": explain,
+        "explain": format!("{explain}{}", scope_suffix(&cal)),
         "calendar_coverage": cal.coverage_text(),
     });
+    if let Some(n) = &cal.scope_note {
+        out["calendar_scope"] = json!(n);
+    }
     crate::merge(&mut out, meta_with(clock, Some(&cal)));
     Ok(out)
 }
