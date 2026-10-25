@@ -1,0 +1,24 @@
+{
+  "note": "Differences between the engine and a published schedule that are explained by a closure announced after that schedule was published. Each entry names the evidence.",
+  "differences": [
+    {
+      "exchange": "NYSE",
+      "date": "2025-01-09",
+      "kind": "holiday",
+      "explanation": "National Day of Mourning for President Jimmy Carter. NYSE closed its equity and options markets. The 2024 and 2025 calendars were published before this ad hoc closure was announced.",
+      "evidence": "NYSE Regulation Regulatory Memo RM-25-01 (2025-01-02), 'the market closure in connection with the National Day of Mourning on January 9, 2025'. Also the NYSE press release 'The New York Stock Exchange Will Close Markets on January 9 to Honor the Passing of Former President Jimmy Carter on National Day of Mourning' (ir.theice.com, Business Wire 2024-12-30), seen in search results; the page itself returned 403 to our fetch.",
+      "url": "https://www.nyse.com/publicdocs/nyse/markets/arca-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf",
+      "sha256": "a4640ce5466cfa262cfe387a20f97b3bbc7ee213a9ce819c4ac7d3717db493c7",
+      "verification": "primary source text read"
+    },
+    {
+      "exchange": "NASDAQ",
+      "date": "2025-01-09",
+      "kind": "holiday",
+      "explanation": "Same closure. Nasdaq closed all U.S. equities and options markets. The Nasdaq trading calendar PDF for 2025 predates it.",
+      "evidence": "Nasdaq article 'Stock Market Will Be Closed on January 9, 2025' (nasdaq.com/articles/stock-market-will-be-closed-january-9-2025). Only the headline and snippet were seen in search results; the page returned 403 and timed out when fetched, so its text was not read.",
+      "url": "https://www.nasdaq.com/articles/stock-market-will-be-closed-january-9-2025",
+      "verification": "Nasdaq 2025-01-09 closure is backed only by the NYSE memo RM-25-01 and the exchange_calendars library; no Nasdaq primary source text was read"
+    }
+  ]
+}

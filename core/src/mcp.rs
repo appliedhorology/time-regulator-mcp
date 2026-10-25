@@ -3,7 +3,7 @@
 //! Serves the modern revision (2026-07-28, per-request metadata, no session)
 //! and the legacy initialize-based revisions without issuing sessions.
 
-use crate::{convert, meta, now, safe_echo, Disambiguation, ToolError};
+use crate::{calendars, convert, markets, meta, now, safe_echo, staleness, Disambiguation, ToolError};
 use base64::Engine;
 use jiff::Timestamp;
 use serde_json::{json, Map, Value};
@@ -204,7 +204,7 @@ fn dispatch(id: Value, method: &str, params: Option<&Map<String, Value>>, modern
             };
             match call_tool(name, &args, at) {
                 Some(result) => ok(result),
-                None => Response::json(200, rpc_error(id, -32602, "Unknown tool. Available tools: now, convert", None)),
+                None => Response::json(200, rpc_error(id, -32602, "Unknown tool. Available tools: now, convert, is_business_day, add_business_days, market_status, next_market_open, staleness", None)),
             }
         }
         _ => {
@@ -246,6 +246,82 @@ fn tool_definitions() -> Value {
                 "additionalProperties": false
             },
             "annotations": { "title": "Convert time between timezones", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+        },
+        {
+            "name": "is_business_day",
+            "title": "Is it a business day",
+            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ). National holidays only, no regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "date": { "type": "string", "description": "Calendar date, YYYY-MM-DD.", "maxLength": 10 },
+                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or NYSE or NASDAQ.", "maxLength": 16 }
+                },
+                "required": ["date", "calendar"],
+                "additionalProperties": false
+            },
+            "annotations": { "title": "Is it a business day", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+        },
+        {
+            "name": "add_business_days",
+            "title": "Add business days",
+            "description": "Move a date forward or back by n business days on a calendar, skipping weekends and holidays, and name the holidays skipped. The start date is not counted. n may be negative; n=0 returns the date. |n| is limited to 3650 and the result must stay inside 1990-2040. Calendars as in is_business_day (US, EU member states, NYSE, NASDAQ). Results after today are `projected`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "date": { "type": "string", "description": "Start date, YYYY-MM-DD.", "maxLength": 10 },
+                    "n": { "type": "integer", "description": "Business days to add. Negative goes back.", "minimum": -3650, "maximum": 3650 },
+                    "calendar": { "type": "string", "description": "US, an EU member state code such as DE or FR, or NYSE or NASDAQ.", "maxLength": 16 }
+                },
+                "required": ["date", "n", "calendar"],
+                "additionalProperties": false
+            },
+            "annotations": { "title": "Add business days", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+        },
+        {
+            "name": "market_status",
+            "title": "Market open or closed",
+            "description": "Whether an exchange (NYSE or NASDAQ) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "exchange": { "type": "string", "description": "NYSE or NASDAQ.", "maxLength": 16 },
+                    "at": { "type": "string", "description": "Optional instant to check, ISO 8601 with a UTC offset (2026-11-27T15:00:00Z). Defaults to now.", "maxLength": 64 }
+                },
+                "required": ["exchange"],
+                "additionalProperties": false
+            },
+            "annotations": { "title": "Market open or closed", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false }
+        },
+        {
+            "name": "next_market_open",
+            "title": "Next market open",
+            "description": "The next time an exchange (NYSE or NASDAQ) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "exchange": { "type": "string", "description": "NYSE or NASDAQ.", "maxLength": 16 },
+                    "at": { "type": "string", "description": "Optional instant to search after, ISO 8601 with a UTC offset. Defaults to now.", "maxLength": 64 }
+                },
+                "required": ["exchange"],
+                "additionalProperties": false
+            },
+            "annotations": { "title": "Next market open", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false }
+        },
+        {
+            "name": "staleness",
+            "title": "Is this data stale",
+            "description": "Whether a timestamp is older than max_age, measured against the host clock. Stale means strictly older than max_age. Returns the age, the margin, and flags timestamps in the future (clock skew).",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "timestamp": { "type": "string", "description": "ISO 8601 instant with a UTC offset, for example 2026-03-08T07:30:00Z.", "maxLength": 64 },
+                    "max_age": { "type": "string", "description": "Longest acceptable age: ISO 8601 duration (PT15M, P1D, P2W) or short form (90s, 15m, 2h, 1d, 1h30m). 1 second to 3660 days.", "maxLength": 32 }
+                },
+                "required": ["timestamp", "max_age"],
+                "additionalProperties": false
+            },
+            "annotations": { "title": "Is this data stale", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false }
         }
     ])
 }
@@ -262,8 +338,40 @@ fn str_arg<'a>(args: &'a Map<String, Value>, key: &str) -> Result<&'a str, ToolE
     }
 }
 
+fn opt_str_arg<'a>(args: &'a Map<String, Value>, key: &str) -> Result<Option<&'a str>, ToolError> {
+    match args.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) => Ok(Some(s)),
+        _ => Err(ToolError {
+            code: "invalid_argument",
+            message: format!("Argument '{key}' must be a string."),
+            summary: None,
+            details: Value::Null,
+        }),
+    }
+}
+
+fn int_arg(args: &Map<String, Value>, key: &str) -> Result<i64, ToolError> {
+    match args.get(key).and_then(Value::as_i64) {
+        Some(n) => Ok(n),
+        None => Err(ToolError {
+            code: "invalid_argument",
+            message: format!("Argument '{key}' is required and must be an integer."),
+            summary: None,
+            details: Value::Null,
+        }),
+    }
+}
+
 fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Value> {
     let result = match name {
+        "is_business_day" => str_arg(args, "date").and_then(|d| calendars::is_business_day(d, str_arg(args, "calendar")?, at)),
+        "add_business_days" => (|| {
+            calendars::add_business_days(str_arg(args, "date")?, int_arg(args, "n")?, str_arg(args, "calendar")?, at)
+        })(),
+        "market_status" => (|| markets::market_status(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
+        "next_market_open" => (|| markets::next_market_open(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
+        "staleness" => (|| staleness::staleness(str_arg(args, "timestamp")?, str_arg(args, "max_age")?, at))(),
         "now" => str_arg(args, "timezone").and_then(|tz| now(tz, at)),
         "convert" => (|| {
             let time = str_arg(args, "time")?;

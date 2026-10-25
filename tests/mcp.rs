@@ -64,12 +64,15 @@ fn convert_description_says_earlier_and_later_are_instants() {
 }
 
 #[test]
-fn tools_list_has_two_tools() {
+fn tools_list_has_all_tools() {
     let (s, b) = modern("tools/list", None, json!({}));
     assert_eq!(s, 200);
     let tools = b.unwrap()["result"]["tools"].clone();
     let names: Vec<&str> = tools.as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect();
-    assert_eq!(names, ["now", "convert"]);
+    assert_eq!(
+        names,
+        ["now", "convert", "is_business_day", "add_business_days", "market_status", "next_market_open", "staleness"]
+    );
 }
 
 #[test]
@@ -211,4 +214,63 @@ fn origin_validation() {
 fn non_scalar_id_is_rejected() {
     let (s, _) = post(H { version: None, mcp_method: None, mcp_name: None, origin: None }, &json!({"jsonrpc":"2.0","id":{"a":1},"method":"ping"}));
     assert_eq!(s, 400);
+}
+
+fn call(name: &str, args: Value) -> Value {
+    let (s, b) = modern("tools/call", Some(name), json!({"name": name, "arguments": args}));
+    assert_eq!(s, 200);
+    b.unwrap()["result"].clone()
+}
+
+#[test]
+fn new_tools_over_the_protocol() {
+    let r = call("is_business_day", json!({"date": "2026-11-26", "calendar": "US"}));
+    assert_eq!(r["isError"], false);
+    assert_eq!(r["structuredContent"]["holiday_name"], "Thanksgiving Day");
+
+    let r = call("add_business_days", json!({"date": "2026-11-20", "n": 5, "calendar": "NYSE"}));
+    assert_eq!(r["structuredContent"]["result_date"], "2026-11-30");
+
+    let r = call("market_status", json!({"exchange": "NYSE", "at": "2026-11-18T15:00:00Z"}));
+    assert_eq!(r["structuredContent"]["state"], "open");
+
+    let r = call("next_market_open", json!({"exchange": "NASDAQ"}));
+    assert_eq!(r["structuredContent"]["next_open"]["date"], "2026-10-26");
+
+    let r = call("staleness", json!({"timestamp": "2026-10-25T11:00:00Z", "max_age": "PT15M"}));
+    assert_eq!(r["structuredContent"]["is_stale"], true);
+}
+
+#[test]
+fn new_tool_argument_errors_are_tool_errors() {
+    for (name, args, code) in [
+        ("add_business_days", json!({"date": "2026-11-20", "n": "5", "calendar": "US"}), "invalid_argument"),
+        ("add_business_days", json!({"date": "2026-11-20", "n": 5.5, "calendar": "US"}), "invalid_argument"),
+        ("add_business_days", json!({"date": "2026-11-20", "n": 99999, "calendar": "US"}), "invalid_argument"),
+        ("is_business_day", json!({"date": "2026-11-20", "calendar": "XX"}), "invalid_calendar"),
+        ("is_business_day", json!({"date": "2026-11-20"}), "invalid_argument"),
+        ("market_status", json!({"exchange": "LSE"}), "invalid_exchange"),
+        ("market_status", json!({"exchange": "NYSE", "at": 5}), "invalid_argument"),
+        ("staleness", json!({"timestamp": "2026-10-25T11:00:00Z", "max_age": "P1Y"}), "invalid_duration"),
+        ("staleness", json!({"timestamp": "2026-10-25T11:00:00", "max_age": "5m"}), "invalid_timestamp"),
+    ] {
+        let r = call(name, args.clone());
+        assert_eq!(r["isError"], true, "{name} {args}");
+        assert_eq!(r["structuredContent"]["error"]["code"], code, "{name} {args}");
+        assert_eq!(r["structuredContent"]["clock_source"], "cloudflare-host");
+    }
+}
+
+#[test]
+fn tool_descriptions_state_limits() {
+    let (_, b) = modern("tools/list", None, json!({}));
+    let tools = b.unwrap()["result"]["tools"].clone();
+    let text = |n: &str| tools.as_array().unwrap().iter().find(|t| t["name"] == n).unwrap().to_string();
+    assert!(text("add_business_days").contains("3650") && text("add_business_days").contains("1990-2040"));
+    assert!(text("is_business_day").contains("National holidays only"));
+    assert!(text("market_status").contains("pre-market and after-hours are not modeled"));
+    assert!(text("staleness").contains("strictly older"));
+    for t in tools.as_array().unwrap() {
+        assert_eq!(t["inputSchema"]["additionalProperties"], false, "{}", t["name"]);
+    }
 }

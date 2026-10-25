@@ -8,6 +8,7 @@ license = "Apache-2.0"
 jiff = { version = "0.2", default-features = false, features = ["std"] }
 serde_json = "1"
 base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
 
 [[bin]]
 name = "engine_eval"
@@ -20,3 +21,7 @@ path = "../tests/dst.rs"
 [[test]]
 name = "mcp"
 path = "../tests/mcp.rs"
+
+[[test]]
+name = "calendars"
+path = "../tests/calendars.rs"

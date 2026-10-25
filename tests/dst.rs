@@ -231,7 +231,7 @@ fn responses_carry_audit_fields() {
     assert_eq!(r["clock_source"], "cloudflare-host");
     assert_eq!(r["retrieved_at"], "2026-10-25T12:00:00.000Z");
     assert!(r["tzdata_version"].as_str().unwrap().len() >= 5);
-    assert!(r["calendar_data_version"].is_null());
+    assert!(r["calendar_data_version"].as_str().unwrap().starts_with("2026-10-25+"));
     assert!(!r["explain"].as_str().unwrap().is_empty());
 }
 

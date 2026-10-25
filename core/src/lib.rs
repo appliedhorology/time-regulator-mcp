@@ -4,7 +4,10 @@
 //! never reads a clock itself and works the same natively and in WASM.
 //! Zone rules come from IANA tzdata compiled by `tools/build_tzdata.py`.
 
+pub mod calendars;
+pub mod markets;
 pub mod mcp;
+pub mod staleness;
 pub mod tzdb;
 
 use jiff::civil::DateTime;
@@ -35,14 +38,14 @@ pub struct ToolError {
 }
 
 impl ToolError {
-    fn new(code: &'static str, message: impl Into<String>) -> Self {
+    pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
         Self { code, message: message.into(), summary: None, details: Value::Null }
     }
-    fn with(mut self, details: Value) -> Self {
+    pub(crate) fn with(mut self, details: Value) -> Self {
         self.details = details;
         self
     }
-    fn summarized(mut self, summary: String) -> Self {
+    pub(crate) fn summarized(mut self, summary: String) -> Self {
         self.summary = Some(summary);
         self
     }
@@ -50,13 +53,26 @@ impl ToolError {
 
 /// Fields attached to every response, success or error.
 pub fn meta(at: Timestamp) -> Value {
-    json!({
+    meta_with(at, None)
+}
+
+/// Like `meta`, plus the coverage of the specific calendar a tool used.
+pub(crate) fn meta_with(at: Timestamp, cal: Option<&calendars::DayCalendar>) -> Value {
+    let (from, to) = calendars::window();
+    let mut v = json!({
         "retrieved_at": fmt_utc(at),
         "tzdata_version": tzdata_version(),
-        "calendar_data_version": null,
+        "calendar_data_version": calendars::data_version(),
         "clock_source": CLOCK_SOURCE,
-        "coverage": { "timezones": format!("{MIN_YEAR}-{MAX_YEAR}"), "calendars": null },
-    })
+        "coverage": {
+            "timezones": format!("{MIN_YEAR}-{MAX_YEAR}"),
+            "calendars": format!("{}-{}", from.year(), to.year()),
+        },
+    });
+    if let Some(c) = cal {
+        v["calendar_coverage"] = json!(c.coverage_text());
+    }
+    v
 }
 
 /// Echo user text only if it is short and made of plain identifier characters.
@@ -67,11 +83,11 @@ pub fn safe_echo(s: &str) -> String {
     if ok { s.to_string() } else { "<invalid>".to_string() }
 }
 
-fn year_of(ts: Timestamp) -> i16 {
+pub(crate) fn year_of(ts: Timestamp) -> i16 {
     ts.to_zoned(TimeZone::UTC).year()
 }
 
-fn fmt_civil(d: DateTime) -> String {
+pub(crate) fn fmt_civil(d: DateTime) -> String {
     let ms = d.subsec_nanosecond() / 1_000_000;
     format!(
         "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}",
@@ -79,13 +95,13 @@ fn fmt_civil(d: DateTime) -> String {
     )
 }
 
-fn fmt_utc(ts: Timestamp) -> String {
+pub(crate) fn fmt_utc(ts: Timestamp) -> String {
     format!("{}Z", fmt_civil(ts.to_zoned(TimeZone::UTC).datetime()))
 }
 
 /// `+HH:MM`, or `+HH:MM:SS` for the few historical offsets with seconds
 /// (for example Africa/Monrovia before 1972), so local times stay exact.
-fn fmt_offset(secs: i32) -> String {
+pub(crate) fn fmt_offset(secs: i32) -> String {
     let sign = if secs < 0 { '-' } else { '+' };
     let a = secs.abs();
     if a % 60 == 0 {
@@ -95,7 +111,7 @@ fn fmt_offset(secs: i32) -> String {
     }
 }
 
-fn parse_tz(field: &str, s: &str) -> Result<Zone, ToolError> {
+pub(crate) fn parse_tz(field: &str, s: &str) -> Result<Zone, ToolError> {
     if s.is_empty() || s.len() > MAX_INPUT_LEN {
         return Err(ToolError::new("invalid_timezone", format!("{field} must be an IANA timezone name such as America/New_York.")));
     }
@@ -112,6 +128,14 @@ fn wall_label(wall: DateTime) -> String {
     let w = fmt_civil(wall);
     let w = w.strip_suffix(".000").unwrap_or(&w);
     format!("{} {}", w.get(11..).unwrap_or(w), w.get(..10).unwrap_or(""))
+}
+
+/// RFC 3339 local time of `ts` in `zone`, for example 2026-03-08T01:30:00-05:00.
+pub(crate) fn local_time_string(zone: &Zone, ts: Timestamp) -> String {
+    let secs = zone.tz.to_offset_info(ts).offset().seconds();
+    let wall = fmt_civil(zone.tz.to_datetime(ts));
+    let wall = wall.strip_suffix(".000").unwrap_or(&wall);
+    format!("{wall}{}", fmt_offset(secs))
 }
 
 fn local_view(zone: &Zone, ts: Timestamp) -> Value {
@@ -158,7 +182,7 @@ fn label(c: &Value) -> String {
     )
 }
 
-fn check_year(year: i16) -> Result<(), ToolError> {
+pub(crate) fn check_year(year: i16) -> Result<(), ToolError> {
     if (MIN_YEAR..=MAX_YEAR).contains(&year) {
         Ok(())
     } else {
@@ -416,7 +440,7 @@ pub fn convert(
     Ok(out)
 }
 
-fn merge(dst: &mut Value, src: Value) {
+pub(crate) fn merge(dst: &mut Value, src: Value) {
     if let (Some(d), Value::Object(s)) = (dst.as_object_mut(), src) {
         d.extend(s);
     }
