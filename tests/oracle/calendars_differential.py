@@ -32,7 +32,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 META = json.loads((ROOT / "core" / "data" / "calendars" / "META.json").read_text())
 GENERATED = dt.date.fromisoformat(META["generated"])
 CLOCK = dt.datetime(2026, 10, 25, 12, 0, 0, tzinfo=dt.timezone.utc)  # engine_eval's fixed clock
@@ -356,8 +356,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=mp.cpu_count())
     ap.add_argument("--show", type=int, default=12)
     a = ap.parse_args()
-    if not ENGINE.exists():
-        sys.exit("build the engine first: cargo build --release -p trm-core --bin engine_eval")
+    ensure_engine()
     step = 37 if a.quick else 1  # every 37th day in quick mode
 
     t0 = time.time()

@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIXTURE = ROOT / "tests" / "official" / "lse.json"
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 PAGE = "https://www.londonstockexchange.com/equities-trading/business-days"
 GOVUK = "https://www.gov.uk/bank-holidays.json"
 PARAMS = "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/millennium-exchange-and-tradecho-business-parameters.xlsx"
@@ -160,8 +160,7 @@ def weekdays(a, b):
 
 
 def run_compare():
-    if not ENGINE.exists():
-        sys.exit("build the engine first: cargo build --release -p trm-core --bin engine_eval")
+    ensure_engine()
     fx = json.loads(FIXTURE.read_text())
     gov = {e["date"]: e["title"] for e in fx["govuk"]["england_and_wales"]}
     gfirst, glast = min(gov), max(gov)

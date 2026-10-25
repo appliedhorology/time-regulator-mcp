@@ -12,6 +12,8 @@ cargo build --release -p trm-core --bin engine_eval
 python3 tests/oracle/differential.py             # engine vs Python zoneinfo, every zone, 1970-2100
 python3 tests/oracle/differential.py --quick     # subset
 worker-build --release                           # Worker bundle (build/)
+# The oracle scripts rebuild engine_eval themselves and refuse a stale binary;
+# set TRM_NO_REBUILD=1 to skip the build and only check freshness.
 
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tests/oracle/calendars_differential.py   # calendars vs holidays and exchange_calendars, 1990-2040
@@ -19,6 +21,7 @@ python3 tests/oracle/official_schedules.py                # NYSE and Nasdaq vs t
 python3 tests/oracle/official_euronext.py                 # Euronext venues vs Euronext's published calendars
 python3 tests/oracle/official_lse.py                      # London Stock Exchange and UK bank holidays vs official sources
 python3 tests/oracle/official_xetra.py                    # Xetra vs Deutsche Boerse trading calendars
+.venv/bin/python -m unittest tests/oracle/test_engine_freshness.py   # oracle scripts cannot run on a stale engine binary
 ```
 
 Timezone data is IANA tzdata compiled by `tools/build_tzdata.py` into

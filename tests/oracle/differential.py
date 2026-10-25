@@ -34,7 +34,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 BLOB = ROOT / "core" / "data" / "tzdb.bin"
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 
 UTC = timezone.utc
 START = datetime(1970, 1, 3, tzinfo=UTC)
@@ -333,8 +333,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=mp.cpu_count())
     ap.add_argument("--show", type=int, default=15, help="mismatches to print")
     a = ap.parse_args()
-    if not ENGINE.exists():
-        sys.exit(f"build the engine first: cargo build --release -p trm-core --bin engine_eval ({ENGINE})")
+    ensure_engine()
 
     blob = load_blob(BLOB)
     names = sorted(blob)

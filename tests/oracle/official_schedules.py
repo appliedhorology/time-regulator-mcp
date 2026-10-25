@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIXTURE = ROOT / "tests" / "official" / "schedules.json"
 NASDAQ_PDF_FIXTURE = ROOT / "tests" / "official" / "nasdaq_pdf_calendars.json"
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 
 Q4 = "https://s2.q4cdn.com/154085107/files/doc_news"
 NYSE_RELEASES = [
@@ -244,8 +244,7 @@ def compare(exchange: str, label: str, years, official_hol, official_early, repo
 
 
 def run_compare():
-    if not ENGINE.exists():
-        sys.exit("build the engine first: cargo build --release -p trm-core --bin engine_eval")
+    ensure_engine()
     fx = json.loads(FIXTURE.read_text())
     pdfs = json.loads(NASDAQ_PDF_FIXTURE.read_text())
 

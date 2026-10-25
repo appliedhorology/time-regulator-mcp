@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIXTURE = ROOT / "tests" / "official" / "euronext.json"
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 URL = "https://live.euronext.com/en/resources/trading-hours-holidays"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -276,8 +276,7 @@ def engine_year(mic: str, year: int):
 
 
 def run_compare():
-    if not ENGINE.exists():
-        sys.exit("build the engine first: cargo build --release -p trm-core --bin engine_eval")
+    ensure_engine()
     fx = json.loads(FIXTURE.read_text())
     diffs, checked, notes = [], 0, []
     for year, markets in sorted(fx["years"].items()):

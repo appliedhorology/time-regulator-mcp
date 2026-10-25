@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIXTURE = ROOT / "tests" / "official" / "xetra.json"
-ENGINE = ROOT / "target" / "release" / "engine_eval"
+from engine_bin import ENGINE, ensure_engine  # noqa: E402
 PAGE = "https://cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours"
 PDFS = {
     2014: "https://www.eurexchange.com/resource/blob/281576/967747fbc75fa120c2142e05d2e40711/data/trading-calendar-2014.pdf",
@@ -131,8 +131,7 @@ def run_engine(queries):
 
 
 def run_compare():
-    if not ENGINE.exists():
-        sys.exit("build the engine first: cargo build --release -p trm-core --bin engine_eval")
+    ensure_engine()
     fx = json.loads(FIXTURE.read_text())
     official = {int(y): set(v["closed"]) for y, v in fx["calendars"].items()}
     source = {y: "yearly PDF" for y in official}
