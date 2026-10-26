@@ -1,0 +1,130 @@
+{
+ "country": "MT",
+ "evidence": [
+  "the twenty first day of September known as Jum 1-Indipendenza",
+  "the thirteenth day of December known as Jum ir-Repubblika",
+  "the thirty first day of March known as Jum il-Ħelsien",
+  "the eighth of September known as Jum il-Vittorja",
+  "the seventh day of June known as the Sette Giugno",
+  "1st January New Year’s Day",
+  "10th February Feast of St. Paul’s Shipwreck",
+  "19th March Feast of St. Joseph",
+  "1st May Workers’ Day",
+  "29th June Feast of St. Peter and St. Paul",
+  "15th August Feast of the Assumption",
+  "8th December Feast of the Immaculate Conception",
+  "25th December Christmas Day",
+  "Good Friday (no fixed date in the Schedule)"
+ ],
+ "kind": "rules",
+ "note": "Consolidated text dated 2021-02-12; amendments after that date, if any, are not in the retrieved version. Sundays are public holidays too. The Prime Minister may add or cancel days by Gazette notice (article 5(2)).",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 21,
+   "from_year": 1990,
+   "month": 9,
+   "name": "Jum 1-Indipendenza",
+   "type": "fixed"
+  },
+  {
+   "day": 13,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Jum ir-Repubblika",
+   "type": "fixed"
+  },
+  {
+   "day": 31,
+   "from_year": 1990,
+   "month": 3,
+   "name": "Jum il-Ħelsien",
+   "type": "fixed"
+  },
+  {
+   "day": 8,
+   "from_year": 1990,
+   "month": 9,
+   "name": "Jum il-Vittorja",
+   "type": "fixed"
+  },
+  {
+   "day": 7,
+   "from_year": 1990,
+   "month": 6,
+   "name": "the Sette Giugno",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 1990,
+   "month": 1,
+   "name": "New Year’s Day",
+   "type": "fixed"
+  },
+  {
+   "day": 10,
+   "from_year": 1990,
+   "month": 2,
+   "name": "Feast of St. Paul’s Shipwreck",
+   "type": "fixed"
+  },
+  {
+   "day": 19,
+   "from_year": 1990,
+   "month": 3,
+   "name": "Feast of St. Joseph",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 1990,
+   "month": 5,
+   "name": "Workers’ Day",
+   "type": "fixed"
+  },
+  {
+   "day": 29,
+   "from_year": 1990,
+   "month": 6,
+   "name": "Feast of St. Peter and St. Paul",
+   "type": "fixed"
+  },
+  {
+   "day": 15,
+   "from_year": 1990,
+   "month": 8,
+   "name": "Feast of the Assumption",
+   "type": "fixed"
+  },
+  {
+   "day": 8,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Feast of the Immaculate Conception",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Christmas Day",
+   "type": "fixed"
+  },
+  {
+   "from_year": 1990,
+   "name": "Good Friday",
+   "offset": -2,
+   "type": "easter"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 114191,
+   "name": "Laws of Malta, Cap. 252 National Holidays and other Public Holidays Act (Office of the Attorney General)",
+   "sha256": "6051a2ed151d82ca79cf8da5dff73f9af794c506f11862be1e91b49691771b6b",
+   "url": "https://legislation.mt/eli/cap/252/eng/pdf"
+  }
+ ],
+ "years": {}
+}

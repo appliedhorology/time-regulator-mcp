@@ -1,0 +1,177 @@
+{
+ "country": "AT",
+ "note": "City of Vienna publication of the nationwide statutory holidays under section 7 of the Arbeitsruhegesetz, one list per year.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 36642,
+   "name": "Stadt Wien (wien.gv.at), Gesetzliche Feiertage in Österreich (Arbeitsruhegesetz section 7)",
+   "sha256": "33520788201ba2ae45f9812858c76a4eebc867203b9a85fc20a1b182520ccd1c",
+   "url": "https://www.wien.gv.at/inhalt/feiertage"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Neujahr"
+   },
+   {
+    "date": "2026-01-06",
+    "name": "Heilige Drei Könige"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Ostermontag"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Staatsfeiertag"
+   },
+   {
+    "date": "2026-05-14",
+    "name": "Christi Himmelfahrt"
+   },
+   {
+    "date": "2026-05-25",
+    "name": "Pfingstmontag"
+   },
+   {
+    "date": "2026-06-04",
+    "name": "Fronleichnam"
+   },
+   {
+    "date": "2026-08-15",
+    "name": "Mariä Himmelfahrt"
+   },
+   {
+    "date": "2026-10-26",
+    "name": "Nationalfeiertag"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "Allerheiligen"
+   },
+   {
+    "date": "2026-12-08",
+    "name": "Mariä Empfängnis"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Christtag"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "Stefanitag"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "Neujahr"
+   },
+   {
+    "date": "2027-01-06",
+    "name": "Heilige Drei Könige"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "Ostermontag"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "Staatsfeiertag"
+   },
+   {
+    "date": "2027-05-06",
+    "name": "Christi Himmelfahrt"
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Pfingstmontag"
+   },
+   {
+    "date": "2027-05-27",
+    "name": "Fronleichnam"
+   },
+   {
+    "date": "2027-08-15",
+    "name": "Mariä Himmelfahrt"
+   },
+   {
+    "date": "2027-10-26",
+    "name": "Nationalfeiertag"
+   },
+   {
+    "date": "2027-11-01",
+    "name": "Allerheiligen"
+   },
+   {
+    "date": "2027-12-08",
+    "name": "Mariä Empfängnis"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "Christtag"
+   },
+   {
+    "date": "2027-12-26",
+    "name": "Stefanitag"
+   }
+  ],
+  "2028": [
+   {
+    "date": "2028-01-01",
+    "name": "Neujahr"
+   },
+   {
+    "date": "2028-01-06",
+    "name": "Heilige Drei Könige"
+   },
+   {
+    "date": "2028-04-17",
+    "name": "Ostermontag"
+   },
+   {
+    "date": "2028-05-01",
+    "name": "Staatsfeiertag"
+   },
+   {
+    "date": "2028-05-25",
+    "name": "Christi Himmelfahrt"
+   },
+   {
+    "date": "2028-06-05",
+    "name": "Pfingstmontag"
+   },
+   {
+    "date": "2028-06-15",
+    "name": "Fronleichnam"
+   },
+   {
+    "date": "2028-08-15",
+    "name": "Mariä Himmelfahrt"
+   },
+   {
+    "date": "2028-10-26",
+    "name": "Nationalfeiertag"
+   },
+   {
+    "date": "2028-11-01",
+    "name": "Allerheiligen"
+   },
+   {
+    "date": "2028-12-08",
+    "name": "Mariä Empfängnis"
+   },
+   {
+    "date": "2028-12-25",
+    "name": "Christtag"
+   },
+   {
+    "date": "2028-12-26",
+    "name": "Stefanitag"
+   }
+  ]
+ }
+}

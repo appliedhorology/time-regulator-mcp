@@ -1,0 +1,465 @@
+{
+ "country": "BE",
+ "note": "The 'jours fériés officiels' table only. Federal-administration days (2 and 15 November, 26 December) and regional days are listed separately and not compared.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 66784,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2020",
+   "sha256": "c605a0440f58906f5fbc806e37155670b5cc33db75f8739c0e3e2f6d7e085e61",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2020/",
+   "year": 2020
+  },
+  {
+   "bytes": 66889,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2021",
+   "sha256": "3c7e4147ad660e2dbe2eaff49ca7f11960ae167ba9ca8fdd422126a0393f66c8",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2021/",
+   "year": 2021
+  },
+  {
+   "bytes": 66767,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2022",
+   "sha256": "163747e25bb3c9c8ae85d54c27eb1a7c85afe5972e9404674ea794435a9d8d25",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2022/",
+   "year": 2022
+  },
+  {
+   "bytes": 66491,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2023",
+   "sha256": "d72e6ab8a6886c818ff8f267ff064d9281363cee8555baff1a5b8d8507cb8028",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2023/",
+   "year": 2023
+  },
+  {
+   "bytes": 66489,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2024",
+   "sha256": "aa7a1b1dcabcce602f2bc7355220040fc9ef09d06c68c7ba159205bfe39e1f53",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2024/",
+   "year": 2024
+  },
+  {
+   "bytes": 66492,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2025",
+   "sha256": "8b30448a3fa46b6401cafa360bdf2dff90d31ce4c8fd8b7d1fb4a1296d2d78fb",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2025/",
+   "year": 2025
+  },
+  {
+   "bytes": 66490,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2026",
+   "sha256": "e8abb326db582ba6e47eb5ef8aec60b8d9b5434e28e3768d8d7a5a82576595de",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2026/",
+   "year": 2026
+  },
+  {
+   "bytes": 66489,
+   "name": "Royal Observatory of Belgium, jours fériés officiels 2027",
+   "sha256": "bc80e5e1e5bd3291ed4ffe77a0d6675c3d11684562addac3c486409134ca740f",
+   "url": "https://robinfo.oma.be/fr/astro-info/calendrier/jours-feries-en-belgique/jours-feries-belges-2027/",
+   "year": 2027
+  }
+ ],
+ "years": {
+  "2020": [
+   {
+    "date": "2020-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2020-04-12",
+    "name": "Pâques"
+   },
+   {
+    "date": "2020-04-13",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2020-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2020-05-21",
+    "name": "Ascension"
+   },
+   {
+    "date": "2020-05-31",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2020-06-01",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2020-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2020-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2020-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2020-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2020-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2021": [
+   {
+    "date": "2021-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2021-04-04",
+    "name": "Pâques"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2021-05-13",
+    "name": "Ascension"
+   },
+   {
+    "date": "2021-05-23",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2021-05-24",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2021-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2021-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2021-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2021-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2022": [
+   {
+    "date": "2022-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2022-04-17",
+    "name": "Pâques"
+   },
+   {
+    "date": "2022-04-18",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2022-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2022-05-26",
+    "name": "Ascension"
+   },
+   {
+    "date": "2022-06-05",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2022-06-06",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2022-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2022-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2022-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2022-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2022-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2023": [
+   {
+    "date": "2023-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2023-04-09",
+    "name": "Pâques"
+   },
+   {
+    "date": "2023-04-10",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2023-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2023-05-18",
+    "name": "Ascension"
+   },
+   {
+    "date": "2023-05-28",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2023-05-29",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2023-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2023-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2023-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2023-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2023-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2024": [
+   {
+    "date": "2024-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2024-03-31",
+    "name": "Pâques"
+   },
+   {
+    "date": "2024-04-01",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2024-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2024-05-09",
+    "name": "Ascension"
+   },
+   {
+    "date": "2024-05-19",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2024-05-20",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2024-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2024-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2024-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2024-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2024-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2025": [
+   {
+    "date": "2025-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2025-04-20",
+    "name": "Pâques"
+   },
+   {
+    "date": "2025-04-21",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2025-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2025-05-29",
+    "name": "Ascension"
+   },
+   {
+    "date": "2025-06-08",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2025-06-09",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2025-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2025-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2025-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2025-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2025-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2026-04-05",
+    "name": "Pâques"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2026-05-14",
+    "name": "Ascension"
+   },
+   {
+    "date": "2026-05-24",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2026-05-25",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2026-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2026-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2026-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Noël"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2027-03-28",
+    "name": "Pâques"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2027-05-06",
+    "name": "Ascension"
+   },
+   {
+    "date": "2027-05-16",
+    "name": "Pentecôte"
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2027-07-21",
+    "name": "Fête Nationale"
+   },
+   {
+    "date": "2027-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2027-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2027-11-11",
+    "name": "Armistice"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "Noël"
+   }
+  ]
+ }
+}

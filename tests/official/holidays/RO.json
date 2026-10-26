@@ -1,0 +1,151 @@
+{
+ "country": "RO",
+ "evidence": [
+  "1 și 2 ianuarie",
+  "24 ianuarie",
+  "7 ianuarie",
+  "1 mai",
+  "1 iunie",
+  "30 noiembrie - Sfântul",
+  "1 decembrie",
+  "6, 7 ianuarie",
+  "Vinerea mare (Orthodox)",
+  "prima și a doua zi de Paști (Orthodox Easter)",
+  "prima și a doua zi de Rusalii (Orthodox Pentecost = Easter + 49)",
+  "Adormirea Maicii Domnului (15 August by the Orthodox calendar of Romania)",
+  "prima și a doua zi de Crăciun"
+ ],
+ "kind": "rules",
+ "note": "Current wording of Labour Code art. 139(1), applied from 2024. The Government's yearly decision on bridge days for budget-sector staff (art. 139(4)) is not covered. The Romanian Orthodox Easter is computed with the Orthodox rule; the page names the days, not the dates.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2024,
+   "month": 1,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 2,
+   "from_year": 2024,
+   "month": 1,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 24,
+   "from_year": 2024,
+   "month": 1,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 7,
+   "from_year": 2024,
+   "month": 1,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2024,
+   "month": 5,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2024,
+   "month": 6,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 30,
+   "from_year": 2024,
+   "month": 11,
+   "name": "Sfântul",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2024,
+   "month": 12,
+   "name": "sărbătoare legală",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 2024,
+   "month": 1,
+   "name": "Boboteaza",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2024,
+   "name": "Vinerea Mare",
+   "offset": -2,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 2024,
+   "name": "Paști (prima zi)",
+   "offset": 0,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 2024,
+   "name": "Paști (a doua zi)",
+   "offset": 1,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 2024,
+   "name": "Rusalii (prima zi)",
+   "offset": 49,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 2024,
+   "name": "Rusalii (a doua zi)",
+   "offset": 50,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "day": 15,
+   "from_year": 2024,
+   "month": 8,
+   "name": "Adormirea Maicii Domnului",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2024,
+   "month": 12,
+   "name": "Crăciun",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2024,
+   "month": 12,
+   "name": "Crăciun (a doua zi)",
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 27914,
+   "name": "Inspecția Muncii, REGES: Codul muncii, Sărbătorile legale (art. 139)",
+   "sha256": "e35183c40aec89b57e235791529bcc35d085c90501effa82991eb62c44c7d776",
+   "url": "https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/?faqid=8066"
+  }
+ ],
+ "years": {}
+}

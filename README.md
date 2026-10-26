@@ -22,6 +22,7 @@ python3 tests/oracle/official_euronext.py                 # Euronext venues vs E
 python3 tests/oracle/official_lse.py                      # London Stock Exchange and UK bank holidays vs official sources
 python3 tests/oracle/official_xetra.py                    # Xetra vs Deutsche Boerse trading calendars
 python3 tests/oracle/official_tsx.py                      # Toronto Stock Exchange and Ontario holidays vs TMX announcements
+python3 tests/oracle/official_holidays.py                  # national holidays (US, EU) vs government and central-bank sources
 .venv/bin/python -m unittest tests/oracle/test_engine_freshness.py   # oracle scripts cannot run on a stale engine binary
 ```
 
@@ -44,3 +45,24 @@ Exchange (`XTSE`) closes on the next weekday for Canada Day too, and on both 26 
 December when Christmas Day is a Sunday. `XETR` and the other exchanges keep their own
 trading calendars apart from the national holiday lists. These notes also appear in the
 `explain` and `calendar_scope` / `exchange_scope` fields.
+
+Official-source verification of national holidays: 22 countries are compared with
+official government, gazette or central-bank sources (`tests/oracle/official_holidays.py`,
+fixtures with source URLs and SHA-256 hashes in `tests/official/holidays/`): the US and
+21 of the 27 EU members (AT, BE, CY, CZ, DE, DK, ES, FR, GR, HR, IE, IT, LU, LV, MT, NL,
+PL, RO, SE, SI, SK). Years verified differ by country, from one year to 1990-2040 where
+the source is a statute. Every difference is listed in
+`tests/official/holidays/known_differences.json` with its explanation and whether it has
+official evidence; 19 of them (FR 2, GR 9, LV 8) are explained without official
+evidence. Six EU members are not verified, because no official source could be
+retrieved by program:
+
+- BG: lex.bg answers 403 and is not official; parliament.bg and dv.parliament.bg refused or timed out.
+- EE: Riigi Teataja and eesti.ee serve JavaScript pages with no text.
+- FI: there is no single holiday statute (only Independence Day has its own law), Finlex serves JavaScript pages, and no official dated list was found.
+- HU: njt.hu resets the connection and net.jogtar.hu is commercial; the decree naming the 2026 swaps was found but could not be retrieved.
+- LT: e-tar.lt, e-seimas.lrs.lt and vdi.lrv.lt return 403.
+- PT: Diario da Republica serves JavaScript pages and the PGDL page has only an index.
+
+Holidays for these six come from the `holidays` library only. History before the years
+verified, in every country, also rests on the library.

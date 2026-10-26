@@ -1,0 +1,123 @@
+{
+ "country": "GR",
+ "evidence": [
+  "η 28η Οκτωβρίου",
+  "η Εθνική εορτή της 25ης Μαρτίου",
+  "η πρώτη του έτους",
+  "τα Θεοφάνεια",
+  "η 1η Μαΐου",
+  "η της Κοιμήσεως της Θεοτόκου (15/8)",
+  "η πρώτη και δεύτερη ημέρα των Χριστουγέννων (25, 26/12)",
+  "(25, 26/12)",
+  "Καθαρά Δευτέρα",
+  "Μεγάλη Παρασκευή",
+  "Μεγάλο Σάββατο",
+  "Δευτέρα του Πάσχα",
+  "Αγίου Πνεύματος (Δευτέρα της Πεντηκοστής)"
+ ],
+ "kind": "rules",
+ "note": "Public-service holidays under Law 1157/1981. Conditional days (the Three Hierarchs for teachers, 17 November for higher-education institutions) and local holidays are excluded. The Orthodox Easter is computed with the Orthodox rule. The private-sector list (Law 4808/2021 art. 60) is a separate source that was not retrieved.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 28,
+   "from_year": 1990,
+   "month": 10,
+   "name": "28η Οκτωβρίου",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 1990,
+   "month": 3,
+   "name": "25η Μαρτίου",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 1990,
+   "month": 1,
+   "name": "Πρωτοχρονιά",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 1990,
+   "month": 1,
+   "name": "Θεοφάνεια",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 1990,
+   "month": 5,
+   "name": "Πρωτομαγιά",
+   "type": "fixed"
+  },
+  {
+   "day": 15,
+   "from_year": 1990,
+   "month": 8,
+   "name": "Κοίμηση της Θεοτόκου",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Χριστούγεννα",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Χριστούγεννα (δεύτερη ημέρα)",
+   "type": "fixed"
+  },
+  {
+   "from_year": 1990,
+   "name": "Καθαρά Δευτέρα",
+   "offset": -48,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 1990,
+   "name": "Μεγάλη Παρασκευή",
+   "offset": -2,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 1990,
+   "name": "Μεγάλο Σάββατο",
+   "offset": -1,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 1990,
+   "name": "Δευτέρα του Πάσχα",
+   "offset": 1,
+   "orthodox": true,
+   "type": "easter"
+  },
+  {
+   "from_year": 1990,
+   "name": "Αγίου Πνεύματος",
+   "offset": 50,
+   "orthodox": true,
+   "type": "easter"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 87822,
+   "name": "Αποκεντρωμένη Διοίκηση Κρήτης: Επίσημες Αργίες - Ημιαργίες (Law 1157/1981, public services)",
+   "sha256": "72f6f0803b47a9712041eb9162930ea8f41016c143c05b68eec28b89e018aa65",
+   "url": "https://www.apdkritis.gov.gr/el/%CE%B1%CF%81%CE%B3%CE%AF%CE%B5%CF%82"
+  }
+ ],
+ "years": {}
+}

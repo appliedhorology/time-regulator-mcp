@@ -1,0 +1,123 @@
+{
+ "country": "CZ",
+ "note": "Lists the state and other holidays (Act 245/2000) for the years shown on the page.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 67016,
+   "name": "Česká národní banka, Svátky v České republice",
+   "sha256": "1d38d3ff66617ff5f8e35e29f68741cced55060ea32a5d3e83b5a7a182edf22e",
+   "url": "https://www.cnb.cz/cs/verejnost/servis-pro-media/harmonogramy-a-dalsi-informace/svatky-v-ceske-republice/"
+  }
+ ],
+ "years": {
+  "2025": [
+   {
+    "date": "2025-01-01",
+    "name": "Nový rok"
+   },
+   {
+    "date": "2025-04-18",
+    "name": "Velký pátek"
+   },
+   {
+    "date": "2025-04-21",
+    "name": "Velikonoční pondělí"
+   },
+   {
+    "date": "2025-05-01",
+    "name": "Svátek práce"
+   },
+   {
+    "date": "2025-05-08",
+    "name": "Den osvobození od fašizmu"
+   },
+   {
+    "date": "2025-07-05",
+    "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+   },
+   {
+    "date": "2025-07-06",
+    "name": "Den upálení mistra Jana Husa"
+   },
+   {
+    "date": "2025-09-28",
+    "name": "Den české státnosti"
+   },
+   {
+    "date": "2025-10-28",
+    "name": "Den vzniku samostatného československého státu"
+   },
+   {
+    "date": "2025-11-17",
+    "name": "Den boje za svobodu a demokracii"
+   },
+   {
+    "date": "2025-12-24",
+    "name": "Štědrý den"
+   },
+   {
+    "date": "2025-12-25",
+    "name": "1. svátek vánoční"
+   },
+   {
+    "date": "2025-12-26",
+    "name": "2. svátek vánoční"
+   }
+  ],
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Nový rok"
+   },
+   {
+    "date": "2026-04-03",
+    "name": "Velký pátek"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Velikonoční pondělí"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Svátek práce"
+   },
+   {
+    "date": "2026-05-08",
+    "name": "Den osvobození od fašizmu"
+   },
+   {
+    "date": "2026-07-05",
+    "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+   },
+   {
+    "date": "2026-07-06",
+    "name": "Den upálení mistra Jana Husa"
+   },
+   {
+    "date": "2026-09-28",
+    "name": "Den české státnosti"
+   },
+   {
+    "date": "2026-10-28",
+    "name": "Den vzniku samostatného československého státu"
+   },
+   {
+    "date": "2026-11-17",
+    "name": "Den boje za svobodu a demokracii"
+   },
+   {
+    "date": "2026-12-24",
+    "name": "Štědrý den"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "1. svátek vánoční"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "2. svátek vánoční"
+   }
+  ]
+ }
+}

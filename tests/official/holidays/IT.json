@@ -1,0 +1,153 @@
+{
+ "country": "IT",
+ "evidence": [
+  "DPR 792/1985 art. 1: il 1 gennaio, Maria Santissima Madre di Dio",
+  "DPR 792/1985 art. 1: il 6 gennaio, Epifania del Signore",
+  "DPR 792/1985 art. 1: il 15 agosto, Assunzione della Beata Vergine Maria",
+  "DPR 792/1985 art. 1: il 1 novembre, tutti i Santi",
+  "DPR 792/1985 art. 1: l'8 dicembre, Immacolata Concezione della Beata Vergine Maria",
+  "DPR 792/1985 art. 1: il 25 dicembre, Natale del Signore",
+  "Legge 260/1949 art. 2: il 25 aprile: anniversario della liberazione",
+  "Legge 260/1949 art. 2: il giorno di lunedi dopo Pasqua",
+  "Legge 260/1949 art. 2: il 1 maggio: festa del lavoro",
+  "Legge 260/1949 art. 2: il giorno 26 dicembre",
+  "Legge 336/2000 art. 1: dal 2001 la festa nazionale ha nuovamente luogo il 2 giugno, ripristinato come giorno festivo",
+  "Legge 151/2025 art. 1: da celebrare il 4 ottobre di ogni anno (in force from 2026)",
+  "Decreto-legge 5/2011: Disposizioni per la festa nazionale del 17 marzo 2011 (one-off; Legge 100/2010 art. 7-bis declared the day a national holiday)"
+ ],
+ "kind": "rules",
+ "note": "Rules assembled from five laws on Normattiva: L.260/1949 art. 2 (25 April, 1 May, 26 December, Easter Monday), DPR 792/1985 (religious holidays: 1 and 6 January, 15 August, 1 November, 8 December, 25 December), L.54/1977 art. 1 (abolished days, 2 June and 4 November moved), L.336/2000 (2 June restored from 2001), L.151/2025 (4 October from 2026). The effective year of L.151/2025 (2026) is taken from its text 'dal 2026' as reported by Normattiva news, not parsed from the article.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 1986,
+   "month": 1,
+   "name": "Maria Santissima Madre di Dio",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 1986,
+   "month": 1,
+   "name": "Epifania del Signore",
+   "type": "fixed"
+  },
+  {
+   "day": 15,
+   "from_year": 1986,
+   "month": 8,
+   "name": "Assunzione della Beata Vergine Maria",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 1986,
+   "month": 11,
+   "name": "tutti i Santi",
+   "type": "fixed"
+  },
+  {
+   "day": 8,
+   "from_year": 1986,
+   "month": 12,
+   "name": "Immacolata Concezione della Beata Vergine Maria",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 1986,
+   "month": 12,
+   "name": "Natale del Signore",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 1990,
+   "month": 4,
+   "name": "anniversario della liberazione",
+   "type": "fixed"
+  },
+  {
+   "from_year": 1990,
+   "name": "Lunedì dell'Angelo",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "day": 1,
+   "from_year": 1990,
+   "month": 5,
+   "name": "festa del lavoro",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 1990,
+   "month": 12,
+   "name": "Santo Stefano",
+   "type": "fixed"
+  },
+  {
+   "day": 2,
+   "from_year": 2001,
+   "month": 6,
+   "name": "Festa della Repubblica",
+   "type": "fixed"
+  },
+  {
+   "day": 4,
+   "from_year": 2026,
+   "month": 10,
+   "name": "San Francesco d'Assisi",
+   "type": "fixed"
+  },
+  {
+   "day": 17,
+   "from_year": 2011,
+   "month": 3,
+   "name": "150° anniversario dell'Unità d'Italia",
+   "to_year": 2011,
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 70428,
+   "name": "L260_art2",
+   "sha256": "b27e9c6419fcdcf8b3b9712b278d4545af4fe04b561a0cab7fc66537d28f5488",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260~art2"
+  },
+  {
+   "bytes": 64212,
+   "name": "L54_1977_art1",
+   "sha256": "dc052af498e426487fe4254e6c5dacdb207e6b2fcd9e3fb5ca51e9479a8b2184",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1977-03-05;54~art1"
+  },
+  {
+   "bytes": 63867,
+   "name": "DPR792_1985_art1",
+   "sha256": "2b27e849f68a1bd00ad0d1b16b69a03ea70f18068e4b03355fd7e50a62d8b165",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1985-12-28;792~art1"
+  },
+  {
+   "bytes": 63434,
+   "name": "L336_2000_art1",
+   "sha256": "027afba4b746147b3be5e6f8cbb2cd14bbaeea1aa112d85d53462c21af397996",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-10-20;336~art1"
+  },
+  {
+   "bytes": 69068,
+   "name": "L151_2025_art1",
+   "sha256": "5faf99c55eba66cd09a21dc0689b7299c601fee730c28b6ebdcd212f124a0cca",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-10-01;151~art1"
+  },
+  {
+   "bytes": 68511,
+   "name": "DL5_2011_art1",
+   "sha256": "d52f6e65911b8c80c7bcec3cb399f10bf6e8eb3272be5a04b3ebc1b4799f3ad2",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-02-22;5~art1"
+  }
+ ],
+ "years": {}
+}

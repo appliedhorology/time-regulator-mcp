@@ -1,0 +1,80 @@
+{
+ "country": "LU",
+ "legal_holidays_named": [
+  "Nouvel An",
+  "Lundi de Pâques",
+  "Fête du travail",
+  "Journée de l’Europe",
+  "Ascension",
+  "Lundi de Pentecôte",
+  "Fête nationale",
+  "Assomption",
+  "Toussaint",
+  "Noël",
+  "Deuxième jour de Noël"
+ ],
+ "note": "The circular lists the 7 weekday legal holidays of 2026 and the 4 that fall on a weekend (Europe Day, Assumption, All Saints, St Stephen). Only 2026 is dated.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 37996,
+   "name": "Ministère de la Fonction publique, lettre circulaire Jours fériés 2026",
+   "sha256": "ad1c8fc48f5b163e9b7aba828ffecaed7819228e76fcb411d9b77fba9c9d681d",
+   "url": "https://fonction-publique.public.lu/content/dam/fonction_publique/fr/publications/circulaires-rapports/Circulaires/circulaire-jours-feries-2026.pdf"
+  },
+  {
+   "bytes": 50414,
+   "name": "Portail de la fonction publique, Jours fériés (the 11 legal holidays)",
+   "sha256": "df69945830c5d52569c32bf556a7598638778cc79c04ebfd2d9accae972e9d17",
+   "url": "https://fonction-publique.public.lu/fr/carriere/organisation-temps-travail/conges-absences/jours-feries.html"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Nouvel An"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Lundi de Pâques"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Fête du travail"
+   },
+   {
+    "date": "2026-05-14",
+    "name": "Ascension"
+   },
+   {
+    "date": "2026-05-25",
+    "name": "Lundi de Pentecôte"
+   },
+   {
+    "date": "2026-06-23",
+    "name": "Fête nationale"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Noël"
+   },
+   {
+    "date": "2026-05-09",
+    "name": "Journée de l'Europe"
+   },
+   {
+    "date": "2026-08-15",
+    "name": "Assomption"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "Toussaint"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "Deuxième jour de Noël"
+   }
+  ]
+ }
+}

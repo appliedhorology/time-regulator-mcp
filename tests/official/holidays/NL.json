@@ -1,0 +1,107 @@
+{
+ "country": "NL",
+ "note": "The page lists the official feestdagen for the current and next year. It also says there is no statutory right to a day off on them.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 260779,
+   "name": "Rijksoverheid.nl, Wanneer zijn de officiële feestdagen in Nederland?",
+   "sha256": "59d6eea3face9dc7b63e7bc44f5be32c21695c3205ec5482c95327f1952bd8c7",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/arbeidsovereenkomst-en-cao/vraag-en-antwoord/officiele-feestdagen"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Nieuwjaarsdag"
+   },
+   {
+    "date": "2026-04-03",
+    "name": "Goede Vrijdag"
+   },
+   {
+    "date": "2026-04-05",
+    "name": "Pasen (eerste en tweede paasdag)"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Pasen (eerste en tweede paasdag)"
+   },
+   {
+    "date": "2026-04-27",
+    "name": "Koningsdag"
+   },
+   {
+    "date": "2026-05-05",
+    "name": "Bevrijdingsdag"
+   },
+   {
+    "date": "2026-05-14",
+    "name": "Hemelvaartsdag"
+   },
+   {
+    "date": "2026-05-24",
+    "name": "Pinksteren (eerste en tweede pinksterdag)"
+   },
+   {
+    "date": "2026-05-25",
+    "name": "Pinksteren (eerste en tweede pinksterdag)"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Kerstmis"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "Kerstmis"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "Nieuwjaarsdag"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "Goede Vrijdag"
+   },
+   {
+    "date": "2027-03-28",
+    "name": "Pasen (eerste en tweede paasdag)"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "Pasen (eerste en tweede paasdag)"
+   },
+   {
+    "date": "2027-04-27",
+    "name": "Koningsdag"
+   },
+   {
+    "date": "2027-05-05",
+    "name": "Bevrijdingsdag"
+   },
+   {
+    "date": "2027-05-06",
+    "name": "Hemelvaartsdag"
+   },
+   {
+    "date": "2027-05-16",
+    "name": "Pinksteren (eerste en tweede pinksterdag)"
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Pinksteren (eerste en tweede pinksterdag)"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "Kerstmis"
+   },
+   {
+    "date": "2027-12-26",
+    "name": "Kerstmis"
+   }
+  ]
+ }
+}

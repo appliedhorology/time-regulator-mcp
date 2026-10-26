@@ -1,0 +1,127 @@
+{
+ "country": "HR",
+ "evidence": [
+  "– 1. siječnja – Nova godina",
+  "– 6. siječnja – Bogojavljenje ili Sveta tri kralja",
+  "– Uskrs i Uskrsni ponedjeljak",
+  "– Tijelovo (Corpus Christi: Thursday after Trinity Sunday, Easter + 60 days)",
+  "– 1. svibnja – Praznik rada",
+  "– 30. svibnja – Dan državnosti",
+  "– 22. lipnja – Dan antifašističke borbe",
+  "– 5. kolovoza – Dan pobjede i domovinske zahvalnosti i Dan hrvatskih branitelja",
+  "– 15. kolovoza – Velika Gospa",
+  "– 1. studenoga – Svi sveti",
+  "– 18. studenoga – Dan sjećanja na žrtve Domovinskog rata i Dan sjećanja na žrtvu Vukovara i Škabrnje",
+  "– 25. prosinca – Božić",
+  "– 26. prosinca, prvi dan po Božiću, Sveti Stjepan."
+ ],
+ "kind": "rules",
+ "note": "Article 1(1). Memorial days (Article 2) are not non-working days. Corpus Christi's offset (Easter + 60) is the liturgical definition; the law names the day only.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2020,
+   "month": 1,
+   "name": "Nova godina",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 2020,
+   "month": 1,
+   "name": "Bogojavljenje ili Sveta tri kralja",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2020,
+   "name": "Uskrs",
+   "offset": 0,
+   "type": "easter"
+  },
+  {
+   "from_year": 2020,
+   "name": "Uskrsni ponedjeljak",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "from_year": 2020,
+   "name": "Tijelovo",
+   "offset": 60,
+   "type": "easter"
+  },
+  {
+   "day": 1,
+   "from_year": 2020,
+   "month": 5,
+   "name": "Praznik rada",
+   "type": "fixed"
+  },
+  {
+   "day": 30,
+   "from_year": 2020,
+   "month": 5,
+   "name": "Dan državnosti",
+   "type": "fixed"
+  },
+  {
+   "day": 22,
+   "from_year": 2020,
+   "month": 6,
+   "name": "Dan antifašističke borbe",
+   "type": "fixed"
+  },
+  {
+   "day": 5,
+   "from_year": 2020,
+   "month": 8,
+   "name": "Dan pobjede i domovinske zahvalnosti i Dan hrvatskih branitelja",
+   "type": "fixed"
+  },
+  {
+   "day": 15,
+   "from_year": 2020,
+   "month": 8,
+   "name": "Velika Gospa",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2020,
+   "month": 11,
+   "name": "Svi sveti",
+   "type": "fixed"
+  },
+  {
+   "day": 18,
+   "from_year": 2020,
+   "month": 11,
+   "name": "Dan sjećanja na žrtve Domovinskog rata i Dan sjećanja na žrtvu Vukovara i Škabrnje",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2020,
+   "month": 12,
+   "name": "Božić",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2020,
+   "month": 12,
+   "name": "prvi dan po Božiću, Sveti Stjepan",
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 65701,
+   "name": "Zakon o blagdanima, spomendanima i neradnim danima u Republici Hrvatskoj, NN 110/2019 (Narodne novine)",
+   "sha256": "74e40c0ff242426949304b334875fd798b1eec07fcc7710715176787da22959c",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2019_11_110_2212.html"
+  }
+ ],
+ "years": {}
+}

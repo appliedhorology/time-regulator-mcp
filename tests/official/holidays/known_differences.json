@@ -1,0 +1,201 @@
+{
+ "note": "Differences between the engine and an official national holiday list, each with an explanation and evidence.",
+ "differences": [
+  {
+   "country": "US",
+   "date": "2021-01-20",
+   "explanation": "Inauguration Day is a holiday only for federal employees in the Washington, DC area (5 U.S.C. 6103(c)). OPM lists it on its federal holiday page; the engine's US calendar is the nationwide federal list and excludes it. The same applies to other quadrennial Inauguration Days on a weekday.",
+   "evidence": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/ (footnote on the 2025 table)",
+   "support": "official"
+  },
+  {
+   "country": "FR",
+   "date": "2006-06-05",
+   "support": "none",
+   "explanation": "The French State's api.gouv.fr list is computed by rule for every year and shows Whit Monday in 2006 and 2007. The engine follows the law: the loi of 30 June 2004 removed Whit Monday as a public holiday (journée de solidarité) and the loi of 16 April 2008 restored it. This history is taken from the holidays library's source comments; the Légifrance texts could not be fetched, so the legal basis is not independently confirmed.",
+   "evidence": "library comment; Légifrance not retrieved"
+  },
+  {
+   "country": "FR",
+   "date": "2007-05-28",
+   "support": "none",
+   "explanation": "The French State's api.gouv.fr list is computed by rule for every year and shows Whit Monday in 2006 and 2007. The engine follows the law: the loi of 30 June 2004 removed Whit Monday as a public holiday (journée de solidarité) and the loi of 16 April 2008 restored it. This history is taken from the holidays library's source comments; the Légifrance texts could not be fetched, so the legal basis is not independently confirmed.",
+   "evidence": "library comment; Légifrance not retrieved"
+  },
+  {
+   "country": "NL",
+   "date": "2026-05-05",
+   "support": "official",
+   "explanation": "Decision: the engine keeps Bevrijdingsdag (5 May) as a day off only in lustrum years. Rijksoverheid.nl lists it among the officiele feestdagen, but the Stichting van de Arbeid (letter S.A.21.72428, 5 March 2021) says it recommends a paid day off in lustrum years only, and the Rijksoverheid gives 5 May as a yearly day off to its own staff (Rijk, Defensie, Politie, Rechterlijke macht); the cabinet's call to make it a yearly day off for everyone is left to decentral social partners. Limits: the letter is from 2021; later agreements are not covered. Evidence: tests/official/holidays/evidence/NL.json.",
+   "evidence": "https://www.stvda.nl/-/media/stvda/downloads/publicaties/2021/bevrijdingsdag-5-mei.pdf"
+  },
+  {
+   "country": "NL",
+   "date": "2027-05-05",
+   "support": "official",
+   "explanation": "Decision: the engine keeps Bevrijdingsdag (5 May) as a day off only in lustrum years. Rijksoverheid.nl lists it among the officiele feestdagen, but the Stichting van de Arbeid (letter S.A.21.72428, 5 March 2021) says it recommends a paid day off in lustrum years only, and the Rijksoverheid gives 5 May as a yearly day off to its own staff (Rijk, Defensie, Politie, Rechterlijke macht); the cabinet's call to make it a yearly day off for everyone is left to decentral social partners. Limits: the letter is from 2021; later agreements are not covered. Evidence: tests/official/holidays/evidence/NL.json.",
+   "evidence": "https://www.stvda.nl/-/media/stvda/downloads/publicaties/2021/bevrijdingsdag-5-mei.pdf"
+  },
+  {
+   "country": "SI",
+   "date": "2023-08-14",
+   "support": "official",
+   "explanation": "One-off work-free day: Article 15 of the Zakon o interventnih ukrepih za odpravo posledic poplav in zemeljskih plazov iz avgusta 2023 (Uradni list RS 88/2023, 10 August 2023) sets 14 August 2023 as a work-free day. The open-data list 2000-2030 does not include it.",
+   "evidence": "https://www.uradni-list.si/_pdf/2023/Ur/u2023088.pdf (sha256 3d9d3d859364f754460ab8e6bf0832e0e6cdc9a93f5a809999ed49c4a81e95ce)"
+  },
+  {
+   "country": "CY",
+   "date": "2024-05-07",
+   "support": "official",
+   "explanation": "Decision: Easter Tuesday stays out of the public holiday calendar. The Cyprus Securities and Exchange Commission's public holidays page lists the 2026 holidays without it (Easter Monday 2026-04-13 is listed, 2026-04-14 is not). The Central Bank of Cyprus circulars for 2024-2028 list Easter Tuesday as a bank holiday, which is why it differs here. Limits: the CySEC page covers 2026 only and lists the Commission's own holidays, not the Public Holidays Law, so for other years this difference rests on the same rule applied by analogy. Evidence: tests/official/holidays/evidence/CY.json.",
+   "evidence": "https://www.cysec.gov.cy/en-GB/cysec/about-us/public-holidays/"
+  },
+  {
+   "country": "CY",
+   "date": "2025-04-22",
+   "support": "official",
+   "explanation": "Decision: Easter Tuesday stays out of the public holiday calendar. The Cyprus Securities and Exchange Commission's public holidays page lists the 2026 holidays without it (Easter Monday 2026-04-13 is listed, 2026-04-14 is not). The Central Bank of Cyprus circulars for 2024-2028 list Easter Tuesday as a bank holiday, which is why it differs here. Limits: the CySEC page covers 2026 only and lists the Commission's own holidays, not the Public Holidays Law, so for other years this difference rests on the same rule applied by analogy. Evidence: tests/official/holidays/evidence/CY.json.",
+   "evidence": "https://www.cysec.gov.cy/en-GB/cysec/about-us/public-holidays/"
+  },
+  {
+   "country": "CY",
+   "date": "2026-04-14",
+   "support": "official",
+   "explanation": "Decision: Easter Tuesday stays out of the public holiday calendar. The Cyprus Securities and Exchange Commission's public holidays page lists the 2026 holidays without it (Easter Monday 2026-04-13 is listed, 2026-04-14 is not). The Central Bank of Cyprus circulars for 2024-2028 list Easter Tuesday as a bank holiday, which is why it differs here. Limits: the CySEC page covers 2026 only and lists the Commission's own holidays, not the Public Holidays Law, so for other years this difference rests on the same rule applied by analogy. Evidence: tests/official/holidays/evidence/CY.json.",
+   "evidence": "https://www.cysec.gov.cy/en-GB/cysec/about-us/public-holidays/"
+  },
+  {
+   "country": "CY",
+   "date": "2027-05-04",
+   "support": "official",
+   "explanation": "Decision: Easter Tuesday stays out of the public holiday calendar. The Cyprus Securities and Exchange Commission's public holidays page lists the 2026 holidays without it (Easter Monday 2026-04-13 is listed, 2026-04-14 is not). The Central Bank of Cyprus circulars for 2024-2028 list Easter Tuesday as a bank holiday, which is why it differs here. Limits: the CySEC page covers 2026 only and lists the Commission's own holidays, not the Public Holidays Law, so for other years this difference rests on the same rule applied by analogy. Evidence: tests/official/holidays/evidence/CY.json.",
+   "evidence": "https://www.cysec.gov.cy/en-GB/cysec/about-us/public-holidays/"
+  },
+  {
+   "country": "CY",
+   "date": "2028-04-18",
+   "support": "official",
+   "explanation": "Decision: Easter Tuesday stays out of the public holiday calendar. The Cyprus Securities and Exchange Commission's public holidays page lists the 2026 holidays without it (Easter Monday 2026-04-13 is listed, 2026-04-14 is not). The Central Bank of Cyprus circulars for 2024-2028 list Easter Tuesday as a bank holiday, which is why it differs here. Limits: the CySEC page covers 2026 only and lists the Commission's own holidays, not the Public Holidays Law, so for other years this difference rests on the same rule applied by analogy. Evidence: tests/official/holidays/evidence/CY.json.",
+   "evidence": "https://www.cysec.gov.cy/en-GB/cysec/about-us/public-holidays/"
+  },
+  {
+   "country": "GR",
+   "date": "2021-05-04",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2022-05-02",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2024-05-01",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2024-05-07",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2027-05-04",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2032-05-04",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2033-05-02",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2038-05-03",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "GR",
+   "date": "2039-05-02",
+   "support": "none",
+   "explanation": "The engine moves Labour Day (1 May) when it falls in or next to Easter (observed day), as the holidays library models the Greek ministerial transfer decisions. The statute retrieved (Law 1157/1981 as quoted by a state body) fixes 1 May and does not contain the yearly decisions, which were not retrieved.",
+   "evidence": "ministerial decisions not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2028-11-20",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2029-11-19",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2030-05-06",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2031-05-05",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2034-11-20",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2035-11-19",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2036-05-05",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  },
+  {
+   "country": "LV",
+   "date": "2040-11-19",
+   "support": "none",
+   "explanation": "The engine observes Restoration of Independence Day (4 May) and Proclamation Day (18 November) on the next Monday when they fall on a weekend (holidays library, Labour Law section 131). The Latvijas Banka page does not mention weekend transfers, and likumi.lv (the Labour Law text) timed out, so this is not confirmed.",
+   "evidence": "Labour Law text not retrieved"
+  }
+ ]
+}

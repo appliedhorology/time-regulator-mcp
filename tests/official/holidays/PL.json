@@ -1,0 +1,142 @@
+{
+ "country": "PL",
+ "evidence": [
+  "a)   1 stycznia – Nowy Rok,",
+  "b) 6 stycznia – Święto Trzech Króli,",
+  "c)   pierwszy dzień Wielkiej Nocy,",
+  "d) drugi dzień Wielkiej Nocy,",
+  "e)   1 maja – Święto Państwowe,",
+  "f)   3 maja – Święto Narodowe Trzeciego Maja,",
+  "g) pierwszy dzień Zielonych Świątek,",
+  "h) dzień Bożego Ciała,",
+  "i)   15 sierpnia – Wniebowzięcie Najświętszej Maryi Panny,",
+  "j)   1 listopada – Wszystkich Świętych,",
+  "k) 11 listopada – Narodowe Święto Niepodległości,",
+  "ka)1) 24 grudnia – Wigilia Bożego Narodzenia,",
+  "l)   25 grudnia – pierwszy dzień Bożego Narodzenia,",
+  "m) 26 grudnia – drugi dzień Bożego Narodzenia;",
+  "Dz.U. 2018 poz. 2117, Art. 2. Dzień 12 listopada 2018 r. jest dniem wolnym od pracy"
+ ],
+ "kind": "rules",
+ "note": "Article 1. Years before 2011 (Epiphany was not a holiday) and the 2025 start of 24 December (amending act in force from 1 February 2025) come from the text of the consolidation notice and the history of the Act, which this source does not itself spell out for 6 January; the from-year 2011 for the other rules is the earliest year the engine is compared. Saturday holidays carry a replacement day off for employees (Labour Code) but are not business-day holidays.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2011,
+   "month": 1,
+   "name": "Nowy Rok",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 2011,
+   "month": 1,
+   "name": "Święto Trzech Króli",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2011,
+   "name": "Wielkanoc",
+   "offset": 0,
+   "type": "easter"
+  },
+  {
+   "from_year": 2011,
+   "name": "Poniedziałek Wielkanocny",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "day": 1,
+   "from_year": 2011,
+   "month": 5,
+   "name": "Święto Państwowe",
+   "type": "fixed"
+  },
+  {
+   "day": 3,
+   "from_year": 2011,
+   "month": 5,
+   "name": "Święto Narodowe Trzeciego Maja",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2011,
+   "name": "Zielone Świątki",
+   "offset": 49,
+   "type": "easter"
+  },
+  {
+   "from_year": 2011,
+   "name": "Boże Ciało",
+   "offset": 60,
+   "type": "easter"
+  },
+  {
+   "day": 15,
+   "from_year": 2011,
+   "month": 8,
+   "name": "Wniebowzięcie Najświętszej Maryi Panny",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2011,
+   "month": 11,
+   "name": "Wszystkich Świętych",
+   "type": "fixed"
+  },
+  {
+   "day": 11,
+   "from_year": 2011,
+   "month": 11,
+   "name": "Narodowe Święto Niepodległości",
+   "type": "fixed"
+  },
+  {
+   "day": 24,
+   "from_year": 2025,
+   "month": 12,
+   "name": "Wigilia Bożego Narodzenia",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2011,
+   "month": 12,
+   "name": "pierwszy dzień Bożego Narodzenia",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2011,
+   "month": 12,
+   "name": "drugi dzień Bożego Narodzenia",
+   "type": "fixed"
+  },
+  {
+   "day": 12,
+   "from_year": 2018,
+   "month": 11,
+   "name": "Setna Rocznica Odzyskania Niepodległości (jednorazowo)",
+   "to_year": 2018,
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 205582,
+   "name": "Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, tekst jednolity Dz.U. 2025 poz. 296 (Dziennik Ustaw)",
+   "sha256": "50ce5df0f79a4d0f2e3a045b03acaac6ede826ab3b667f421d06854795c2deff",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/296/text.pdf"
+  },
+  {
+   "bytes": 301008,
+   "name": "Ustawa z dnia 7 listopada 2018 r. (Dz.U. 2018 poz. 2117): 12 November 2018 a day off",
+   "sha256": "ec3dd920be7342004902901101079ffba6ef26c6f623572406d24a32944af539",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/2117/text.pdf"
+  }
+ ],
+ "years": {}
+}

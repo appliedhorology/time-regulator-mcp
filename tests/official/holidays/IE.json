@@ -1,0 +1,69 @@
+{
+ "country": "IE",
+ "note": "Dated list for the current year only; the page also states the rules (first Monday of February, May, June and August; last Monday of October).",
+ "retrieved": "2026-10-25",
+ "rules_text": [
+  "New Year’s Day (1st January)",
+  "First Monday in February",
+  "St. Patrick’s Day (17th March)",
+  "Easter Monday",
+  "First Monday in May",
+  "First Monday in June",
+  "First Monday in August",
+  "Last Monday in October",
+  "Christmas Day (25th December)",
+  "St. Stephen’s Day (26th December)"
+ ],
+ "sources": [
+  {
+   "bytes": 115528,
+   "name": "Workplace Relations Commission, Public holidays",
+   "sha256": "0a524c9ed777610276670cb7d3643e984dcb0816a9aa07288091ef8c20d0feb8",
+   "url": "https://www.workplacerelations.ie/en/what_you_should_know/public-holidays"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-02-02",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-03-17",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-05-04",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-06-01",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-08-03",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-10-26",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "public holiday"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "public holiday"
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "country": "DK",
+ "exclude_names": [
+  "Bank closed",
+  "Constitution day",
+  "Christmas Eve"
+ ],
+ "note": "The list is the central bank's closing days. 'Bank closed', Constitution day (5 June) and Christmas Eve are bank closing days, not public holidays (the page itself says banks close on some days in addition to public holidays), so they are excluded from the comparison.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 31701,
+   "name": "Danmarks Nationalbank, Bank holidays",
+   "sha256": "b0752bea787bf1ba55a2f5961522655d5182c29f879b11d7eb3b67ed249ecc3a",
+   "url": "https://www.nationalbanken.dk/en/what-we-do/stable-prices-monetary-policy-and-the-danish-economy/bank-holidays"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2026-04-02",
+    "name": "Maundy Thursday"
+   },
+   {
+    "date": "2026-04-03",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2026-05-14",
+    "name": "Ascension Day"
+   },
+   {
+    "date": "2026-05-15",
+    "name": "Bank closed"
+   },
+   {
+    "date": "2026-05-25",
+    "name": "Whit Monday"
+   },
+   {
+    "date": "2026-06-05",
+    "name": "Constitution day"
+   },
+   {
+    "date": "2026-12-24",
+    "name": "Christmas Eve"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "Boxing Day"
+   },
+   {
+    "date": "2026-12-31",
+    "name": "Bank closed"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-03-25",
+    "name": "Maundy Thursday"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2027-05-06",
+    "name": "Ascention Day"
+   },
+   {
+    "date": "2027-05-07",
+    "name": "Bank closed"
+   },
+   {
+    "date": "2027-05-17",
+    "name": "Whit Monday"
+   },
+   {
+    "date": "2027-06-05",
+    "name": "Constitution day"
+   },
+   {
+    "date": "2027-12-24",
+    "name": "Christmas Eve"
+   },
+   {
+    "date": "2027-12-31",
+    "name": "Bank closed"
+   }
+  ]
+ }
+}

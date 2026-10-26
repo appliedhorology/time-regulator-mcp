@@ -1,0 +1,306 @@
+{
+ "country": "CY",
+ "note": "Bank holidays. Includes Easter Tuesday, which banks observe in addition to the public holidays. 2016-2018 circulars are not on the page.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 152557,
+   "name": "Central Bank of Cyprus, Bank holidays to be observed in Cyprus during 2024",
+   "sha256": "b8b3aac9930e953cad37351fe5200903e9f3d1e3269c66b73bd892a9a5d200ad",
+   "url": "https://www.centralbank.cy/images/media/pdf/Bank-Holidays-2024-English.pdf",
+   "year": 2024
+  },
+  {
+   "bytes": 152612,
+   "name": "Central Bank of Cyprus, Bank holidays to be observed in Cyprus during 2025",
+   "sha256": "8728a74cb8428ba2fa2b4457d0f541ac41f4bd2cdd3476b1f07a0c26f5291c56",
+   "url": "https://www.centralbank.cy/images/media/pdf/Bank-Holidays-2025-English.pdf",
+   "year": 2025
+  },
+  {
+   "bytes": 102193,
+   "name": "Central Bank of Cyprus, Bank holidays to be observed in Cyprus during 2026",
+   "sha256": "aecab5f32ea45c611108552c5836bc0a9269fe6e299ba7894f7eaffe693b9e9d",
+   "url": "https://www.centralbank.cy/images/media/pdf/Bank-Holidays-%202026-ENG.pdf",
+   "year": 2026
+  },
+  {
+   "bytes": 131369,
+   "name": "Central Bank of Cyprus, Bank holidays to be observed in Cyprus during 2027",
+   "sha256": "00d4b1528dadfb6e5bfd8e122cd6a409f1ef306d8d0117bb06cf35fb67a025d3",
+   "url": "https://www.centralbank.cy/images/media/pdf/Bank-Holidays-2027-English.pdf",
+   "year": 2027
+  },
+  {
+   "bytes": 130975,
+   "name": "Central Bank of Cyprus, Bank holidays to be observed in Cyprus during 2028",
+   "sha256": "c2a2ae1a9d4caddf5e3cd15f9b55eedad315a119c353c8ea1d5b763408525171",
+   "url": "https://www.centralbank.cy/images/media/pdf/Bank-Holidays-2028-English.pdf",
+   "year": 2028
+  }
+ ],
+ "years": {
+  "2024": [
+   {
+    "date": "2024-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2024-03-18",
+    "name": "Green Monday"
+   },
+   {
+    "date": "2024-03-25",
+    "name": "Greek Independence Day"
+   },
+   {
+    "date": "2024-04-01",
+    "name": "Cyprus National Day"
+   },
+   {
+    "date": "2024-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2024-05-03",
+    "name": "Good Friday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2024-05-06",
+    "name": "Easter Monday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2024-05-07",
+    "name": "Easter Tuesday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2024-06-24",
+    "name": "Pentecost"
+   },
+   {
+    "date": "2024-08-15",
+    "name": "Assumption Day"
+   },
+   {
+    "date": "2024-10-01",
+    "name": "Cyprus Independence Day"
+   },
+   {
+    "date": "2024-10-28",
+    "name": "Greek National Day"
+   },
+   {
+    "date": "2024-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2024-12-26",
+    "name": "Boxing Day"
+   }
+  ],
+  "2025": [
+   {
+    "date": "2025-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2025-01-06",
+    "name": "Epiphany Day"
+   },
+   {
+    "date": "2025-03-03",
+    "name": "Green Monday"
+   },
+   {
+    "date": "2025-03-25",
+    "name": "Greek Independence Day"
+   },
+   {
+    "date": "2025-04-01",
+    "name": "Cyprus National Day"
+   },
+   {
+    "date": "2025-04-18",
+    "name": "Good Friday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2025-04-21",
+    "name": "Easter Monday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2025-04-22",
+    "name": "Easter Tuesday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2025-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2025-06-09",
+    "name": "Pentecost"
+   },
+   {
+    "date": "2025-08-15",
+    "name": "Assumption Day"
+   },
+   {
+    "date": "2025-10-01",
+    "name": "Cyprus Independence Day"
+   },
+   {
+    "date": "2025-10-28",
+    "name": "Greek National Day"
+   },
+   {
+    "date": "2025-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2025-12-26",
+    "name": "Boxing Day"
+   }
+  ],
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2026-01-06",
+    "name": "Epiphany Day"
+   },
+   {
+    "date": "2026-02-23",
+    "name": "Green Monday"
+   },
+   {
+    "date": "2026-03-25",
+    "name": "Greek Independence Day"
+   },
+   {
+    "date": "2026-04-01",
+    "name": "Cyprus National Day"
+   },
+   {
+    "date": "2026-04-10",
+    "name": "Good Friday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2026-04-13",
+    "name": "Easter Monday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2026-04-14",
+    "name": "Easter Tuesday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2026-06-01",
+    "name": "Pentecost"
+   },
+   {
+    "date": "2026-10-01",
+    "name": "Cyprus Independence Day"
+   },
+   {
+    "date": "2026-10-28",
+    "name": "Greek National Day"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Christmas Day"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2027-01-06",
+    "name": "Epiphany Day"
+   },
+   {
+    "date": "2027-03-15",
+    "name": "Green Monday"
+   },
+   {
+    "date": "2027-03-25",
+    "name": "Greek Independence Day"
+   },
+   {
+    "date": "2027-04-01",
+    "name": "Cyprus National Day"
+   },
+   {
+    "date": "2027-04-30",
+    "name": "Good Friday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2027-05-03",
+    "name": "Easter Monday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2027-05-04",
+    "name": "Easter Tuesday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2027-06-21",
+    "name": "Pentecost"
+   },
+   {
+    "date": "2027-10-01",
+    "name": "Cyprus Independence Day"
+   },
+   {
+    "date": "2027-10-28",
+    "name": "Greek National Day"
+   }
+  ],
+  "2028": [
+   {
+    "date": "2028-01-06",
+    "name": "Epiphany Day"
+   },
+   {
+    "date": "2028-02-28",
+    "name": "Green Monday"
+   },
+   {
+    "date": "2028-04-14",
+    "name": "Good Friday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2028-04-17",
+    "name": "Easter Monday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2028-04-18",
+    "name": "Easter Tuesday (Greek Orthodox Church)"
+   },
+   {
+    "date": "2028-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2028-06-05",
+    "name": "Pentecost"
+   },
+   {
+    "date": "2028-08-15",
+    "name": "Assumption Day"
+   },
+   {
+    "date": "2028-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2028-12-26",
+    "name": "Boxing Day"
+   }
+  ]
+ }
+}

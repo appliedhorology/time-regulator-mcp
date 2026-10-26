@@ -1,0 +1,118 @@
+{
+ "country": "SE",
+ "evidence": [
+  "1 §: första maj (the first of May)",
+  "nyårsdagen den 1 januari",
+  "trettondedag jul den 6 januari",
+  "nationaldagen den 6 juni",
+  "juldagen den 25 december",
+  "annandag jul den 26 december",
+  "långfredagen: fredagen närmast före påskdagen",
+  "annandag påsk: dagen efter påskdagen",
+  "Kristi himmelsfärdsdag: sjätte torsdagen efter påskdagen",
+  "pingstdagen: sjunde söndagen efter påskdagen",
+  "påskdagen: söndagen närmast efter den fullmåne som infaller på eller närmast efter den 21 mars",
+  "midsommardagen den lördag som infaller under tiden den 20-26 juni",
+  "alla helgons dag den lördag som infaller under tiden den 31 oktober-6 november"
+ ],
+ "kind": "rules",
+ "note": "In force with this wording from 2005 (national day became a public holiday). Midsummer Eve, Christmas Eve and New Year's Eve are not statutory holidays. The page states changes up to SFS 2004:1320 only.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2005,
+   "month": 5,
+   "name": "första maj",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2005,
+   "month": 1,
+   "name": "nyårsdagen",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 2005,
+   "month": 1,
+   "name": "trettondedag jul",
+   "type": "fixed"
+  },
+  {
+   "day": 6,
+   "from_year": 2005,
+   "month": 6,
+   "name": "nationaldagen",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2005,
+   "month": 12,
+   "name": "juldagen",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2005,
+   "month": 12,
+   "name": "annandag jul",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2005,
+   "name": "långfredagen",
+   "offset": -2,
+   "type": "easter"
+  },
+  {
+   "from_year": 2005,
+   "name": "annandag påsk",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "from_year": 2005,
+   "name": "Kristi himmelsfärdsdag",
+   "offset": 39,
+   "type": "easter"
+  },
+  {
+   "from_year": 2005,
+   "name": "pingstdagen",
+   "offset": 49,
+   "type": "easter"
+  },
+  {
+   "from_year": 2005,
+   "name": "påskdagen",
+   "offset": 0,
+   "type": "easter"
+  },
+  {
+   "day": 20,
+   "from_year": 2005,
+   "month": 6,
+   "name": "midsommardagen",
+   "type": "saturday_between"
+  },
+  {
+   "day": 31,
+   "from_year": 2005,
+   "month": 10,
+   "name": "alla helgons dag",
+   "type": "saturday_between"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 11683,
+   "name": "Lag (1989:253) om allmänna helgdagar, Regeringskansliets rättsdatabaser (as amended by SFS 2004:1320)",
+   "sha256": "dbd9bb7a5a113bd967bd358b8ad8cd2a9dbc80ea33a4e80cf4b3e172c88e80be",
+   "url": "https://rkrattsbaser.gov.se/sfst?bet=1989:253"
+  }
+ ],
+ "years": {}
+}

@@ -1,0 +1,134 @@
+{
+ "country": "LV",
+ "evidence": [
+  "New Year's Day | \r 1 January |",
+  "Labour Day, Convocation of the Constituent Assembly of the Republic of Latvia | \r 1 May |",
+  "Declaration of Independence of the Republic of Latvia | \r 4 May |",
+  "Midsummer Day | \r 23 June |",
+  "St. John's Day | \r 24 June |",
+  "Proclamation of the Republic of Latvia | \r 18 November |",
+  "Christmas | \r 24-26 December |",
+  "New Year's Eve | \r 31 December |",
+  "Easter holidays 3 April-6 April 2026 = Good Friday to Easter Monday; the page says dates are fixed 'except Easter'",
+  "Changes in 2026: Holiday | \r 2 January |",
+  "Changes in 2026: Holiday | \r 22 June |"
+ ],
+ "kind": "rules",
+ "note": "Rules from 2026 only: the page gives the standing dates and the 2026 transfers of working days (2 January, 22 June become holidays; 17 January and 27 June are working Saturdays). Other years' transfers are decided by Cabinet each year and are not on this page.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2026,
+   "month": 1,
+   "name": "New Year's Day",
+   "type": "fixed"
+  },
+  {
+   "day": 1,
+   "from_year": 2026,
+   "month": 5,
+   "name": "Labour Day, Convocation of the Constituent Assembly of the Republic of Latvia",
+   "type": "fixed"
+  },
+  {
+   "day": 4,
+   "from_year": 2026,
+   "month": 5,
+   "name": "Declaration of Independence of the Republic of Latvia",
+   "type": "fixed"
+  },
+  {
+   "day": 23,
+   "from_year": 2026,
+   "month": 6,
+   "name": "Midsummer Day",
+   "type": "fixed"
+  },
+  {
+   "day": 24,
+   "from_year": 2026,
+   "month": 6,
+   "name": "St. John's Day",
+   "type": "fixed"
+  },
+  {
+   "day": 18,
+   "from_year": 2026,
+   "month": 11,
+   "name": "Proclamation of the Republic of Latvia",
+   "type": "fixed"
+  },
+  {
+   "day": 24,
+   "from_year": 2026,
+   "month": 12,
+   "name": "Christmas",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2026,
+   "month": 12,
+   "name": "Christmas",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2026,
+   "month": 12,
+   "name": "Christmas",
+   "type": "fixed"
+  },
+  {
+   "day": 31,
+   "from_year": 2026,
+   "month": 12,
+   "name": "New Year's Eve",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2026,
+   "name": "Good Friday",
+   "offset": -2,
+   "type": "easter"
+  },
+  {
+   "from_year": 2026,
+   "name": "Easter Sunday",
+   "offset": 0,
+   "type": "easter"
+  },
+  {
+   "from_year": 2026,
+   "name": "Easter Monday",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "day": 2,
+   "from_year": 2026,
+   "month": 1,
+   "name": "Holiday (transferred)",
+   "to_year": 2026,
+   "type": "fixed"
+  },
+  {
+   "day": 22,
+   "from_year": 2026,
+   "month": 6,
+   "name": "Holiday (transferred)",
+   "to_year": 2026,
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 43551,
+   "name": "Latvijas Banka, Public holidays in Latvia (updated 11.12.2025)",
+   "sha256": "05dd428850092767bb3b5014b282e2146358cf559d8142d2a38cf32c26fe2a85",
+   "url": "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
+  }
+ ],
+ "years": {}
+}

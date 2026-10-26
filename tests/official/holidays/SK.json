@@ -1,0 +1,115 @@
+{
+ "country": "SK",
+ "note": "State holidays marked * are working days; those marked ** are working days in 2026 (Act 261/2025) and days off in 2027. Those are excluded accordingly.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 153592,
+   "name": "Národná banka Slovenska, Public holidays in Slovakia",
+   "sha256": "858cc273046e6de70dda4ea074c7dd3a28f840a91152f88bb0db16c2ef684a0a",
+   "url": "https://nbs.sk/en/about-the-bank/holidays-in-slovakia/"
+  }
+ ],
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "Day of the Establishment of the Slovak Republic"
+   },
+   {
+    "date": "2026-01-06",
+    "name": "Epiphany (Three Kings and Orthodox Christmas)"
+   },
+   {
+    "date": "2026-04-03",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2026-07-05",
+    "name": "St. Cyril and St. Methodius Day"
+   },
+   {
+    "date": "2026-08-29",
+    "name": "Slovak National Uprising Anniversary"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "All Saints’ Day"
+   },
+   {
+    "date": "2026-12-24",
+    "name": "Christmas Eve"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "St. Stephen’s Day"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "Day of the Establishment of the Slovak Republic"
+   },
+   {
+    "date": "2027-01-06",
+    "name": "Epiphany (Three Kings and Orthodox Christmas)"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-08",
+    "name": "Day of Victory over Fascism"
+   },
+   {
+    "date": "2027-07-05",
+    "name": "St. Cyril and St. Methodius Day"
+   },
+   {
+    "date": "2027-08-29",
+    "name": "Slovak National Uprising Anniversary"
+   },
+   {
+    "date": "2027-09-15",
+    "name": "Day of Our Lady of Seven Sorrows"
+   },
+   {
+    "date": "2027-11-01",
+    "name": "All Saints’ Day"
+   },
+   {
+    "date": "2027-12-24",
+    "name": "Christmas Eve"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2027-12-26",
+    "name": "St. Stephen’s Day"
+   }
+  ]
+ }
+}

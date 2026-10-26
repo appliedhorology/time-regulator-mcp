@@ -1,0 +1,87 @@
+{
+ "country": "DE",
+ "evidence": [
+  "Neujahrstag (1. Januar)",
+  "Karfreitag (Easter -2 days)",
+  "Ostermontag (Easter +1 days)",
+  "Maifeiertag (1. Mai)",
+  "Weihnachtstag (25. Dezember)",
+  "Weihnachtstag (26. Dezember)",
+  "Christi Himmelfahrt (Easter +39 days)",
+  "Pfingstmontag (Easter +50 days)",
+  "Tag der Deutschen Einheit (3. Oktober)"
+ ],
+ "kind": "rules",
+ "note": "The bundesweite Feiertage as listed by the Bundesbank, applied from the year after the leaflet's date. Regional holidays (for example 6 January, Corpus Christi, 31 October, 1 November) are listed separately and are not compared. 24 and 31 December are Bundesbank non-business days, not public holidays. Earlier years (including the one-off nationwide Reformation Day in 2017) are not covered by this source.",
+ "retrieved": "2026-10-25",
+ "rules": [
+  {
+   "day": 1,
+   "from_year": 2025,
+   "month": 1,
+   "name": "Neujahrstag",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2025,
+   "name": "Karfreitag",
+   "offset": -2,
+   "type": "easter"
+  },
+  {
+   "from_year": 2025,
+   "name": "Ostermontag",
+   "offset": 1,
+   "type": "easter"
+  },
+  {
+   "day": 1,
+   "from_year": 2025,
+   "month": 5,
+   "name": "Maifeiertag",
+   "type": "fixed"
+  },
+  {
+   "day": 25,
+   "from_year": 2025,
+   "month": 12,
+   "name": "Weihnachtstag",
+   "type": "fixed"
+  },
+  {
+   "day": 26,
+   "from_year": 2025,
+   "month": 12,
+   "name": "Weihnachtstag",
+   "type": "fixed"
+  },
+  {
+   "from_year": 2025,
+   "name": "Christi Himmelfahrt",
+   "offset": 39,
+   "type": "easter"
+  },
+  {
+   "from_year": 2025,
+   "name": "Pfingstmontag",
+   "offset": 50,
+   "type": "easter"
+  },
+  {
+   "day": 3,
+   "from_year": 2025,
+   "month": 10,
+   "name": "Tag der Deutschen Einheit",
+   "type": "fixed"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 255244,
+   "name": "Deutsche Bundesbank, Merkblatt unbarer Zahlungsverkehr an Feiertagen (Stand 1. Dezember 2024)",
+   "sha256": "a7d95adb771a98a12536ce0d1a762e947a25418f3e15e0826582f619afacad0b",
+   "url": "https://bundesbank.de/resource/blob/671010/004a37865a3c96af7ddc08e057c3833d/mL/zv-merkblatt-feiertage-data.pdf"
+  }
+ ],
+ "years": {}
+}

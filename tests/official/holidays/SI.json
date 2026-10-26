@@ -1,0 +1,1921 @@
+{
+ "country": "SI",
+ "note": "Only rows with DELA_PROST_DAN = 'da' (work-free). Rows marked 'ne' (for example Sovereignty Day) are holidays that are not work-free days.",
+ "retrieved": "2026-10-25",
+ "sources": [
+  {
+   "bytes": 30786,
+   "name": "podatki.gov.si: Seznam praznikov in dela prostih dni 2000-2030 (dataset page: https://podatki.gov.si/dataset/seznam-praznikov-in-dela-prostih-dni-v-republiki-sloveniji)",
+   "sha256": "bc65aacb1bf69fdbb5eb9d810fac3240fe7c8d16cc39074e41e724ff137b7dd6",
+   "url": "https://podatki.gov.si/dataset/ada88e06-14a2-49c4-8748-3311822e3585/resource/eb8b25ea-5c00-4817-a670-26e1023677c6/download/seznampraznikovindelaprostihdni20002030.csv"
+  }
+ ],
+ "years": {
+  "2000": [
+   {
+    "date": "2000-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2000-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2000-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2000-04-23",
+    "name": "velika noč"
+   },
+   {
+    "date": "2000-04-24",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2000-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2000-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2000-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2000-06-11",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2000-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2000-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2000-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2000-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2000-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2000-12-26",
+    "name": "dan samostojnosti"
+   }
+  ],
+  "2001": [
+   {
+    "date": "2001-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2001-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2001-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2001-04-15",
+    "name": "velika noč"
+   },
+   {
+    "date": "2001-04-16",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2001-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2001-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2001-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2001-06-03",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2001-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2001-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2001-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2001-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2001-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2001-12-26",
+    "name": "dan samostojnosti"
+   }
+  ],
+  "2002": [
+   {
+    "date": "2002-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2002-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2002-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2002-03-31",
+    "name": "velika noč"
+   },
+   {
+    "date": "2002-04-01",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2002-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2002-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2002-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2002-05-19",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2002-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2002-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2002-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2002-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2002-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2002-12-26",
+    "name": "dan samostojnosti"
+   }
+  ],
+  "2003": [
+   {
+    "date": "2003-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2003-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2003-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2003-04-20",
+    "name": "velika noč"
+   },
+   {
+    "date": "2003-04-21",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2003-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2003-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2003-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2003-06-08",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2003-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2003-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2003-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2003-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2003-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2003-12-26",
+    "name": "dan samostojnosti"
+   }
+  ],
+  "2004": [
+   {
+    "date": "2004-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2004-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2004-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2004-04-11",
+    "name": "velika noč"
+   },
+   {
+    "date": "2004-04-12",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2004-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2004-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2004-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2004-05-30",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2004-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2004-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2004-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2004-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2004-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2004-12-26",
+    "name": "dan samostojnosti"
+   }
+  ],
+  "2005": [
+   {
+    "date": "2005-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2005-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2005-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2005-03-27",
+    "name": "velika noč"
+   },
+   {
+    "date": "2005-03-28",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2005-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2005-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2005-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2005-05-15",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2005-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2005-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2005-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2005-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2005-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2005-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2006": [
+   {
+    "date": "2006-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2006-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2006-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2006-04-16",
+    "name": "velika noč"
+   },
+   {
+    "date": "2006-04-17",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2006-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2006-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2006-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2006-06-04",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2006-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2006-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2006-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2006-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2006-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2006-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2007": [
+   {
+    "date": "2007-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2007-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2007-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2007-04-08",
+    "name": "velika noč"
+   },
+   {
+    "date": "2007-04-09",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2007-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2007-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2007-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2007-05-27",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2007-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2007-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2007-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2007-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2007-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2007-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2008": [
+   {
+    "date": "2008-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2008-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2008-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2008-03-23",
+    "name": "velika noč"
+   },
+   {
+    "date": "2008-03-24",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2008-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2008-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2008-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2008-05-11",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2008-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2008-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2008-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2008-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2008-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2008-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2009": [
+   {
+    "date": "2009-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2009-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2009-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2009-04-12",
+    "name": "velika noč"
+   },
+   {
+    "date": "2009-04-13",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2009-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2009-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2009-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2009-05-31",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2009-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2009-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2009-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2009-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2009-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2009-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2010": [
+   {
+    "date": "2010-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2010-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2010-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2010-04-04",
+    "name": "velika noč"
+   },
+   {
+    "date": "2010-04-05",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2010-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2010-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2010-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2010-05-23",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2010-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2010-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2010-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2010-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2010-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2010-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2011": [
+   {
+    "date": "2011-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2011-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2011-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2011-04-24",
+    "name": "velika noč"
+   },
+   {
+    "date": "2011-04-25",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2011-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2011-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2011-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2011-06-12",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2011-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2011-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2011-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2011-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2011-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2011-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2012": [
+   {
+    "date": "2012-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2012-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2012-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2012-04-08",
+    "name": "velika noč"
+   },
+   {
+    "date": "2012-04-09",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2012-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2012-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2012-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2012-05-27",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2012-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2012-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2012-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2012-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2012-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2012-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2013": [
+   {
+    "date": "2013-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2013-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2013-03-31",
+    "name": "velika noč"
+   },
+   {
+    "date": "2013-04-01",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2013-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2013-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2013-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2013-05-19",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2013-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2013-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2013-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2013-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2013-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2013-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2014": [
+   {
+    "date": "2014-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2014-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2014-04-20",
+    "name": "velika noč"
+   },
+   {
+    "date": "2014-04-21",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2014-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2014-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2014-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2014-06-08",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2014-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2014-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2014-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2014-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2014-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2014-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2015": [
+   {
+    "date": "2015-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2015-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2015-04-05",
+    "name": "velika noč"
+   },
+   {
+    "date": "2015-04-06",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2015-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2015-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2015-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2015-05-24",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2015-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2015-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2015-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2015-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2015-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2015-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2016": [
+   {
+    "date": "2016-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2016-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2016-03-27",
+    "name": "velika noč"
+   },
+   {
+    "date": "2016-03-28",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2016-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2016-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2016-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2016-05-15",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2016-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2016-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2016-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2016-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2016-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2016-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2017": [
+   {
+    "date": "2017-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2017-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2017-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2017-04-16",
+    "name": "velika noč"
+   },
+   {
+    "date": "2017-04-17",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2017-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2017-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2017-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2017-06-04",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2017-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2017-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2017-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2017-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2017-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2017-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2018": [
+   {
+    "date": "2018-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2018-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2018-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2018-04-01",
+    "name": "velika noč"
+   },
+   {
+    "date": "2018-04-02",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2018-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2018-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2018-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2018-05-20",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2018-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2018-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2018-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2018-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2018-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2018-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2019": [
+   {
+    "date": "2019-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2019-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2019-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2019-04-21",
+    "name": "velika noč"
+   },
+   {
+    "date": "2019-04-22",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2019-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2019-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2019-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2019-06-09",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2019-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2019-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2019-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2019-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2019-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2019-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2020": [
+   {
+    "date": "2020-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2020-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2020-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2020-04-12",
+    "name": "velika noč"
+   },
+   {
+    "date": "2020-04-13",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2020-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2020-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2020-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2020-05-31",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2020-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2020-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2020-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2020-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2020-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2020-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2021": [
+   {
+    "date": "2021-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2021-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2021-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2021-04-04",
+    "name": "velika noč"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2021-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2021-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2021-05-23",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2021-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2021-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2021-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2021-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2021-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2022": [
+   {
+    "date": "2022-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2022-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2022-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2022-04-17",
+    "name": "velika noč"
+   },
+   {
+    "date": "2022-04-18",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2022-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2022-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2022-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2022-06-05",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2022-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2022-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2022-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2022-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2022-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2022-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2023": [
+   {
+    "date": "2023-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2023-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2023-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2023-04-09",
+    "name": "velika noč"
+   },
+   {
+    "date": "2023-04-10",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2023-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2023-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2023-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2023-05-28",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2023-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2023-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2023-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2023-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2023-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2023-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2024": [
+   {
+    "date": "2024-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2024-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2024-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2024-03-31",
+    "name": "velika noč"
+   },
+   {
+    "date": "2024-04-01",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2024-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2024-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2024-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2024-05-19",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2024-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2024-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2024-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2024-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2024-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2024-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2025": [
+   {
+    "date": "2025-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2025-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2025-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2025-04-20",
+    "name": "velika noč"
+   },
+   {
+    "date": "2025-04-21",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2025-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2025-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2025-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2025-06-08",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2025-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2025-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2025-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2025-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2025-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2025-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2026-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2026-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2026-04-05",
+    "name": "velika noč"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2026-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2026-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2026-05-24",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2026-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2026-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2026-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2026-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2027-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2027-03-28",
+    "name": "velika noč"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2027-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2027-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2027-05-16",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2027-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2027-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2027-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2027-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2027-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2028": [
+   {
+    "date": "2028-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2028-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2028-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2028-04-16",
+    "name": "velika noč"
+   },
+   {
+    "date": "2028-04-17",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2028-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2028-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2028-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2028-06-04",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2028-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2028-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2028-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2028-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2028-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2028-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2029": [
+   {
+    "date": "2029-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2029-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2029-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2029-04-01",
+    "name": "velika noč"
+   },
+   {
+    "date": "2029-04-02",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2029-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2029-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2029-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2029-05-20",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2029-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2029-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2029-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2029-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2029-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2029-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ],
+  "2030": [
+   {
+    "date": "2030-01-01",
+    "name": "novo leto"
+   },
+   {
+    "date": "2030-01-02",
+    "name": "novo leto"
+   },
+   {
+    "date": "2030-02-08",
+    "name": "Prešernov dan, slovenski kulturni praznik"
+   },
+   {
+    "date": "2030-04-21",
+    "name": "velika noč"
+   },
+   {
+    "date": "2030-04-22",
+    "name": "velikonočni ponedeljek"
+   },
+   {
+    "date": "2030-04-27",
+    "name": "dan boja proti okupatorju"
+   },
+   {
+    "date": "2030-05-01",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2030-05-02",
+    "name": "praznik dela"
+   },
+   {
+    "date": "2030-06-09",
+    "name": "binkoštna nedelja"
+   },
+   {
+    "date": "2030-06-25",
+    "name": "dan državnosti"
+   },
+   {
+    "date": "2030-08-15",
+    "name": "Marijino vnebovzetje"
+   },
+   {
+    "date": "2030-10-31",
+    "name": "dan reformacije"
+   },
+   {
+    "date": "2030-11-01",
+    "name": "dan spomina na mrtve"
+   },
+   {
+    "date": "2030-12-25",
+    "name": "božič"
+   },
+   {
+    "date": "2030-12-26",
+    "name": "dan samostojnosti in enotnosti"
+   }
+  ]
+ }
+}
