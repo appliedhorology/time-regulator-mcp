@@ -8,7 +8,20 @@
   },
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": false }
+  // Logs carry the tool name, calendar or exchange, and outcome only (see LogEntry in
+  // core/src/mcp.rs). Invocation logs are off because they record each request's URL
+  // and metadata; uncaught errors are still logged.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  // Per-IP limit: 600 requests a minute (shared IPs such as cloud providers need headroom), counted per Cloudflare location. The Worker
+  // reads the binding as RATE_LIMITER and answers 429 with Retry-After when it says no.
+  // namespace_id is any integer that is unique in the Cloudflare account.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 600, "period": 60 }
+    }
+  ]
   // Custom domains (mcp.appliedhorology.com, api.appliedhorology.com) are
   // added at launch. Until then this deploys to workers.dev only.
 }

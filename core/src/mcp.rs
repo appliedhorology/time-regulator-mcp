@@ -14,7 +14,7 @@ pub const MAX_BODY_BYTES: usize = 16 * 1024;
 
 const SERVER_NAME: &str = "time-regulator-mcp";
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
-const INSTRUCTIONS: &str = "Time you can audit. Use `now` for the current time in a timezone and `convert` to convert a time between IANA timezones with DST handled. Every result names the rule used, the tzdata version, and whether the answer is confirmed or projected.";
+const INSTRUCTIONS: &str = "Time you can audit. Tools: now (current time in a timezone), convert (between timezones, DST-aware), is_business_day and add_business_days (weekends and national holidays for US, CA, GB, EU states, or an exchange), market_status and next_market_open (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX; regular sessions), staleness (is a timestamp older than max_age). Use them instead of guessing. Results name the rule used, the data versions, and whether the answer is confirmed or projected.";
 
 const META_VERSION: &str = "io.modelcontextprotocol/protocolVersion";
 
@@ -31,15 +31,62 @@ pub struct Response {
     pub status: u16,
     pub body: Option<Value>,
     pub allow: Option<&'static str>,
+    /// Seconds for a `Retry-After` header (429 only).
+    pub retry_after: Option<u32>,
+    /// What to write to the log, if anything. See [`LogEntry`].
+    pub log: Option<LogEntry>,
 }
+
+/// The only things ever logged: which tool, which calendar or exchange, and how it
+/// went. Never request bodies, arguments, timestamps from the caller, headers or IPs.
+/// `tool` is one of our fixed tool names and `target` is the canonical code of a
+/// calendar or exchange we resolved, so no caller text can reach the log.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LogEntry {
+    pub tool: Option<&'static str>,
+    pub target: Option<String>,
+    /// `ok`, `rejected` (refused or invalid request) or `error` (our failure).
+    pub outcome: &'static str,
+}
+
+impl LogEntry {
+    pub fn rejected() -> Self {
+        Self { tool: None, target: None, outcome: "rejected" }
+    }
+    pub fn error() -> Self {
+        Self { tool: None, target: None, outcome: "error" }
+    }
+    pub fn to_json(&self) -> String {
+        json!({ "tool": self.tool, "target": self.target, "outcome": self.outcome }).to_string()
+    }
+}
+
+pub const RETRY_AFTER_SECONDS: u32 = 60;
 
 impl Response {
     fn json(status: u16, body: Value) -> Self {
-        Self { status, body: Some(body), allow: None }
+        let refused = status >= 400 || body.get("error").is_some();
+        Self { status, body: Some(body), allow: None, retry_after: None, log: refused.then(LogEntry::rejected) }
     }
     fn empty(status: u16) -> Self {
-        Self { status, body: None, allow: None }
+        Self { status, body: None, allow: None, retry_after: None, log: (status >= 400).then(LogEntry::rejected) }
     }
+}
+
+/// The answer when a caller is over the rate limit. The Worker sends it before it
+/// reads the body, so a limited caller costs almost nothing.
+pub fn rate_limited() -> Response {
+    let mut r = Response::json(
+        429,
+        rpc_error(
+            Value::Null,
+            -32029,
+            "Too many requests. Wait and retry.",
+            Some(json!({ "retry_after_seconds": RETRY_AFTER_SECONDS })),
+        ),
+    );
+    r.retry_after = Some(RETRY_AFTER_SECONDS);
+    r
 }
 
 /// Browsers send `Origin`; reject anything outside this list (DNS rebinding guard).
@@ -87,7 +134,7 @@ pub fn handle(req: &Request, at: Timestamp) -> Response {
         }
     }
     if req.method != "POST" {
-        return Response { status: 405, body: None, allow: Some("POST, OPTIONS") };
+        return Response { status: 405, body: None, allow: Some("POST, OPTIONS"), retry_after: None, log: Some(LogEntry::rejected()) };
     }
     if req.body.len() > MAX_BODY_BYTES {
         return Response::json(413, rpc_error(Value::Null, -32600, "Request body too large", None));
@@ -203,7 +250,11 @@ fn dispatch(id: Value, method: &str, params: Option<&Map<String, Value>>, modern
                 }
             };
             match call_tool(name, &args, at) {
-                Some(result) => ok(result),
+                Some((result, log)) => {
+                    let mut r = ok(result);
+                    r.log = Some(log);
+                    r
+                }
                 None => Response::json(200, rpc_error(id, -32602, "Unknown tool. Available tools: now, convert, is_business_day, add_business_days, market_status, next_market_open, staleness", None)),
             }
         }
@@ -219,7 +270,7 @@ fn tool_definitions() -> Value {
         {
             "name": "now",
             "title": "Current time",
-            "description": "Current date and time in an IANA timezone, from the host clock, with UTC offset, abbreviation and DST flag. Use this instead of guessing the time.",
+            "description": "Current time in an IANA timezone, from the host clock, with UTC offset, abbreviation and DST flag. Use it instead of guessing.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -233,7 +284,7 @@ fn tool_definitions() -> Value {
         {
             "name": "convert",
             "title": "Convert time between timezones",
-            "description": "Convert a time from one IANA timezone to another with correct DST. A wall time that does not exist (DST gap) or happens twice (DST overlap) is rejected with both candidate instants, unless `disambiguation` is set. Each candidate gives `read_with_offset` and `read_with_abbreviation`, the offset used to read the wall time into that instant. `earlier` and `later` are instants on the UTC timeline, not wall-clock readings.",
+            "description": "Convert a time between IANA timezones with correct DST. A nonexistent (gap) or repeated (overlap) wall time is rejected with both candidates unless `disambiguation` is set. Candidates give `read_with_offset` and `read_with_abbreviation`. `earlier` and `later` are instants on the UTC timeline, not wall-clock readings.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -250,7 +301,7 @@ fn tool_definitions() -> Value {
         {
             "name": "is_business_day",
             "title": "Is it a business day",
-            "description": "Whether a date is a business day on a calendar: not a weekend and not a national holiday. Calendars are US, CA (Canada, Ontario public holidays), GB (United Kingdom, England and Wales bank holidays; UK also accepted), any EU member state by ISO code (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE), or an exchange for trading days (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra, XTSE Toronto or TSX)). National holidays only; the United Kingdom uses the England and Wales list (Scotland and Northern Ireland differ and are not modeled) and Canada uses the Ontario list (federal and other provincial holidays are not modeled; Canada Day is not moved to a Monday when it falls on a weekend, though XTSE does close then), no other regional ones. Returns the reason and the holiday name. Covers 1990-2040; a country's coverage can start later and out-of-range dates are refused. Future dates are `projected`.",
+            "description": "Whether a date is a business day on a calendar: not a weekend or holiday. Calendars: US, CA, GB, any EU state by ISO code, or an exchange (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX) for trading days. National holidays only: GB is England and Wales, CA is Ontario, no other regional ones. Returns the reason and holiday name. Covers 1990-2040; out-of-range dates are refused. Future dates are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -265,7 +316,7 @@ fn tool_definitions() -> Value {
         {
             "name": "add_business_days",
             "title": "Add business days",
-            "description": "Move a date forward or back by n business days on a calendar, skipping weekends and holidays, and name the holidays skipped. The start date is not counted. n may be negative; n=0 returns the date. |n| is limited to 3650 and the result must stay inside 1990-2040. Calendars as in is_business_day (US, EU member states, exchanges). Results after today are `projected`.",
+            "description": "Move a date by n business days on a calendar, skipping weekends and holidays and naming those skipped. The start date is not counted; n may be negative; n=0 returns the date. |n| is at most 3650 and the result must fall in 1990-2040. Calendars as in is_business_day. Results after today are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -281,7 +332,7 @@ fn tool_definitions() -> Value {
         {
             "name": "market_status",
             "title": "Market open or closed",
-            "description": "Whether an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra, XTSE Toronto or TSX)) is open now, or at an optional instant. Returns open or closed, the reason (weekend, holiday name, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included and the close instant is not.",
+            "description": "Whether an exchange is open now or at an optional instant. Returns open or closed, the reason (weekend, holiday, before open, after close), today's session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included, the close excluded.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -296,7 +347,7 @@ fn tool_definitions() -> Value {
         {
             "name": "next_market_open",
             "title": "Next market open",
-            "description": "The next time an exchange (NYSE, NASDAQ, or Euronext by MIC or city (XPAR Paris, XAMS Amsterdam, XBRU Brussels, XLIS Lisbon, XDUB Dublin, XMIL Milan, XOSL Oslo, XLON London or LSE, XETR Xetra, XTSE Toronto or TSX)) opens, strictly after now or after an optional instant, in UTC and local time, with the holidays skipped and whether that session closes early. Regular session only.",
+            "description": "The next time an exchange opens, strictly after now or an optional instant, in UTC and local time, with holidays skipped and whether that session closes early. Regular session only.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -311,7 +362,7 @@ fn tool_definitions() -> Value {
         {
             "name": "staleness",
             "title": "Is this data stale",
-            "description": "Whether a timestamp is older than max_age, measured against the host clock. Stale means strictly older than max_age. Returns the age, the margin, and flags timestamps in the future (clock skew).",
+            "description": "Whether a timestamp is older than max_age by the host clock. Stale means strictly older than max_age. Returns the age, the margin, and flags future timestamps (clock skew).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -363,7 +414,28 @@ fn int_arg(args: &Map<String, Value>, key: &str) -> Result<i64, ToolError> {
     }
 }
 
-fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Value> {
+const TOOL_NAMES: [&str; 7] =
+    ["now", "convert", "is_business_day", "add_business_days", "market_status", "next_market_open", "staleness"];
+
+/// Canonical code of the calendar or exchange a call used, if it resolves. Both
+/// loaders cache, so this is a lookup after a successful call. Unknown input gives
+/// None; the caller's text is never kept.
+fn log_target(name: &str, args: &Map<String, Value>) -> Option<String> {
+    match name {
+        "is_business_day" | "add_business_days" => {
+            let raw = args.get("calendar")?.as_str()?;
+            calendars::load(raw, "calendar").ok().map(|c| c.code.clone())
+        }
+        "market_status" | "next_market_open" => {
+            let raw = args.get("exchange")?.as_str()?;
+            markets::load(raw).ok().map(|e| e.code.clone())
+        }
+        _ => None,
+    }
+}
+
+fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<(Value, LogEntry)> {
+    let tool = *TOOL_NAMES.iter().find(|t| **t == name)?;
     let result = match name {
         "is_business_day" => str_arg(args, "date").and_then(|d| calendars::is_business_day(d, str_arg(args, "calendar")?, at)),
         "add_business_days" => (|| {
@@ -391,7 +463,13 @@ fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Val
         })(),
         _ => return None,
     };
-    Some(match result {
+    let outcome = match &result {
+        Ok(_) => "ok",
+        Err(e) if e.code == "internal_error" => "error",
+        Err(_) => "rejected",
+    };
+    let log = LogEntry { tool: Some(tool), target: log_target(name, args), outcome };
+    Some((match result {
         Ok(v) => tool_result(v, false),
         Err(e) => {
             let mut err = json!({ "code": e.code, "message": e.message });
@@ -407,7 +485,7 @@ fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<Val
             }
             tool_result(body, true)
         }
-    })
+    }, log))
 }
 
 fn tool_result(structured: Value, is_error: bool) -> Value {

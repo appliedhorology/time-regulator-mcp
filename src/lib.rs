@@ -18,7 +18,7 @@ fn with_cors(headers: Headers, origin: Option<&str>) -> Headers {
 }
 
 #[event(fetch)]
-async fn fetch(mut req: worker::Request, _env: Env, _ctx: Context) -> Result<worker::Response> {
+async fn fetch(mut req: worker::Request, env: Env, _ctx: Context) -> Result<worker::Response> {
     let url = req.url()?;
     let origin = req.headers().get("origin")?;
     let method = req.method().to_string();
@@ -44,6 +44,17 @@ async fn fetch(mut req: worker::Request, _env: Env, _ctx: Context) -> Result<wor
             .with_headers(with_cors(Headers::new(), origin.as_deref())));
     }
 
+    // Per-IP limit (600 requests a minute, set in wrangler.jsonc). The address is only
+    // handed to the limiter as its key; it is never logged or stored. If the binding
+    // is missing or the limiter itself fails, the request goes through.
+    if let Some(ip) = req.headers().get("cf-connecting-ip")? {
+        if let Ok(limiter) = env.rate_limiter("RATE_LIMITER") {
+            if matches!(limiter.limit(ip).await, Ok(o) if !o.success) {
+                return respond(mcp::rate_limited(), origin.as_deref());
+            }
+        }
+    }
+
     let body = if method == "POST" { req.bytes().await? } else { Vec::new() };
     let h = req.headers();
     let version = h.get("mcp-protocol-version")?;
@@ -66,10 +77,21 @@ async fn fetch(mut req: worker::Request, _env: Env, _ctx: Context) -> Result<wor
         at,
     );
 
-    let headers = with_cors(Headers::new(), origin.as_deref());
+    respond(out, origin.as_deref())
+}
+
+fn respond(out: mcp::Response, origin: Option<&str>) -> Result<worker::Response> {
+    // Tool name, calendar or exchange, and outcome only. See mcp::LogEntry.
+    if let Some(entry) = &out.log {
+        console_log!("{}", entry.to_json());
+    }
+    let headers = with_cors(Headers::new(), origin);
     headers.set("Cache-Control", "no-store")?;
     if let Some(allow) = out.allow {
         headers.set("Allow", allow)?;
+    }
+    if let Some(secs) = out.retry_after {
+        headers.set("Retry-After", &secs.to_string())?;
     }
     match out.body {
         Some(v) => {

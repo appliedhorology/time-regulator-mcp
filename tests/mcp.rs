@@ -274,3 +274,144 @@ fn tool_descriptions_state_limits() {
         assert_eq!(t["inputSchema"]["additionalProperties"], false, "{}", t["name"]);
     }
 }
+
+// ---- rate limiting and logging ----
+
+use trm_core::mcp::{rate_limited, LogEntry, Response};
+
+fn modern_response(name: &str, args: Value) -> Response {
+    let body = json!({
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {
+            "name": name, "arguments": args,
+            "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}
+        }
+    })
+    .to_string();
+    handle(
+        &Request {
+            method: "POST",
+            origin: None,
+            protocol_version: Some("2026-07-28"),
+            mcp_method: Some("tools/call"),
+            mcp_name: Some(name),
+            body: body.as_bytes(),
+        },
+        at(),
+    )
+}
+
+#[test]
+fn rate_limited_is_429_with_retry_after() {
+    let r = rate_limited();
+    assert_eq!(r.status, 429);
+    assert_eq!(r.retry_after, Some(60));
+    let b = r.body.unwrap();
+    assert_eq!(b["error"]["code"], -32029);
+    assert_eq!(b["error"]["data"]["retry_after_seconds"], 60);
+    assert!(b["error"]["message"].as_str().unwrap().contains("Too many requests"));
+    // Logged as a refusal, with no tool and no target.
+    assert_eq!(r.log, Some(LogEntry::rejected()));
+    // Ordinary answers never carry Retry-After.
+    assert_eq!(modern_response("now", json!({"timezone": "UTC"})).retry_after, None);
+}
+
+#[test]
+fn log_has_tool_target_and_outcome_only() {
+    let ok = modern_response("market_status", json!({"exchange": "nyse"}));
+    let log = ok.log.unwrap();
+    assert_eq!(log.tool, Some("market_status"));
+    assert_eq!(log.target.as_deref(), Some("XNYS"));
+    assert_eq!(log.outcome, "ok");
+    let v: Value = serde_json::from_str(&log.to_json()).unwrap();
+    let keys: Vec<&str> = v.as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys, ["outcome", "target", "tool"]);
+
+    let ok = modern_response("add_business_days", json!({"date": "2026-11-20", "n": 3, "calendar": "de"}));
+    assert_eq!(ok.log.unwrap().target.as_deref(), Some("DE"));
+
+    // A tool that takes no calendar or exchange logs no target.
+    let ok = modern_response("now", json!({"timezone": "Asia/Tokyo"}));
+    assert_eq!(ok.log, Some(LogEntry { tool: Some("now"), target: None, outcome: "ok" }));
+
+    // A bad argument is `rejected`.
+    let bad = modern_response("staleness", json!({"timestamp": "nonsense", "max_age": "5m"}));
+    assert_eq!(bad.log.unwrap().outcome, "rejected");
+}
+
+#[test]
+fn log_never_contains_caller_text() {
+    let secret_ts = "2031-05-05T05:05:05Z";
+    let weird = "<b>203.0.113.9</b> 2031-05-05T05:05:05Z";
+    let mut lines = Vec::new();
+    // Valid call with a caller timestamp.
+    lines.push(modern_response("staleness", json!({"timestamp": secret_ts, "max_age": "5m"})).log);
+    // Unknown calendar and exchange names with hostile text.
+    lines.push(modern_response("is_business_day", json!({"date": "2026-01-01", "calendar": weird})).log);
+    lines.push(modern_response("market_status", json!({"exchange": weird, "at": secret_ts})).log);
+    lines.push(modern_response("convert", json!({"time": secret_ts, "from_tz": weird, "to_tz": "UTC"})).log);
+    // Unknown tool name, malformed body, wrong method.
+    lines.push(modern_response(weird, json!({})).log);
+    let garbage = handle(
+        &Request {
+            method: "POST", origin: None, protocol_version: None, mcp_method: None, mcp_name: None,
+            body: format!("{{\"x\": \"{weird}\"").as_bytes(),
+        },
+        at(),
+    );
+    lines.push(garbage.log);
+    for entry in lines {
+        let line = entry.expect("tool calls and refusals are logged").to_json();
+        for needle in ["2031", "203.0.113", "<b>", "05:05", "UTC"] {
+            assert!(!line.contains(needle), "{needle} leaked into log line {line}");
+        }
+        let v: Value = serde_json::from_str(&line).unwrap();
+        assert_eq!(v.as_object().unwrap().len(), 3, "{line}");
+        assert!(["ok", "rejected", "error"].contains(&v["outcome"].as_str().unwrap()), "{line}");
+    }
+}
+
+#[test]
+fn only_tool_calls_and_refusals_are_logged() {
+    let list = handle(
+        &Request {
+            method: "POST", origin: None, protocol_version: Some("2026-07-28"), mcp_method: Some("tools/list"),
+            mcp_name: None,
+            body: json!({"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}})
+                .to_string().as_bytes(),
+        },
+        at(),
+    );
+    assert_eq!(list.log, None);
+    let get = handle(
+        &Request { method: "GET", origin: None, protocol_version: None, mcp_method: None, mcp_name: None, body: b"" },
+        at(),
+    );
+    assert_eq!(get.status, 405);
+    assert_eq!(get.log, Some(LogEntry::rejected()));
+}
+
+#[test]
+fn shortened_descriptions_stay_short_and_keep_the_limits() {
+    let (_, b) = modern("tools/list", None, json!({}));
+    let tools = b.unwrap()["result"]["tools"].clone();
+    for t in tools.as_array().unwrap() {
+        let n = t["description"].as_str().unwrap().chars().count();
+        assert!(n <= 450, "{} description is {n} characters", t["name"]);
+    }
+}
+
+#[test]
+fn instructions_name_every_tool_and_stay_short() {
+    let r = post(
+        H { version: None, mcp_method: None, mcp_name: None, origin: None },
+        &json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}),
+    )
+    .1
+    .unwrap();
+    let text = r["result"]["instructions"].as_str().unwrap();
+    assert!(text.chars().count() < 600, "{}", text.chars().count());
+    for t in ["now", "convert", "is_business_day", "add_business_days", "market_status", "next_market_open", "staleness"] {
+        assert!(text.contains(t), "instructions do not mention {t}");
+    }
+}

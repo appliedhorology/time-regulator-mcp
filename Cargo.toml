@@ -7,6 +7,7 @@ name = "time-regulator-mcp"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
+publish = false
 description = "Time you can audit, for AI agents. MCP server for current time and timezone conversion."
 
 [lib]

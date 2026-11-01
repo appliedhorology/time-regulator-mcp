@@ -1,0 +1,22 @@
+# cargo-deny policy. Run: cargo deny check
+[graph]
+all-features = false
+
+[advisories]
+ignore = []
+
+[licenses]
+# Every license in the dependency tree today. Anything new needs a review.
+allow = ["Apache-2.0", "MIT", "BSD-3-Clause", "BSL-1.0", "Unicode-3.0", "Unlicense"]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true  # the workspace crate trm-core is a path dependency
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
