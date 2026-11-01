@@ -36,9 +36,9 @@ jobs:
       - run: cargo test -p trm-core --release --locked
 
   oracle:
-    name: Differential and official-source tests
+    name: Quick differential and official-source tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -58,15 +58,16 @@ jobs:
       - run: pip install -r tools/requirements.txt
       - name: Build engine_eval
         run: cargo build --release --locked -p trm-core --bin engine_eval
-      # The oracle scripts rebuild engine_eval themselves; the build above warms it.
+      # Quick checks only. The full differentials, tzdata verify and calendar export
+      # check run in full.yml. The oracle scripts rebuild engine_eval themselves; the build above warms it.
       # None of them pass --fetch, so they compare against the saved fixtures in
       # tests/official and need no network. Each exits 1 on any unexplained difference.
       - name: Engine freshness test
         run: python -m unittest tests/oracle/test_engine_freshness.py
-      - name: Timezone differential (engine vs zoneinfo)
-        run: python tests/oracle/differential.py
-      - name: Calendar differential (engine vs holidays and exchange_calendars)
-        run: python tests/oracle/calendars_differential.py
+      - name: Timezone differential, quick (engine vs zoneinfo)
+        run: python tests/oracle/differential.py --quick
+      - name: Calendar differential, quick (every 37th day)
+        run: python tests/oracle/calendars_differential.py --quick
       - name: NYSE and Nasdaq vs published schedules
         run: python tests/oracle/official_schedules.py
       - name: Euronext vs published calendars
@@ -79,21 +80,3 @@ jobs:
         run: python tests/oracle/official_tsx.py
       - name: National holidays vs government sources
         run: python tests/oracle/official_holidays.py
-
-  data:
-    name: Generated data is reproducible
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: tools/requirements.txt
-      - run: pip install -r tools/requirements.txt
-      # Downloads the locked IANA tarballs and checks their hashes and the rebuilt tzdb.bin.
-      - name: Verify tzdata
-        run: python tools/build_tzdata.py --verify
-      - name: Check calendar export
-        run: python tools/export_calendars.py --check
