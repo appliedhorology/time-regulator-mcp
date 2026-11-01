@@ -643,6 +643,7 @@ name = "time-regulator-mcp"
 version = "0.1.0"
 dependencies = [
  "jiff",
+ "serde_json",
  "trm-core",
  "worker",
 ]

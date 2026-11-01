@@ -17,6 +17,9 @@ trm-core = { path = "core" }
 jiff = { version = "0.2", default-features = false, features = ["std"] }
 worker = "0.8.7"
 
+[dev-dependencies]
+serde_json = "1"
+
 [profile.release]
 opt-level = "s"
 lto = true
