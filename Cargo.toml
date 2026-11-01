@@ -21,3 +21,9 @@ worker = "0.8.7"
 opt-level = "s"
 lto = true
 codegen-units = 1
+
+# worker-build runs wasm-opt with -O by default. That inlines enough to make the
+# functions V8 compiles on a cold start larger, which costs about 3 ms of CPU on
+# the first request of each isolate. -O1 keeps the output about the same size.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O1"]

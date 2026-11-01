@@ -5,8 +5,7 @@
 
 use crate::{meta_with, safe_echo, ToolError};
 use jiff::civil::{Date, Weekday};
-use jiff::{Timestamp, ToSpan};
-use serde::Deserialize;
+use jiff::Timestamp;
 use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -20,7 +19,6 @@ static META_JSON: &str = include_str!("../data/calendars/META.json");
 pub const MAX_STEPS: i64 = 3650;
 const MAX_SKIPPED_LISTED: usize = 20;
 
-#[derive(Deserialize)]
 struct Meta {
     calendar_data_version: String,
     generated: String,
@@ -28,7 +26,10 @@ struct Meta {
 
 fn data_meta() -> &'static Meta {
     static M: OnceLock<Meta> = OnceLock::new();
-    M.get_or_init(|| serde_json::from_str(META_JSON).expect("calendar META.json"))
+    M.get_or_init(|| {
+        let v: Value = serde_json::from_str(META_JSON).expect("calendar META.json");
+        Meta { calendar_data_version: string_of(&v, "calendar_data_version"), generated: string_of(&v, "generated") }
+    })
 }
 
 pub fn data_version() -> &'static str {
@@ -46,8 +47,50 @@ pub fn window() -> (Date, Date) {
 }
 
 // ---- file formats ----
+//
+// Read from `Value` by hand rather than with serde derives: the derived
+// deserializers are a lot of code for the runtime to compile on a cold start.
 
-#[derive(Deserialize)]
+fn string_of(v: &Value, key: &str) -> String {
+    v[key].as_str().unwrap_or_else(|| panic!("calendar json: {key}")).to_string()
+}
+
+fn int_of(v: &Value, key: &str) -> i64 {
+    v[key].as_i64().unwrap_or_else(|| panic!("calendar json: {key}"))
+}
+
+fn ints_of(v: &Value, key: &str) -> Vec<i8> {
+    v[key].as_array().unwrap_or_else(|| panic!("calendar json: {key}")).iter().map(|x| x.as_i64().expect("int") as i8).collect()
+}
+
+fn strings_of(v: &Value, key: &str) -> Vec<String> {
+    v[key].as_array().unwrap_or_else(|| panic!("calendar json: {key}")).iter().map(|x| x.as_str().expect("string").to_string()).collect()
+}
+
+fn opt_string(v: &Value) -> Option<String> {
+    v.as_str().map(str::to_string)
+}
+
+/// `[ymd, name index]` pairs.
+fn closed_of(v: &Value, key: &str) -> Vec<(i32, usize)> {
+    v[key]
+        .as_array()
+        .unwrap_or_else(|| panic!("calendar json: {key}"))
+        .iter()
+        .map(|e| (e[0].as_i64().expect("date") as i32, e[1].as_u64().expect("name index") as usize))
+        .collect()
+}
+
+/// `[ymd or null, "HH:MM"]` pairs.
+fn times_of(v: &Value, key: &str) -> Vec<(Option<i32>, String)> {
+    v[key]
+        .as_array()
+        .unwrap_or_else(|| panic!("calendar json: {key}"))
+        .iter()
+        .map(|e| (e[0].as_i64().map(|d| d as i32), e[1].as_str().expect("time").to_string()))
+        .collect()
+}
+
 pub(crate) struct HolidayFile {
     code: String,
     name: String,
@@ -56,17 +99,29 @@ pub(crate) struct HolidayFile {
     weekend: Vec<i8>,
     names: Vec<String>,
     holidays: Vec<(i32, usize)>,
-    #[serde(default)]
     scope_note: Option<String>,
 }
 
-#[derive(Deserialize)]
+impl HolidayFile {
+    fn parse(json: &str) -> Self {
+        let v: Value = serde_json::from_str(json).expect("holiday json");
+        Self {
+            code: string_of(&v, "code"),
+            name: string_of(&v, "name"),
+            from_year: int_of(&v, "from_year") as i16,
+            to_year: int_of(&v, "to_year") as i16,
+            weekend: ints_of(&v, "weekend"),
+            names: strings_of(&v, "names"),
+            holidays: closed_of(&v, "holidays"),
+            scope_note: opt_string(&v["scope_note"]),
+        }
+    }
+}
+
 pub(crate) struct ExchangeFile {
-    #[serde(default)]
     pub scope_note: Option<String>,
     pub code: String,
     pub name: String,
-    pub aliases: Vec<String>,
     pub tz: String,
     pub from: i32,
     pub to: i32,
@@ -76,6 +131,31 @@ pub(crate) struct ExchangeFile {
     pub names: Vec<String>,
     pub closed: Vec<(i32, usize)>,
     pub exceptions: Vec<(i32, Option<String>, Option<String>, usize)>,
+}
+
+impl ExchangeFile {
+    fn parse(json: &str) -> Self {
+        let v: Value = serde_json::from_str(json).expect("exchange json");
+        Self {
+            scope_note: opt_string(&v["scope_note"]),
+            code: string_of(&v, "code"),
+            name: string_of(&v, "name"),
+            tz: string_of(&v, "tz"),
+            from: int_of(&v, "from") as i32,
+            to: int_of(&v, "to") as i32,
+            weekend: ints_of(&v, "weekend"),
+            open_times: times_of(&v, "open_times"),
+            close_times: times_of(&v, "close_times"),
+            names: strings_of(&v, "names"),
+            closed: closed_of(&v, "closed"),
+            exceptions: v["exceptions"]
+                .as_array()
+                .expect("calendar json: exceptions")
+                .iter()
+                .map(|e| (e[0].as_i64().expect("date") as i32, opt_string(&e[1]), opt_string(&e[2]), e[3].as_u64().expect("name index") as usize))
+                .collect(),
+        }
+    }
 }
 
 pub(crate) fn ymd(d: Date) -> i32 {
@@ -184,14 +264,7 @@ pub fn supported_codes() -> String {
 
 /// Exchange codes and aliases, e.g. "XNYS (NYSE), XPAR (PARIS)".
 pub fn exchange_codes() -> String {
-    EXCHANGE_FILES
-        .iter()
-        .map(|(mic, json)| {
-            let f: ExchangeFile = serde_json::from_str(json).expect("exchange json");
-            if f.aliases.is_empty() { mic.to_string() } else { format!("{mic} ({})", f.aliases.join(", ")) }
-        })
-        .collect::<Vec<_>>()
-        .join(", ")
+    EXCHANGE_CODES.to_string()
 }
 
 fn clean_code(raw: &str, field: &str) -> Result<String, ToolError> {
@@ -207,10 +280,10 @@ fn clean_code(raw: &str, field: &str) -> Result<String, ToolError> {
 /// Find the exchange file for a public code (NYSE, XNYS, ...).
 pub(crate) fn exchange_file(raw: &str, field: &str) -> Result<Option<ExchangeFile>, ToolError> {
     let code = clean_code(raw, field)?;
-    for (mic, json) in EXCHANGE_FILES {
-        let f: ExchangeFile = serde_json::from_str(json).expect("exchange json");
-        if *mic == code || f.aliases.iter().any(|a| a.eq_ignore_ascii_case(&code)) {
-            return Ok(Some(f));
+    // Match on the generated alias table, then parse only the one file.
+    for (mic, aliases, json) in EXCHANGE_FILES {
+        if *mic == code || aliases.iter().any(|a| a.eq_ignore_ascii_case(&code)) {
+            return Ok(Some(ExchangeFile::parse(json)));
         }
     }
     Ok(None)
@@ -237,7 +310,7 @@ pub fn load(raw: &str, field: &str) -> Result<Rc<DayCalendar>, ToolError> {
         return Ok(hit);
     }
     let cal = if let Some((_, json)) = HOLIDAY_FILES.iter().find(|f| f.0 == code) {
-        let f: HolidayFile = serde_json::from_str(json).expect("holiday json");
+        let f = HolidayFile::parse(json);
         DayCalendar::from_holidays(f)
     } else if let Some(f) = exchange_file(raw, field)? {
         DayCalendar::from_exchange(&f)
@@ -366,14 +439,13 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
     if !cal.covers(start) {
         return Err(out_of_coverage(&cal, "Start date"));
     }
-    let step = if n >= 0 { 1.day() } else { -1.day() };
     let mut cur = start;
     let mut left = n.abs();
     let mut weekend_days = 0u32;
-    let mut holidays: Vec<(Date, String)> = Vec::new();
+    // Names are borrowed from the calendar; only the few reported ones are copied later.
+    let mut holidays: Vec<(Date, &str)> = Vec::new();
     while left > 0 {
-        cur = cur
-            .checked_add(step)
+        cur = (if n >= 0 { cur.tomorrow() } else { cur.yesterday() })
             .map_err(|_| out_of_coverage(&cal, "Result"))?;
         if !cal.covers(cur) {
             return Err(out_of_coverage(&cal, "Result"));
@@ -381,7 +453,7 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
         match cal.day(cur) {
             Day::Open => left -= 1,
             Day::Weekend => weekend_days += 1,
-            Day::Closed(name) => holidays.push((cur, name.to_string())),
+            Day::Closed(name) => holidays.push((cur, name)),
         }
     }
     // Report skipped holidays in calendar order whichever way we counted.
