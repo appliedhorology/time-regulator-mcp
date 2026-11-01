@@ -28,7 +28,7 @@ pub struct Exchange {
     pub code: String,
     pub name: String,
     pub tz: String,
-    cal: DayCalendar,
+    pub(crate) cal: DayCalendar,
     zone: crate::tzdb::Zone,
     open_eras: Vec<(Option<Date>, Hm)>,
     close_eras: Vec<(Option<Date>, Hm)>,
@@ -137,6 +137,31 @@ impl Exchange {
         self.zone.tz.to_datetime(ts).date()
     }
 
+    /// Milliseconds of regular-session time inside `[lo, hi]`, and the later of the two
+    /// local dates (for the confirmed/projected status). Both ends must be inside the
+    /// calendar's coverage. Sessions never cross local midnight, so only the dates from
+    /// `lo` to `hi` can contribute. The caller bounds the span.
+    pub fn open_millis(&self, lo: Timestamp, hi: Timestamp) -> Result<(i64, Date), ToolError> {
+        let (first, last) = (self.local_date(lo), self.local_date(hi));
+        if !self.cal.covers(first) || !self.cal.covers(last) {
+            return Err(self.out_of_coverage());
+        }
+        let (lo_ms, hi_ms) = (lo.as_millisecond(), hi.as_millisecond());
+        let mut total = 0i64;
+        let mut d = first;
+        while d <= last {
+            if let Some(s) = self.session(d) {
+                let from = s.open.as_millisecond().max(lo_ms);
+                let to = s.close.as_millisecond().min(hi_ms);
+                if to > from {
+                    total += to - from;
+                }
+            }
+            d = d.checked_add(1.day()).map_err(|_| self.out_of_coverage())?;
+        }
+        Ok((total, last.max(first)))
+    }
+
     /// First session whose open is strictly after `at`.
     fn next_open_after(&self, at: Timestamp) -> Result<Session, ToolError> {
         let mut d = self.local_date(at);
@@ -178,7 +203,7 @@ impl Exchange {
         v
     }
 
-    fn exchange_json(&self, requested: &str) -> Value {
+    pub(crate) fn exchange_json(&self, requested: &str) -> Value {
         json!({ "requested": calendars::requested_code(requested), "code": self.code, "name": self.name, "timezone": self.tz })
     }
 
@@ -189,7 +214,7 @@ impl Exchange {
     }
 }
 
-fn scope_suffix(ex: &Exchange) -> String {
+pub(crate) fn scope_suffix(ex: &Exchange) -> String {
     ex.cal.scope_note.as_ref().map(|n| format!(" {n}")).unwrap_or_default()
 }
 

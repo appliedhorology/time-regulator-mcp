@@ -1,6 +1,6 @@
 //! Data staleness: how old a timestamp is against the host clock.
 
-use crate::{check_year, fmt_utc, meta, year_of, ToolError};
+use crate::{calendars, check_year, fmt_utc, markets, meta, meta_with, year_of, ToolError};
 use jiff::Timestamp;
 use serde_json::{json, Value};
 
@@ -178,9 +178,88 @@ pub fn staleness(timestamp: &str, max_age: &str, clock: Timestamp) -> Result<Val
         "is_stale": is_stale,
         "is_future": is_future,
         "margin_seconds": (max_ms - age_ms) as f64 / 1000.0,
+        "measured_in": "wall_time",
         "status": "confirmed",
         "explain": format!("{explain} Measured against the host's synced clock, not an atomic or sub-second reference."),
     });
     crate::merge(&mut out, meta(clock));
+    Ok(out)
+}
+
+/// In market time the timestamp must be within this many wall-clock days of the host
+/// clock, so the session walk stays short (about 400 calendar days at most).
+pub const MARKET_MAX_SPAN_DAYS: i64 = 400;
+
+/// Like [`staleness`], but age counts only open-market time on `exchange`: regular
+/// sessions from the exchange calendar, so weekends, holidays and the hours outside a
+/// session add nothing, and early closes and late opens shorten the day. `max_age` is
+/// compared to that market age. A timestamp in the future gets a negative market age.
+pub fn staleness_market(timestamp: &str, max_age: &str, exchange: &str, clock: Timestamp) -> Result<Value, ToolError> {
+    let ts = parse_instant("timestamp", timestamp)?;
+    let max_s = parse_duration(max_age)?;
+    let ex = markets::load(exchange)?;
+    let wall_ms = clock.as_millisecond() - ts.as_millisecond();
+    if wall_ms.abs() > MARKET_MAX_SPAN_DAYS * 86_400_000 {
+        return Err(ToolError::new(
+            "invalid_timestamp",
+            format!("With an exchange, timestamp must be within {MARKET_MAX_SPAN_DAYS} days of the host clock (wall time)."),
+        ));
+    }
+    let (lo, hi) = if wall_ms >= 0 { (ts, clock) } else { (clock, ts) };
+    let (open_ms, latest) = ex.open_millis(lo, hi)?;
+    let market_ms = if wall_ms >= 0 { open_ms } else { -open_ms };
+    let max_ms = max_s * 1000;
+    let is_future = wall_ms < 0;
+    let is_stale = market_ms > max_ms;
+    let (wall_s, market_s) = (wall_ms.div_euclid(1000), market_ms.div_euclid(1000));
+    let text = |ms: i64, s: i64| if ms < 0 { format!("-{}", human(s.abs())) } else { human(s) };
+    let (wall_text, market_text) = (text(wall_ms, wall_s), text(market_ms, market_s));
+    let verdict = if is_future {
+        format!(
+            "The timestamp is {} ahead of the host clock ({} of open {} session time between them), so it is not stale. A timestamp in the future usually means clock skew or a wrong timezone on the producer.",
+            human(wall_s.abs()),
+            human(market_s.abs()),
+            ex.code
+        )
+    } else if is_stale {
+        format!(
+            "Market age is {market_text} of open {} session time (wall age {wall_text}), which is {} over the limit of {}, so the data is stale.",
+            ex.code,
+            human((market_ms - max_ms) / 1000),
+            human(max_s)
+        )
+    } else {
+        format!(
+            "Market age is {market_text} of open {} session time (wall age {wall_text}), within the limit of {} with {} to spare, so the data is fresh.",
+            ex.code,
+            human(max_s),
+            human((max_ms - market_ms) / 1000)
+        )
+    };
+    let (status, status_note) = calendars::status_for(latest, clock);
+    let mut out = json!({
+        "timestamp": fmt_utc(ts),
+        "exchange": ex.exchange_json(exchange),
+        "measured_in": "market_time",
+        "wall_age_seconds": wall_ms as f64 / 1000.0,
+        "wall_age_text": wall_text,
+        "market_age_seconds": market_ms as f64 / 1000.0,
+        "market_age_text": market_text,
+        "max_age_seconds": max_s,
+        "max_age_text": human(max_s),
+        "is_stale": is_stale,
+        "is_future": is_future,
+        "margin_seconds": (max_ms - market_ms) as f64 / 1000.0,
+        "status": status,
+        "explain": format!(
+            "{verdict} Market age counts only regular-session time on {}: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age.{} {status_note} Measured against the host's synced clock, not an atomic or sub-second reference.",
+            ex.code,
+            markets::scope_suffix(&ex)
+        ),
+    });
+    if let Some(n) = &ex.cal.scope_note {
+        out["exchange_scope"] = json!(n);
+    }
+    crate::merge(&mut out, meta_with(clock, Some(&ex.cal)));
     Ok(out)
 }

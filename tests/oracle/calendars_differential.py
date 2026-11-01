@@ -10,7 +10,8 @@ JSON), so a bug in tools/export_calendars.py shows up as a mismatch.
   * exchanges (NYSE, NASDAQ): is_business_day and add_business_days over
     sessions, market_status at local noon every day and at open-1m, open,
     close-1m, close of every session, and next_market_open at the same instants;
-  * staleness: randomized timestamps and max_age strings against datetime math.
+  * staleness: randomized timestamps and max_age strings against datetime math, and market-time
+    staleness (optional exchange) against exchange_calendars session open/close overlap.
 
     .venv/bin/pip install -r tools/requirements.txt
     cargo build --release -p trm-core --bin engine_eval
@@ -306,6 +307,80 @@ def market_cases(public, mic, cal, o, step, first):
             yield {"op": "next_market_open", "ex": public, "ts": ts_of(t)}, next_exp(t, t.astimezone(NY).date())
 
 
+MARKET_SPAN = dt.timedelta(days=399)  # the engine accepts timestamps within 400 days of the clock
+
+
+def market_staleness_cases(public, mic, cal, step, first):
+    """Market-time staleness against exchange_calendars sessions (open/close columns, which
+    include early closes and late opens). The oracle sums session overlap with prefix sums,
+    so it shares no code with the engine's day-by-day walk. Each query carries its own clock."""
+    import bisect
+    sched = cal.schedule
+    opens = [int(round(x.timestamp())) * 1000 for x in sched["open"]]
+    closes = [int(round(x.timestamp())) * 1000 for x in sched["close"]]
+    prefix = [0]
+    for o, c in zip(opens, closes):
+        prefix.append(prefix[-1] + (c - o))
+    tz = ZoneInfo(cal.tz.key)
+
+    def upto(t_ms):
+        """Open-session milliseconds from the start of the data to t_ms."""
+        i = bisect.bisect_right(closes, t_ms)  # sessions that closed at or before t_ms
+        extra = max(0, t_ms - opens[i]) if i < len(opens) else 0
+        return prefix[i] + extra
+
+    def local_date(ms):
+        return dt.datetime.fromtimestamp(ms / 1000, tz=UTC).astimezone(tz).date()
+
+    def iso(ms):
+        t = dt.datetime.fromtimestamp(ms // 1000, tz=UTC)
+        return t.strftime("%Y-%m-%dT%H:%M:%S") + (f".{ms % 1000:03d}" if ms % 1000 else "") + "Z"
+
+    def utc_ms(ms):  # the engine always prints milliseconds
+        return dt.datetime.fromtimestamp(ms // 1000, tz=UTC).strftime("%Y-%m-%dT%H:%M:%S") + f".{ms % 1000:03d}Z"
+
+    lo_date, hi_date = first + dt.timedelta(days=420), WIN_LAST - dt.timedelta(days=420)
+    rng = random.Random(f"staleness-{mic}")
+    sessions = [i for i in range(len(opens)) if lo_date <= local_date(opens[i]) <= hi_date]
+    picks = sessions[:: max(1, step)]
+
+    def case(ts_ms, clock_ms, max_s):
+        clock_ms = clock_ms // 1000 * 1000  # the engine takes the clock in whole seconds
+        wall_ms = clock_ms - ts_ms
+        market_ms = upto(clock_ms) - upto(ts_ms)  # negative when the timestamp is in the future
+        latest = max(local_date(ts_ms), local_date(clock_ms))
+        status = "confirmed" if latest <= clock_ms_date(clock_ms) and latest <= GENERATED else "projected"
+        exp = {"measured_in": "market_time", "exchange": {"code": mic}, "timestamp": utc_ms(ts_ms),
+               "wall_age_seconds": wall_ms / 1000, "market_age_seconds": market_ms / 1000,
+               "max_age_seconds": max_s, "is_stale": market_ms > max_s * 1000, "is_future": wall_ms < 0,
+               "margin_seconds": (max_s * 1000 - market_ms) / 1000, "status": status}
+        return ({"op": "staleness", "timestamp": iso(ts_ms), "max_age": f"{max_s}s", "ex": public,
+                 "clock": clock_ms // 1000}, exp)
+
+    def clock_ms_date(ms):
+        return dt.datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+
+    span_ms = int(MARKET_SPAN.total_seconds()) * 1000
+    for i in picks:
+        # The timestamp sits at a session edge; the clock is a random instant up to 399 days later
+        # (and, every fourth case, earlier, so the timestamp is in the future).
+        for ts_ms in (opens[i] - 1000, opens[i], opens[i] + 1000, closes[i] - 1000, closes[i], closes[i] + 1000):
+            delta = rng.randint(0, span_ms) if rng.random() < 0.75 else -rng.randint(0, 7 * 86_400_000)
+            clock_ms = (ts_ms + delta) // 1000 * 1000
+            market_s = abs(upto(clock_ms) - upto(ts_ms)) // 1000
+            max_s = max(1, market_s + rng.choice([-1, 0, 1])) if rng.random() < 0.7 else rng.choice([60, 3600, 86400])
+            yield case(ts_ms, clock_ms, min(max_s, 3660 * 86400))
+    for _ in range(max(40, 400 // max(1, step))):
+        i = rng.choice(sessions)
+        ts_ms = opens[i] + rng.randint(-3 * 86_400_000, 3 * 86_400_000) // 1000 * 1000 + rng.choice([0, 0, 250, 999])
+        clock_ms = ts_ms + rng.randint(-5 * 86_400_000, span_ms)
+        yield case(ts_ms, clock_ms, rng.choice([60, 900, 3600, 7200, 86400, 604800]))
+    # Out of the 400-day span is refused, whatever the calendar says.
+    ts_ms = opens[sessions[0]]
+    yield ({"op": "staleness", "timestamp": iso(ts_ms), "max_age": "1h", "ex": public,
+            "clock": (ts_ms + span_ms + 2 * 86_400_000) // 1000}, {"error": {"code": "invalid_timestamp"}})
+
+
 def exchange_job(args):
     public, step = args
     mic, first_year = EXCHANGES[public]
@@ -314,6 +389,7 @@ def exchange_job(args):
     o.bd_set = set(o.bd)
     eng = Engine()
     cases = list(bd_cases(public, o, True, step, first)) + list(market_cases(public, mic, cal, o, step, first))
+    cases += list(market_staleness_cases(public, mic, cal, step, first))
     bad = eng.run(cases)
     eng.close()
     return public, len(cases), bad

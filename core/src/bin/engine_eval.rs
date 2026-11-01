@@ -6,7 +6,7 @@
 //!   {"op":"is_business_day","date":"2026-11-26","cal":"US"}
 //!   {"op":"add_business_days","date":"2026-11-20","n":5,"cal":"US"}
 //!   {"op":"market_status","ex":"NYSE","ts":1700000000}   (also next_market_open)
-//!   {"op":"staleness","timestamp":"2026-10-25T11:00:00Z","max_age":"PT15M"}
+//!   {"op":"staleness","timestamp":"2026-10-25T11:00:00Z","max_age":"PT15M"}   (optional "ex": market time, "clock": Unix seconds)
 //! `ts` is Unix seconds. Errors come back as {"error":{"code":..,"details":..}}.
 
 use jiff::Timestamp;
@@ -36,7 +36,14 @@ fn main() {
             "add_business_days" => calendars::add_business_days(s("date"), q["n"].as_i64().unwrap(), s("cal"), clock),
             "market_status" => markets::market_status(s("ex"), Some(&at_string(&q)), clock),
             "next_market_open" => markets::next_market_open(s("ex"), Some(&at_string(&q)), clock),
-            "staleness" => staleness::staleness(s("timestamp"), s("max_age"), clock),
+            "staleness" => {
+                // Optional "clock" (Unix seconds) overrides the fixed clock for this query.
+                let at = q["clock"].as_i64().map_or(clock, |c| Timestamp::from_second(c).unwrap());
+                match q["ex"].as_str() {
+                    Some(ex) => staleness::staleness_market(s("timestamp"), s("max_age"), ex, at),
+                    None => staleness::staleness(s("timestamp"), s("max_age"), at),
+                }
+            }
             other => panic!("unknown op {other}"),
         };
         let v = match result {

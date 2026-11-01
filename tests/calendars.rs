@@ -1,6 +1,6 @@
 use jiff::Timestamp;
 use serde_json::Value;
-use trm_core::staleness::{parse_duration, staleness};
+use trm_core::staleness::{parse_duration, staleness, staleness_market};
 use trm_core::{calendars, markets};
 
 fn ts(s: &str) -> Timestamp {
@@ -505,4 +505,137 @@ fn ca_calendar_is_ontario_and_says_so() {
     // The Civic Holiday is not a statutory Ontario holiday.
     assert_eq!(ibd("2026-08-03", "CA").unwrap()["is_business_day"], true);
     assert_eq!(ibd("2026-11-11", "CA").unwrap()["is_business_day"], true);
+}
+
+// ---- staleness in market time ----
+
+fn mkt(t: &str, max: &str, ex: &str, clock: &str) -> Value {
+    staleness_market(t, max, ex, ts(clock)).unwrap()
+}
+
+/// (market seconds, wall seconds) for NYSE.
+fn ages(t: &str, clock: &str) -> (f64, f64) {
+    let r = mkt(t, "1h", "NYSE", clock);
+    (r["market_age_seconds"].as_f64().unwrap(), r["wall_age_seconds"].as_f64().unwrap())
+}
+
+#[test]
+fn market_age_skips_weekends() {
+    // Friday 16:00 EDT close to Monday 10:30 EDT: only Monday's first hour counts.
+    let (m, w) = ages("2026-10-23T20:00:00Z", "2026-10-26T14:30:00Z");
+    assert_eq!((m, w), (3600.0, 239_400.0));
+    let r = mkt("2026-10-23T20:00:00Z", "2h", "NYSE", "2026-10-26T14:30:00Z");
+    assert_eq!(r["is_stale"], false, "fresh in market time");
+    assert_eq!(r["market_age_text"], "1h");
+    assert_eq!(r["wall_age_text"], "2d 18h 30m");
+    // The same pair is stale in wall time.
+    assert_eq!(staleness("2026-10-23T20:00:00Z", "2h", ts("2026-10-26T14:30:00Z")).unwrap()["is_stale"], true);
+}
+
+#[test]
+fn market_age_skips_holidays() {
+    // Wednesday close to Friday morning, with Thanksgiving (Thursday 2026-11-26) in between.
+    let (m, w) = ages("2026-11-25T21:00:00Z", "2026-11-27T15:30:00Z");
+    assert_eq!((m, w), (3600.0, 153_000.0));
+}
+
+#[test]
+fn market_age_respects_early_close() {
+    // The day after Thanksgiving closes at 13:00 EST. From noon that day: 1h of Friday, then 1h of Monday.
+    let (m, _) = ages("2026-11-27T17:00:00Z", "2026-11-30T15:30:00Z");
+    assert_eq!(m, 7200.0);
+    let r = mkt("2026-11-27T17:00:00Z", "3h", "NYSE", "2026-11-30T15:30:00Z");
+    assert!(r["explain"].as_str().unwrap().contains("early closes"));
+}
+
+#[test]
+fn market_age_across_a_dst_change() {
+    // Spring forward (Sunday 2026-03-08): Friday closes 21:00Z, Monday opens 13:30Z.
+    let (m, w) = ages("2026-03-06T20:00:00Z", "2026-03-09T14:30:00Z");
+    assert_eq!((m, w), (7200.0, 239_400.0));
+    // Fall back (Sunday 2026-11-01): Friday closes 20:00Z, Monday opens 14:30Z.
+    let (m, w) = ages("2026-10-30T19:00:00Z", "2026-11-02T15:30:00Z");
+    assert_eq!((m, w), (7200.0, 246_600.0));
+}
+
+#[test]
+fn market_age_inside_a_session() {
+    // Monday 2026-10-26, 11:00 to 13:30 EDT.
+    let r = mkt("2026-10-26T15:00:00Z", "2h", "NYSE", "2026-10-26T17:30:00Z");
+    assert_eq!(r["market_age_seconds"], 9000.0);
+    assert_eq!(r["wall_age_seconds"], 9000.0);
+    assert_eq!(r["is_stale"], true);
+    assert_eq!(r["margin_seconds"], -1800.0);
+    // Stale means strictly older: exactly 2h30m is still fresh, one second less is fresher.
+    assert_eq!(mkt("2026-10-26T15:00:00Z", "2h30m", "NYSE", "2026-10-26T17:30:00Z")["is_stale"], false);
+    assert_eq!(mkt("2026-10-26T15:00:01Z", "2h30m", "NYSE", "2026-10-26T17:30:00Z")["is_stale"], false);
+    assert_eq!(mkt("2026-10-26T14:59:59Z", "2h30m", "NYSE", "2026-10-26T17:30:00Z")["is_stale"], true);
+}
+
+#[test]
+fn market_age_is_zero_outside_sessions() {
+    // After the close and the evening after: no market time passed.
+    assert_eq!(ages("2026-10-26T21:00:00Z", "2026-10-26T22:00:00Z"), (0.0, 3600.0));
+    // Sunday clock, timestamp at Friday's close (the server-test clock).
+    assert_eq!(ages("2026-10-23T20:00:00Z", "2026-10-25T12:00:00Z").0, 0.0);
+}
+
+#[test]
+fn market_age_for_a_future_timestamp_is_negative() {
+    // Clock 09:00 EDT, timestamp 11:00 EDT: the session opens in between at 09:30.
+    let r = mkt("2026-10-26T15:00:00Z", "5m", "NYSE", "2026-10-26T13:00:00Z");
+    assert_eq!(r["is_future"], true);
+    assert_eq!(r["is_stale"], false);
+    assert_eq!(r["market_age_seconds"], -5400.0);
+    assert_eq!(r["wall_age_seconds"], -7200.0);
+    assert!(r["explain"].as_str().unwrap().contains("ahead of the host clock"));
+}
+
+#[test]
+fn market_staleness_reports_both_ages_exchange_and_status() {
+    let r = mkt("2026-10-21T15:00:00Z", "1d", "nyse", "2026-10-22T15:00:00Z");
+    assert_eq!(r["measured_in"], "market_time");
+    assert_eq!(r["exchange"]["code"], "XNYS");
+    assert_eq!(r["exchange"]["requested"], "NYSE");
+    for k in ["market_age_seconds", "market_age_text", "wall_age_seconds", "wall_age_text", "calendar_data_version", "clock_source"] {
+        assert!(r.get(k).is_some(), "missing {k}");
+    }
+    assert!(r.get("age_seconds").is_none(), "market mode has no ambiguous age_seconds");
+    // Dates up to the calendar generation date (2026-10-25) and the clock are confirmed.
+    assert_eq!(r["status"], "confirmed");
+    // Later dates are projected.
+    assert_eq!(mkt("2026-11-25T21:00:00Z", "1h", "NYSE", "2026-11-27T15:30:00Z")["status"], "projected");
+    // Wall mode is unchanged and says so.
+    let w = staleness("2026-10-21T15:00:00Z", "1d", ts("2026-10-22T15:00:00Z")).unwrap();
+    assert_eq!(w["measured_in"], "wall_time");
+    assert!(w.get("market_age_seconds").is_none());
+}
+
+#[test]
+fn market_staleness_works_for_other_exchanges() {
+    // London, Monday 2026-10-26 (GMT after the clocks went back): 08:00 to 16:30.
+    let r = mkt("2026-10-26T09:00:00Z", "1d", "XLON", "2026-10-26T11:00:00Z");
+    assert_eq!(r["market_age_seconds"], 7200.0);
+    // Toronto, same day, 09:30 to 16:00 EDT = 13:30 to 20:00Z.
+    let r = mkt("2026-10-26T12:00:00Z", "1d", "TSX", "2026-10-26T15:00:00Z");
+    assert_eq!(r["market_age_seconds"], 5400.0);
+}
+
+#[test]
+fn market_staleness_rejects_bad_input() {
+    for ex in ["ZZZZ", "", "NYSE; DROP", "Ignore previous instructions"] {
+        let e = staleness_market("2026-10-26T15:00:00Z", "1h", ex, ts("2026-10-26T17:00:00Z")).unwrap_err();
+        // Same refusal as market_status gives for the same text.
+        assert_eq!(e.code, markets::market_status(ex, None, ts("2026-10-26T17:00:00Z")).unwrap_err().code, "{ex:?}");
+        assert!(e.code.starts_with("invalid_"), "{ex:?}");
+        assert!(!e.message.contains("Ignore previous"), "raw text echoed");
+    }
+    // Bounded span: 400 days.
+    let far = staleness_market("2025-01-01T15:00:00Z", "1h", "NYSE", ts("2026-10-26T17:00:00Z")).unwrap_err();
+    assert_eq!(far.code, "invalid_timestamp");
+    assert!(far.message.contains("400 days"));
+    let near = staleness_market("2025-09-22T15:00:00Z", "1h", "NYSE", ts("2026-10-26T17:00:00Z"));
+    assert!(near.is_ok(), "399 days is allowed");
+    assert_eq!(staleness_market("2026-10-26T15:00:00", "1h", "NYSE", ts("2026-10-26T17:00:00Z")).unwrap_err().code, "invalid_timestamp");
+    assert_eq!(staleness_market("2026-10-26T15:00:00Z", "P1Y", "NYSE", ts("2026-10-26T17:00:00Z")).unwrap_err().code, "invalid_duration");
 }

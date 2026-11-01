@@ -14,7 +14,7 @@ pub const MAX_BODY_BYTES: usize = 16 * 1024;
 
 const SERVER_NAME: &str = "time-regulator-mcp";
 const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
-const INSTRUCTIONS: &str = "Time you can audit. Tools: now (current time in a timezone), convert (between timezones, DST-aware), is_business_day and add_business_days (weekends and national holidays for US, CA, GB, EU states, or an exchange), market_status and next_market_open (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX; regular sessions), staleness (is a timestamp older than max_age). Use them instead of guessing. Results name the rule used, the data versions, and whether the answer is confirmed or projected.";
+const INSTRUCTIONS: &str = "Time you can audit. Tools: now (current time in a timezone), convert (between timezones, DST-aware), is_business_day and add_business_days (weekends and national holidays for US, CA, GB, EU states, or an exchange), market_status and next_market_open (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX; regular sessions), staleness (is a timestamp older than max_age, in wall time or an exchange's open-market time). Use them instead of guessing. Results name the rule used, the data versions, and whether the answer is confirmed or projected.";
 
 const META_VERSION: &str = "io.modelcontextprotocol/protocolVersion";
 
@@ -362,12 +362,13 @@ fn tool_definitions() -> Value {
         {
             "name": "staleness",
             "title": "Is this data stale",
-            "description": "Whether a timestamp is older than max_age by the host clock. Stale means strictly older than max_age. Returns the age, the margin, and flags future timestamps (clock skew).",
+            "description": "Whether a timestamp is older than max_age by the host clock. Stale means strictly older than max_age. With `exchange`, age counts only open-market time on that exchange (holidays, early closes and session hours; regular sessions only) and the result gives both wall age and market age. Returns the age, the margin, and flags future timestamps (clock skew).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "timestamp": { "type": "string", "description": "ISO 8601 instant with a UTC offset, for example 2026-03-08T07:30:00Z.", "maxLength": 64 },
-                    "max_age": { "type": "string", "description": "Longest acceptable age: ISO 8601 duration (PT15M, P1D, P2W) or short form (90s, 15m, 2h, 1d, 1h30m). 1 second to 3660 days.", "maxLength": 32 }
+                    "max_age": { "type": "string", "description": "Longest acceptable age: ISO 8601 duration (PT15M, P1D, P2W) or short form (90s, 15m, 2h, 1d, 1h30m). 1 second to 3660 days.", "maxLength": 32 },
+                    "exchange": { "type": "string", "description": "Optional exchange code or alias, e.g. NYSE, XPAR, XLON, XTSE. When given, age counts only open-market time on that exchange and max_age is compared to that. The timestamp must then be within 400 days of now.", "maxLength": 16 }
                 },
                 "required": ["timestamp", "max_age"],
                 "additionalProperties": false
@@ -402,6 +403,20 @@ fn opt_str_arg<'a>(args: &'a Map<String, Value>, key: &str) -> Result<Option<&'a
     }
 }
 
+/// Refuse arguments the tool does not define, so a misspelled option is an error and not
+/// silently ignored. The name is echoed only if it is short and plain (see `safe_echo`).
+fn reject_unknown_args(args: &Map<String, Value>, allowed: &[&str]) -> Result<(), ToolError> {
+    match args.keys().find(|k| !allowed.contains(&k.as_str())) {
+        None => Ok(()),
+        Some(k) => Err(ToolError {
+            code: "invalid_argument",
+            message: format!("Unknown argument '{}'. Allowed arguments: {}.", safe_echo(k), allowed.join(", ")),
+            summary: None,
+            details: Value::Null,
+        }),
+    }
+}
+
 fn int_arg(args: &Map<String, Value>, key: &str) -> Result<i64, ToolError> {
     match args.get(key).and_then(Value::as_i64) {
         Some(n) => Ok(n),
@@ -426,7 +441,7 @@ fn log_target(name: &str, args: &Map<String, Value>) -> Option<String> {
             let raw = args.get("calendar")?.as_str()?;
             calendars::load(raw, "calendar").ok().map(|c| c.code.clone())
         }
-        "market_status" | "next_market_open" => {
+        "market_status" | "next_market_open" | "staleness" => {
             let raw = args.get("exchange")?.as_str()?;
             markets::load(raw).ok().map(|e| e.code.clone())
         }
@@ -434,34 +449,57 @@ fn log_target(name: &str, args: &Map<String, Value>) -> Option<String> {
     }
 }
 
+/// The arguments each tool defines (the same names as its input schema).
+fn allowed_args(tool: &str) -> &'static [&'static str] {
+    match tool {
+        "now" => &["timezone"],
+        "convert" => &["time", "from_tz", "to_tz", "disambiguation"],
+        "is_business_day" => &["date", "calendar"],
+        "add_business_days" => &["date", "n", "calendar"],
+        "market_status" | "next_market_open" => &["exchange", "at"],
+        _ => &["timestamp", "max_age", "exchange"], // staleness
+    }
+}
+
 fn call_tool(name: &str, args: &Map<String, Value>, at: Timestamp) -> Option<(Value, LogEntry)> {
     let tool = *TOOL_NAMES.iter().find(|t| **t == name)?;
-    let result = match name {
-        "is_business_day" => str_arg(args, "date").and_then(|d| calendars::is_business_day(d, str_arg(args, "calendar")?, at)),
-        "add_business_days" => (|| {
-            calendars::add_business_days(str_arg(args, "date")?, int_arg(args, "n")?, str_arg(args, "calendar")?, at)
-        })(),
-        "market_status" => (|| markets::market_status(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
-        "next_market_open" => (|| markets::next_market_open(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
-        "staleness" => (|| staleness::staleness(str_arg(args, "timestamp")?, str_arg(args, "max_age")?, at))(),
-        "now" => str_arg(args, "timezone").and_then(|tz| now(tz, at)),
-        "convert" => (|| {
-            let time = str_arg(args, "time")?;
-            let from = str_arg(args, "from_tz")?;
-            let to = str_arg(args, "to_tz")?;
-            let d = match args.get("disambiguation") {
-                None | Some(Value::Null) => Disambiguation::Reject,
-                Some(Value::String(s)) => Disambiguation::parse(s)?,
-                Some(_) => return Err(ToolError {
-                    code: "invalid_argument",
-                    message: "disambiguation must be one of: reject, earlier, later.".into(),
-                    summary: None,
-                    details: Value::Null,
-                }),
-            };
-            convert(time, from, to, d, at)
-        })(),
-        _ => return None,
+    // Every tool refuses arguments it does not define, with the same error.
+    let result = if let Err(e) = reject_unknown_args(args, allowed_args(tool)) {
+        Err(e)
+    } else {
+        match name {
+            "is_business_day" => str_arg(args, "date").and_then(|d| calendars::is_business_day(d, str_arg(args, "calendar")?, at)),
+            "add_business_days" => (|| {
+                calendars::add_business_days(str_arg(args, "date")?, int_arg(args, "n")?, str_arg(args, "calendar")?, at)
+            })(),
+            "market_status" => (|| markets::market_status(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
+            "next_market_open" => (|| markets::next_market_open(str_arg(args, "exchange")?, opt_str_arg(args, "at")?, at))(),
+            "staleness" => (|| {
+                let (timestamp, max_age) = (str_arg(args, "timestamp")?, str_arg(args, "max_age")?);
+                match opt_str_arg(args, "exchange")? {
+                    Some(exchange) => staleness::staleness_market(timestamp, max_age, exchange, at),
+                    None => staleness::staleness(timestamp, max_age, at),
+                }
+            })(),
+            "now" => str_arg(args, "timezone").and_then(|tz| now(tz, at)),
+            "convert" => (|| {
+                let time = str_arg(args, "time")?;
+                let from = str_arg(args, "from_tz")?;
+                let to = str_arg(args, "to_tz")?;
+                let d = match args.get("disambiguation") {
+                    None | Some(Value::Null) => Disambiguation::Reject,
+                    Some(Value::String(s)) => Disambiguation::parse(s)?,
+                    Some(_) => return Err(ToolError {
+                        code: "invalid_argument",
+                        message: "disambiguation must be one of: reject, earlier, later.".into(),
+                        summary: None,
+                        details: Value::Null,
+                    }),
+                };
+                convert(time, from, to, d, at)
+            })(),
+            _ => return None,
+        }
     };
     let outcome = match &result {
         Ok(_) => "ok",
