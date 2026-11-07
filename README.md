@@ -1,6 +1,6 @@
 # time-regulator-mcp
 
-Time you can audit, for AI agents. MCP server and API for current time, timezones, business days, and market calendars.
+Time you can audit, for AI agents. MCP server for current time, timezones, business days, and market calendars.
 
 Work in progress. Private beta indefinitely.
 
