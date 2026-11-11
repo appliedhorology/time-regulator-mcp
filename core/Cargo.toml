@@ -17,6 +17,10 @@ serde_json = "1"
 name = "engine_eval"
 path = "src/bin/engine_eval.rs"
 
+[[bin]]
+name = "trm-mcp"
+path = "src/bin/trm_mcp.rs"
+
 [[test]]
 name = "dst"
 path = "../tests/dst.rs"

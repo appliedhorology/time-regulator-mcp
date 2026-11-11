@@ -16,7 +16,21 @@ use jiff::Timestamp;
 use serde_json::{json, Value};
 use tzdb::Zone;
 
+/// Where the clock comes from. The hosted Worker reads the Cloudflare host clock; the
+/// local binary calls [`set_clock_source`] once at start-up, because it reads the
+/// machine's own clock and must not claim otherwise.
 pub const CLOCK_SOURCE: &str = "cloudflare-host";
+
+static CLOCK_SOURCE_OVERRIDE: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+
+/// Name the clock behind every `retrieved_at`. Call once, before serving requests.
+pub fn set_clock_source(name: &'static str) {
+    let _ = CLOCK_SOURCE_OVERRIDE.set(name);
+}
+
+fn clock_source() -> &'static str {
+    CLOCK_SOURCE_OVERRIDE.get().copied().unwrap_or(CLOCK_SOURCE)
+}
 
 /// Years the engine answers for. Outside this window it refuses instead of guessing.
 pub const MIN_YEAR: i16 = 1970;
@@ -63,7 +77,7 @@ pub(crate) fn meta_with(at: Timestamp, cal: Option<&calendars::DayCalendar>) -> 
         "retrieved_at": fmt_utc(at),
         "tzdata_version": tzdata_version(),
         "calendar_data_version": calendars::data_version(),
-        "clock_source": CLOCK_SOURCE,
+        "clock_source": clock_source(),
         "coverage": {
             "timezones": format!("{MIN_YEAR}-{MAX_YEAR}"),
             "calendars": format!("{}-{}", from.year(), to.year()),

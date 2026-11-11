@@ -109,6 +109,26 @@ Point a client at the file:
 
 Timezone and calendar data are compiled in, so newer data needs a rebuild.
 
+## Run locally (stdio)
+
+`trm-mcp` is the same engine, tools and data as the hosted server, run on your own
+machine over stdio. It makes no network calls, has no rate limit and writes no logs.
+`retrieved_at` comes from this machine's clock and `clock_source` is `"local-host"`.
+
+```
+cargo build --release -p trm-core --bin trm-mcp   # target/release/trm-mcp
+target/release/trm-mcp --version                  # prints the tzdata and calendar data versions
+```
+
+Point an MCP client at the binary. Most clients take a config like this:
+
+```json
+{ "mcpServers": { "time-regulator": { "command": "/path/to/trm-mcp" } } }
+```
+
+Timezone and calendar data are compiled into the binary, so a newer release of either
+needs a rebuild.
+
 ## Development
 
 ```bash
