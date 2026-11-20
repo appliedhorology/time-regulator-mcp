@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Regulator docs</title>
+<meta name="description" content="Documentation for Time Regulator, an MCP server for current time, timezones, business days and market calendars.">
+<style>
+  :root { --bg:#f6f4ef; --surface:#fff; --ink:#1b1a17; --muted:#6a665e; --line:#dcd7cb; --accent:#8a5a12; --code:#efece4; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#12110f; --surface:#1a1916; --ink:#efece4; --muted:#a39e92; --line:#2e2c27; --accent:#d9a24a; --code:#211f1b; }
+  }
+  :root[data-theme="dark"] { --bg:#12110f; --surface:#1a1916; --ink:#efece4; --muted:#a39e92; --line:#2e2c27; --accent:#d9a24a; --code:#211f1b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color: var(--accent); }
+  code, pre { font: 14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:6px 0 12px; }
+  pre code { background:none; padding:0; }
+  .layout { max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 40px; }
+  nav { position: sticky; top: 0; align-self: start; padding: 28px 0; font-size: 14px; max-height: 100vh; overflow-y: auto; }
+  nav .brand { font-weight: 600; margin-bottom: 12px; }
+  nav a { display:block; padding: 3px 0; text-decoration:none; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  nav .sub a { padding-left: 12px; font-family: ui-monospace,Menlo,monospace; font-size: 13px; }
+  main { padding: 28px 0 60px; min-width: 0; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 { font-size: 1.4rem; margin: 48px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; }
+  .small, .lim { font-size: 13px; color: var(--muted); }
+  .lede { color: var(--muted); font-size: 1.05rem; }
+  table { width:100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14.5px; display:block; overflow-x:auto; }
+  th, td { text-align:left; vertical-align:top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  details { margin: 6px 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface); }
+  summary { cursor: pointer; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; background: var(--surface); margin: 12px 0; }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    nav { position: static; padding: 20px 0 0; max-height:none; }
+    nav .sub { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Time Regulator</div>
+  <a href="#start">Quick start</a>
+  <a href="#tools">Tools</a>
+  <div class="sub"><a href='#tool-now'>now</a><a href='#tool-convert'>convert</a><a href='#tool-is_business_day'>is_business_day</a><a href='#tool-add_business_days'>add_business_days</a><a href='#tool-market_status'>market_status</a><a href='#tool-next_market_open'>next_market_open</a><a href='#tool-staleness'>staleness</a></div>
+  <a href="#fields">Response fields</a>
+  <a href="#errors">Errors</a>
+  <a href="#coverage">Coverage</a>
+  <a href="#limits">Limits</a>
+  <a href="#data">Data and checks</a>
+  <a href="#privacy">Privacy</a>
+  <a href="#changelog">Changelog</a>
+</nav>
+<main>
+<h1>Time Regulator</h1>
+<p class="lede">Time you can audit. An MCP server for current time, timezones, business days and market calendars. Every answer names the rule it used.</p>
+<p class="small">Private beta. Engine trm-mcp 0.1.0 (tzdata 2026e, calendars 2026-10-25+ee498718).</p>
+
+<h2 id="start">Quick start</h2>
+<p>A remote MCP server over streamable HTTP. It is stateless and needs no key during the beta. The address below is temporary and moves to <code>mcp.appliedhorology.com</code> at launch.</p>
+<pre><code>https://time-regulator-mcp.appliedhorology.workers.dev/mcp</code></pre>
+<p>Claude Code:</p>
+<pre><code>claude mcp add --transport http time-regulator https://time-regulator-mcp.appliedhorology.workers.dev/mcp</code></pre>
+<p>Cursor and other clients that read a JSON config:</p>
+<pre><code>{
+  "mcpServers": {
+    "time-regulator": { "url": "https://time-regulator-mcp.appliedhorology.workers.dev/mcp" }
+  }
+}</code></pre>
+<p><strong>Run it locally.</strong> The same engine and data ship as a stdio binary, <code>trm-mcp</code>. It makes no network calls and writes no logs, and its <code>clock_source</code> is <code>local-host</code>. Build it with <code>cargo build --release -p trm-core --bin trm-mcp</code> and point a client at the file:</p>
+<pre><code>{ "mcpServers": { "time-regulator": { "command": "/path/to/trm-mcp" } } }</code></pre>
+<p>Timezone and calendar data are compiled in, so newer data needs a rebuild.</p>
+<p>Protocol: MCP revisions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. Notifications are accepted and ignored. JSON-RPC batches are not supported.</p>
+
+<h2 id="tools">Tools</h2>
+<p>Seven tools, all read-only. Each refuses arguments it does not define, so a misspelled option is an error and not silently ignored. Every example below is a real call through the engine at documentation build time.</p>
+<section id='tool-now'><h3><code>now</code></h3><p>Current time in an IANA timezone, from the host clock, with UTC offset, abbreviation and DST flag. Use it instead of guessing.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>timezone</code></td><td>string</td><td>yes</td><td>IANA timezone name, for example America/New_York, Europe/London or UTC. <span class="lim">max 64 characters</span></td></tr></tbody></table><details><summary>Current time in Tokyo</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;now&quot;,
+  &quot;arguments&quot;: {
+    &quot;timezone&quot;: &quot;Asia/Tokyo&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;abbreviation&quot;: &quot;JST&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;explain&quot;: &quot;Host clock instant shown in Asia/Tokyo using offset +09:00 from IANA tzdata 2026e. The clock is the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
+  &quot;is_dst&quot;: false,
+  &quot;local_time&quot;: &quot;2026-11-21T08:26:55.356+09:00&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.356Z&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;,
+  &quot;unix_ms&quot;: 1795217215356,
+  &quot;utc&quot;: &quot;2026-11-20T23:26:55.356Z&quot;,
+  &quot;utc_offset&quot;: &quot;+09:00&quot;,
+  &quot;utc_offset_seconds&quot;: 32400
+}</pre></details></section><section id='tool-convert'><h3><code>convert</code></h3><p>Convert a time between IANA timezones with correct DST. A nonexistent (gap) or repeated (overlap) wall time is rejected with both candidates unless <code>disambiguation</code> is set. Candidates give <code>read_with_offset</code> and <code>read_with_abbreviation</code>. <code>earlier</code> and <code>later</code> are instants on the UTC timeline, not wall-clock readings.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>time</code></td><td>string</td><td>yes</td><td>ISO 8601 date and time. Without an offset (2026-03-08T02:30:00) it is wall time in from_tz. With an offset or Z it must match from_tz at that instant. <span class="lim">max 64 characters</span></td></tr><tr><td><code>from_tz</code></td><td>string</td><td>yes</td><td>IANA timezone of the input time. <span class="lim">max 64 characters</span></td></tr><tr><td><code>to_tz</code></td><td>string</td><td>yes</td><td>IANA timezone to convert to. <span class="lim">max 64 characters</span></td></tr><tr><td><code>disambiguation</code></td><td>string</td><td>no</td><td>How to resolve a DST gap or overlap. <code>reject</code> (default) returns an error. <code>earlier</code> and <code>later</code> pick the earlier or later of the two candidate instants (by UTC time, not by wall clock). <span class="lim">one of <code>reject</code>, <code>earlier</code>, <code>later</code></span></td></tr></tbody></table><details><summary>A time that exists</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;convert&quot;,
+  &quot;arguments&quot;: {
+    &quot;time&quot;: &quot;2026-10-28T09:00:00&quot;,
+    &quot;from_tz&quot;: &quot;America/New_York&quot;,
+    &quot;to_tz&quot;: &quot;Europe/London&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;explain&quot;: &quot;Wall time occurs exactly once in America/New_York. Past instant: computed from the historical rules in tzdata. tzdata 2026e.&quot;,
+  &quot;from&quot;: {
+    &quot;abbreviation&quot;: &quot;EDT&quot;,
+    &quot;is_dst&quot;: true,
+    &quot;local_time&quot;: &quot;2026-10-28T09:00:00-04:00&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;,
+    &quot;utc_offset&quot;: &quot;-04:00&quot;,
+    &quot;utc_offset_seconds&quot;: -14400
+  },
+  &quot;resolution&quot;: &quot;unique&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.356Z&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;to&quot;: {
+    &quot;abbreviation&quot;: &quot;GMT&quot;,
+    &quot;is_dst&quot;: false,
+    &quot;local_time&quot;: &quot;2026-10-28T13:00:00+00:00&quot;,
+    &quot;timezone&quot;: &quot;Europe/London&quot;,
+    &quot;utc_offset&quot;: &quot;+00:00&quot;,
+    &quot;utc_offset_seconds&quot;: 0
+  },
+  &quot;tzdata_version&quot;: &quot;2026e&quot;,
+  &quot;utc&quot;: &quot;2026-10-28T13:00:00.000Z&quot;
+}</pre></details><details><summary>A time skipped by DST (rejected, both readings returned)</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;convert&quot;,
+  &quot;arguments&quot;: {
+    &quot;time&quot;: &quot;2026-03-08T02:30:00&quot;,
+    &quot;from_tz&quot;: &quot;America/New_York&quot;,
+    &quot;to_tz&quot;: &quot;Europe/London&quot;
+  }
+}</pre><p class='small'>Result (error)</p><pre>{
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;nonexistent_local_time&quot;,
+    &quot;details&quot;: {
+      &quot;earlier&quot;: {
+        &quot;instant&quot;: &quot;2026-03-08T06:30:00.000Z&quot;,
+        &quot;read_with_abbreviation&quot;: &quot;EDT&quot;,
+        &quot;read_with_offset&quot;: &quot;-04:00&quot;
+      },
+      &quot;later&quot;: {
+        &quot;instant&quot;: &quot;2026-03-08T07:30:00.000Z&quot;,
+        &quot;read_with_abbreviation&quot;: &quot;EST&quot;,
+        &quot;read_with_offset&quot;: &quot;-05:00&quot;
+      }
+    },
+    &quot;message&quot;: &quot;This wall time does not exist in America/New_York (clocks go forward). It is skipped by the DST transition. Set disambiguation to earlier or later, or pick a different time.&quot;,
+    &quot;summary&quot;: &quot;02:30:00 2026-03-08 does not exist in America/New_York because clocks jump forward. Read with the new offset it is 06:30Z on 2026-03-08 (read with EDT, -04:00); read with the old offset it is 07:30Z on 2026-03-08 (read with EST, -05:00). Set disambiguation to earlier or later, or pick another time.&quot;
+  },
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.356Z&quot;,
+  &quot;status&quot;: &quot;error&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;
+}</pre></details></section><section id='tool-is_business_day'><h3><code>is_business_day</code></h3><p>Whether a date is a business day on a calendar: not a weekend or holiday. Calendars: US, CA, GB, any EU state by ISO code, or an exchange (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX) for trading days. National holidays only: GB is England and Wales, CA is Ontario, no other regional ones. Returns the reason and holiday name. Covers 1990-2040; out-of-range dates are refused. Future dates are <code>projected</code>.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>date</code></td><td>string</td><td>yes</td><td>Calendar date, YYYY-MM-DD. <span class="lim">max 10 characters</span></td></tr><tr><td><code>calendar</code></td><td>string</td><td>yes</td><td>US, CA, GB, an EU member state code such as DE or FR, or an exchange such as NYSE, XPAR or XLON. <span class="lim">max 16 characters</span></td></tr></tbody></table><details><summary>Easter Monday on the London Stock Exchange</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;is_business_day&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2027-03-29&quot;,
+    &quot;calendar&quot;: &quot;LSE&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;calendar&quot;: &quot;XLON&quot;,
+  &quot;calendar_coverage&quot;: &quot;2001-01-01 to 2040-12-31&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;calendar_kind&quot;: &quot;exchange&quot;,
+  &quot;calendar_name&quot;: &quot;London Stock Exchange&quot;,
+  &quot;calendar_requested&quot;: &quot;LSE&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;date&quot;: &quot;2027-03-29&quot;,
+  &quot;explain&quot;: &quot;Mon 2027-03-29 is a holiday on the XLON calendar: Easter Monday. Includes dates after today, computed from fixed holiday rules; governments and exchanges can still announce changes or ad hoc closures.&quot;,
+  &quot;holiday_name&quot;: &quot;Easter Monday&quot;,
+  &quot;is_business_day&quot;: false,
+  &quot;reason&quot;: &quot;holiday&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.356Z&quot;,
+  &quot;status&quot;: &quot;projected&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;,
+  &quot;weekday&quot;: &quot;Monday&quot;
+}</pre></details></section><section id='tool-add_business_days'><h3><code>add_business_days</code></h3><p>Move a date by n business days on a calendar, skipping weekends and holidays and naming those skipped. The start date is not counted; n may be negative; n=0 returns the date. |n| is at most 3650 and the result must fall in 1990-2040. Calendars as in is_business_day. Results after today are <code>projected</code>.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>date</code></td><td>string</td><td>yes</td><td>Start date, YYYY-MM-DD. <span class="lim">max 10 characters</span></td></tr><tr><td><code>n</code></td><td>integer</td><td>yes</td><td>Business days to add. Negative goes back. <span class="lim">-3650 to 3650</span></td></tr><tr><td><code>calendar</code></td><td>string</td><td>yes</td><td>US, CA, GB, an EU member state code such as DE or FR, or an exchange such as NYSE, XPAR or XLON. <span class="lim">max 16 characters</span></td></tr></tbody></table><details><summary>Three business days after Dec 23 in the UK</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;add_business_days&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-12-23&quot;,
+    &quot;n&quot;: 3,
+    &quot;calendar&quot;: &quot;GB&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;calendar&quot;: &quot;GB&quot;,
+  &quot;calendar_coverage&quot;: &quot;1990-01-01 to 2040-12-31&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;calendar_kind&quot;: &quot;country&quot;,
+  &quot;calendar_name&quot;: &quot;United Kingdom (England and Wales)&quot;,
+  &quot;calendar_requested&quot;: &quot;GB&quot;,
+  &quot;calendar_scope&quot;: &quot;Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled.&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;explain&quot;: &quot;Counted 3 business days forward from Wed 2026-12-23 on the GB calendar (United Kingdom (England and Wales)), skipping 2 weekend days and 2 holidays (2026-12-25 Christmas Day; 2026-12-28 Boxing Day (observed)). Includes dates after today, computed from fixed holiday rules; governments and exchanges can still announce changes or ad hoc closures. Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled.&quot;,
+  &quot;n&quot;: 3,
+  &quot;result_date&quot;: &quot;2026-12-30&quot;,
+  &quot;result_weekday&quot;: &quot;Wednesday&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.357Z&quot;,
+  &quot;skipped_holiday_count&quot;: 2,
+  &quot;skipped_holidays&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-25&quot;,
+      &quot;name&quot;: &quot;Christmas Day&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-28&quot;,
+      &quot;name&quot;: &quot;Boxing Day (observed)&quot;
+    }
+  ],
+  &quot;skipped_weekend_days&quot;: 2,
+  &quot;start_date&quot;: &quot;2026-12-23&quot;,
+  &quot;status&quot;: &quot;projected&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;
+}</pre></details></section><section id='tool-market_status'><h3><code>market_status</code></h3><p>Whether an exchange is open now or at an optional instant. Returns open or closed, the reason (weekend, holiday, before open, after close), today&#x27;s session in UTC and local time, early closes, and the next open or close. Regular session only; pre-market and after-hours are not modeled. The open instant is included, the close excluded.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>exchange</code></td><td>string</td><td>yes</td><td>An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE, XETR, XETRA, XTSE, TSX. <span class="lim">max 16 characters</span></td></tr><tr><td><code>at</code></td><td>string</td><td>no</td><td>Optional instant to check, ISO 8601 with a UTC offset (2026-11-27T15:00:00Z). Defaults to now. <span class="lim">max 64 characters</span></td></tr></tbody></table><details><summary>NYSE the day after Thanksgiving, after the early close</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;market_status&quot;,
+  &quot;arguments&quot;: {
+    &quot;exchange&quot;: &quot;NYSE&quot;,
+    &quot;at&quot;: &quot;2026-11-27T19:00:00Z&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;at&quot;: &quot;2026-11-27T19:00:00.000Z&quot;,
+  &quot;calendar_coverage&quot;: &quot;1990-01-01 to 2040-12-31&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;exchange&quot;: {
+    &quot;code&quot;: &quot;XNYS&quot;,
+    &quot;name&quot;: &quot;New York Stock Exchange&quot;,
+    &quot;requested&quot;: &quot;NYSE&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;
+  },
+  &quot;explain&quot;: &quot;XNYS is closed: today&#x27;s session ended 2026-11-27 13:00 EST. Next open: 2026-11-30 09:30 EST. Regular session only; pre-market and after-hours are not modeled. Includes dates after today, computed from fixed holiday rules; governments and exchanges can still announce changes or ad hoc closures.&quot;,
+  &quot;is_open&quot;: false,
+  &quot;next_open&quot;: {
+    &quot;closes_at_local&quot;: &quot;2026-11-30T16:00:00-05:00&quot;,
+    &quot;closes_at_utc&quot;: &quot;2026-11-30T21:00:00.000Z&quot;,
+    &quot;date&quot;: &quot;2026-11-30&quot;,
+    &quot;early_close&quot;: false,
+    &quot;late_open&quot;: false,
+    &quot;opens_at_local&quot;: &quot;2026-11-30T09:30:00-05:00&quot;,
+    &quot;opens_at_utc&quot;: &quot;2026-11-30T14:30:00.000Z&quot;,
+    &quot;weekday&quot;: &quot;Monday&quot;
+  },
+  &quot;reason&quot;: &quot;after_close&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.357Z&quot;,
+  &quot;seconds_until_open&quot;: 243000,
+  &quot;session&quot;: {
+    &quot;closes_at_local&quot;: &quot;2026-11-27T13:00:00-05:00&quot;,
+    &quot;closes_at_utc&quot;: &quot;2026-11-27T18:00:00.000Z&quot;,
+    &quot;date&quot;: &quot;2026-11-27&quot;,
+    &quot;early_close&quot;: true,
+    &quot;late_open&quot;: false,
+    &quot;note&quot;: &quot;Black Friday&quot;,
+    &quot;opens_at_local&quot;: &quot;2026-11-27T09:30:00-05:00&quot;,
+    &quot;opens_at_utc&quot;: &quot;2026-11-27T14:30:00.000Z&quot;,
+    &quot;weekday&quot;: &quot;Friday&quot;
+  },
+  &quot;state&quot;: &quot;closed&quot;,
+  &quot;status&quot;: &quot;projected&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;
+}</pre></details></section><section id='tool-next_market_open'><h3><code>next_market_open</code></h3><p>The next time an exchange opens, strictly after now or an optional instant, in UTC and local time, with holidays skipped and whether that session closes early. Regular session only.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>exchange</code></td><td>string</td><td>yes</td><td>An exchange code or alias, e.g. NYSE, NASDAQ, XPAR, PARIS, XLON, LSE, XETR, XETRA, XTSE, TSX. <span class="lim">max 16 characters</span></td></tr><tr><td><code>at</code></td><td>string</td><td>no</td><td>Optional instant to search after, ISO 8601 with a UTC offset. Defaults to now. <span class="lim">max 64 characters</span></td></tr></tbody></table><details><summary>Next Euronext Paris open</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;next_market_open&quot;,
+  &quot;arguments&quot;: {
+    &quot;exchange&quot;: &quot;XPAR&quot;,
+    &quot;at&quot;: &quot;2026-12-24T18:00:00Z&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;after&quot;: &quot;2026-12-24T18:00:00.000Z&quot;,
+  &quot;calendar_coverage&quot;: &quot;2001-01-01 to 2040-12-31&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;currently_open&quot;: false,
+  &quot;exchange&quot;: {
+    &quot;code&quot;: &quot;XPAR&quot;,
+    &quot;name&quot;: &quot;Euronext Paris&quot;,
+    &quot;requested&quot;: &quot;XPAR&quot;,
+    &quot;timezone&quot;: &quot;Europe/Paris&quot;
+  },
+  &quot;explain&quot;: &quot;Next XPAR open after the given instant is 2026-12-28 09:00 CET. Skipped market holidays: 2026-12-25 Christmas. Regular session only. Includes dates after today, computed from fixed holiday rules; governments and exchanges can still announce changes or ad hoc closures.&quot;,
+  &quot;next_open&quot;: {
+    &quot;closes_at_local&quot;: &quot;2026-12-28T17:30:00+01:00&quot;,
+    &quot;closes_at_utc&quot;: &quot;2026-12-28T16:30:00.000Z&quot;,
+    &quot;date&quot;: &quot;2026-12-28&quot;,
+    &quot;early_close&quot;: false,
+    &quot;late_open&quot;: false,
+    &quot;opens_at_local&quot;: &quot;2026-12-28T09:00:00+01:00&quot;,
+    &quot;opens_at_utc&quot;: &quot;2026-12-28T08:00:00.000Z&quot;,
+    &quot;weekday&quot;: &quot;Monday&quot;
+  },
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.357Z&quot;,
+  &quot;seconds_until_open&quot;: 309600,
+  &quot;status&quot;: &quot;projected&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;
+}</pre></details></section><section id='tool-staleness'><h3><code>staleness</code></h3><p>Whether a timestamp is older than max_age by the host clock. Stale means strictly older than max_age. With <code>exchange</code>, age counts only open-market time on that exchange (holidays, early closes and session hours; regular sessions only) and the result gives both wall age and market age. Returns the age, the margin, and flags future timestamps (clock skew).</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>timestamp</code></td><td>string</td><td>yes</td><td>ISO 8601 instant with a UTC offset, for example 2026-03-08T07:30:00Z. <span class="lim">max 64 characters</span></td></tr><tr><td><code>max_age</code></td><td>string</td><td>yes</td><td>Longest acceptable age: ISO 8601 duration (PT15M, P1D, P2W) or short form (90s, 15m, 2h, 1d, 1h30m). 1 second to 3660 days. <span class="lim">max 32 characters</span></td></tr><tr><td><code>exchange</code></td><td>string</td><td>no</td><td>Optional exchange code or alias, e.g. NYSE, XPAR, XLON, XTSE. When given, age counts only open-market time on that exchange and max_age is compared to that. The timestamp must then be within 400 days of now. <span class="lim">max 16 characters</span></td></tr></tbody></table><details><summary>Friday close, checked on Sunday, in open-market time</summary><p class='small'>Call</p><pre>{
+  &quot;name&quot;: &quot;staleness&quot;,
+  &quot;arguments&quot;: {
+    &quot;timestamp&quot;: &quot;2026-10-30T20:00:00Z&quot;,
+    &quot;max_age&quot;: &quot;1h&quot;,
+    &quot;exchange&quot;: &quot;XNYS&quot;
+  }
+}</pre><p class='small'>Result</p><pre>{
+  &quot;calendar_coverage&quot;: &quot;1990-01-01 to 2040-12-31&quot;,
+  &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
+  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;coverage&quot;: {
+    &quot;calendars&quot;: &quot;1990-2040&quot;,
+    &quot;timezones&quot;: &quot;1970-2100&quot;
+  },
+  &quot;exchange&quot;: {
+    &quot;code&quot;: &quot;XNYS&quot;,
+    &quot;name&quot;: &quot;New York Stock Exchange&quot;,
+    &quot;requested&quot;: &quot;XNYS&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;
+  },
+  &quot;explain&quot;: &quot;Market age is 4d 1h 30m of open XNYS session time (wall age 21d 3h 26m 55s), which is 4d 30m over the limit of 1h, so the data is stale. Market age counts only regular-session time on XNYS: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age. Includes dates after the calendar data was generated (2026-10-25), so later announcements are not reflected. Measured against the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
+  &quot;is_future&quot;: false,
+  &quot;is_stale&quot;: true,
+  &quot;margin_seconds&quot;: -347400.0,
+  &quot;market_age_seconds&quot;: 351000.0,
+  &quot;market_age_text&quot;: &quot;4d 1h 30m&quot;,
+  &quot;max_age_seconds&quot;: 3600,
+  &quot;max_age_text&quot;: &quot;1h&quot;,
+  &quot;measured_in&quot;: &quot;market_time&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-20T23:26:55.357Z&quot;,
+  &quot;status&quot;: &quot;projected&quot;,
+  &quot;timestamp&quot;: &quot;2026-10-30T20:00:00.000Z&quot;,
+  &quot;tzdata_version&quot;: &quot;2026e&quot;,
+  &quot;wall_age_seconds&quot;: 1826815.357,
+  &quot;wall_age_text&quot;: &quot;21d 3h 26m 55s&quot;
+}</pre></details></section>
+
+<h2 id="fields">Response fields</h2>
+<p>Results come back as structured JSON, and as the same JSON in text for clients that only read text. Errors set <code>isError</code> and keep the same shape.</p>
+<table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>retrieved_at</code></td><td>The instant of the answer, UTC.</td></tr>
+<tr><td><code>clock_source</code></td><td>Where the clock came from: <code>cloudflare-host</code> for the hosted server, <code>local-host</code> for the local binary. It is a synced host clock, not an atomic or sub-second reference.</td></tr>
+<tr><td><code>tzdata_version</code></td><td>The IANA timezone database release the answer used.</td></tr>
+<tr><td><code>calendar_data_version</code></td><td>The holiday and session data release, with a content hash.</td></tr>
+<tr><td><code>coverage</code></td><td>The year windows for timezones and calendars. Outside them the engine refuses.</td></tr>
+<tr><td><code>explain</code></td><td>A short plain-language statement of the rule used, for example which holiday was skipped and for which calendar.</td></tr>
+<tr><td><code>status</code></td><td><code>confirmed</code>, <code>projected</code> or <code>error</code>. See below.</td></tr>
+<tr><td><code>calendar_scope</code> / <code>exchange_scope</code></td><td>Present when a calendar has a known limit, for example that GB is England and Wales only.</td></tr>
+</tbody></table>
+<p><strong>confirmed and projected.</strong> <code>confirmed</code> means the answer is about the past or present and rests on rules and data already in force. <code>projected</code> means it is about the future: fixed-rule holidays are computed from their rules, and governments and exchanges can still announce changes or ad hoc closures. A date that is not yet announced is never reported as certain.</p>
+<p><strong>Text is never echoed back.</strong> Input is validated and only short plain identifiers are repeated in messages. Anything else is replaced.</p>
+
+<h2 id="errors">Errors</h2>
+<p>A tool error has <code>isError: true</code>, <code>status: "error"</code> and an <code>error</code> object with a stable <code>code</code>, a <code>message</code>, and sometimes a <code>summary</code> and <code>details</code>.</p>
+<table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>invalid_argument</code></td><td>A required argument is missing, has the wrong type, or is not one the tool defines.</td></tr><tr><td><code>invalid_timezone</code></td><td>Not an IANA timezone name.</td></tr><tr><td><code>invalid_date</code></td><td>Not a valid YYYY-MM-DD date.</td></tr><tr><td><code>invalid_time</code></td><td>Not a valid ISO 8601 date and time.</td></tr><tr><td><code>invalid_timestamp</code></td><td>Not an ISO 8601 instant with a UTC offset.</td></tr><tr><td><code>invalid_duration</code></td><td>Not a recognised max_age, or outside 1 second to 3660 days.</td></tr><tr><td><code>invalid_calendar</code></td><td>Unknown calendar. The message lists the supported ones.</td></tr><tr><td><code>invalid_exchange</code></td><td>Unknown exchange code or alias.</td></tr><tr><td><code>nonexistent_local_time</code></td><td>The wall time is skipped by a DST change. Both readings are returned; set disambiguation to earlier or later.</td></tr><tr><td><code>ambiguous_local_time</code></td><td>The wall time happens twice. Both readings are returned; set disambiguation to earlier or later.</td></tr><tr><td><code>out_of_coverage</code></td><td>The date or year is outside the supported window. No answer is given instead of a guess.</td></tr><tr><td><code>internal_error</code></td><td>A fault on our side.</td></tr></tbody></table>
+<p>Protocol-level problems use JSON-RPC errors. Rate limiting returns HTTP 429 with <code>Retry-After: 60</code> and JSON-RPC code <code>-32029</code>. An oversized body returns 413.</p>
+
+<h2 id="coverage">Coverage</h2>
+<table>
+<thead><tr><th>Area</th><th>Covered</th><th>Not covered</th></tr></thead>
+<tbody>
+<tr><td>Timezones</td><td>Every IANA zone, 1970 to 2100.</td><td>Anything outside those years.</td></tr>
+<tr><td>National holidays</td><td>United States, Canada (Ontario), United Kingdom (England and Wales), EU member states. Calendars 1990 to 2040.</td><td>US states, other Canadian provinces, Scotland, Northern Ireland, regions, other countries.</td></tr>
+<tr><td>Markets</td><td>NYSE, Nasdaq, TSX, London Stock Exchange, Euronext venues, Xetra. Regular sessions, early closes and late opens.</td><td>Pre-market, after-hours, other exchanges, ad hoc closures before they are announced.</td></tr>
+</tbody></table>
+<p>Calendar notes: <code>GB</code> is the England and Wales bank holiday list. <code>CA</code> is Ontario. The Toronto Stock Exchange has its own calendar, and Xetra and the other exchanges keep trading calendars separate from the national lists. These notes also appear in the <code>explain</code> and scope fields.</p>
+<p>Calendars accept <code>US</code>, <code>CA</code>, <code>GB</code>, an EU member state by ISO code (for example <code>DE</code>, <code>FR</code>), or an exchange by code or common alias (<code>NYSE</code>, <code>XNYS</code>, <code>NASDAQ</code>, <code>XPAR</code>, <code>XLON</code> / <code>LSE</code>, <code>XETR</code> / <code>XETRA</code>, <code>XTSE</code> / <code>TSX</code>).</p>
+
+<h2 id="limits">Limits</h2>
+<table>
+<thead><tr><th>Limit</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Request body</td><td>16 KB</td></tr>
+<tr><td>Request rate (hosted)</td><td>About 600 requests a minute per client address. Over it you get 429 with <code>Retry-After: 60</code>. A stricter edge rule also applies.</td></tr>
+<tr><td><code>add_business_days</code> step</td><td>|n| at most 3650, and the result must be inside 1990 to 2040.</td></tr>
+<tr><td><code>staleness</code> max_age</td><td>1 second to 3660 days. Accepts ISO 8601 durations (<code>PT15M</code>, <code>P1D</code>) and short forms (<code>90s</code>, <code>15m</code>, <code>2h</code>, <code>1d</code>, <code>1h30m</code>).</td></tr>
+<tr><td><code>staleness</code> with an exchange</td><td>The timestamp must be within 400 days of the host clock.</td></tr>
+<tr><td>Market search</td><td>Looks ahead at most 400 days for an open.</td></tr>
+<tr><td>Input strings</td><td>Capped per argument. The caps are in the tool tables above.</td></tr>
+</tbody></table>
+
+<h2 id="data">Data and checks</h2>
+<p>Everything is computed from open data. Timezones come from IANA tzdata. Holidays and sessions are exported from open-source libraries into JSON at build time and never typed by hand. No third-party time, holiday or market API is called. Business-day math is engine logic over weekends plus that data.</p>
+<ul>
+<li><strong>Differential tests.</strong> The engine is compared with Python reference libraries for every date in the window, per country and exchange. They run on every change and nightly in full.</li>
+<li><strong>Official sources.</strong> The six exchanges are compared with their published schedules. National holidays for the US and 21 of the 27 EU members are compared with government, gazette or central-bank sources. Every known difference is listed with its explanation.</li>
+<li><strong>Not yet verified against an official source:</strong> Bulgaria, Estonia, Finland, Hungary, Lithuania and Portugal. Their holidays come from the open-source library only.</li>
+<li><strong>Edge cases.</strong> DST gaps and overlaps, leap years, holidays on weekends, observed holidays, early closes and market holidays that are not national holidays.</li>
+</ul>
+<div class="note">Provided as is. Not for trading, legal or safety decisions. Verify against official sources.</div>
+
+<h2 id="privacy">Privacy</h2>
+<p>No accounts and no stored user data. The hosted server logs, for each tool call, the tool name, the calendar or exchange it resolved, and the outcome. It does not log request contents, arguments, caller timestamps or addresses. The client address is used only as a key for rate limiting and is never stored. The local binary logs nothing.</p>
+
+<h2 id="changelog">Changelog</h2>
+<p class="small">Entries are for the private beta. Data corrections will be listed here once the beta ends.</p>
+<table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+<tr><td>2026-11-11</td><td>Local stdio binary <code>trm-mcp</code>, same engine and data, no network.</td></tr>
+<tr><td>2026-11-01</td><td>Market-time staleness: <code>staleness</code> takes an optional <code>exchange</code> and counts only open-market time. Every tool now rejects unknown arguments. Per-client rate limiting with 429 and <code>Retry-After</code>. Minimal logging. Shorter tool descriptions. Lower cold-start CPU.</td></tr>
+<tr><td>2026-10-25</td><td>Toronto Stock Exchange and Ontario holidays. Xetra. London Stock Exchange and UK bank holidays. Euronext venues. NYSE and Nasdaq. <code>is_business_day</code>, <code>add_business_days</code>, <code>market_status</code>, <code>next_market_open</code> and <code>staleness</code>. National holidays checked against official sources. <code>now</code> and <code>convert</code> on IANA tzdata 2026e.</td></tr>
+</tbody></table>
+
+<p class="small" style="margin-top:48px">Apache-2.0 &middot; &copy; 2026 Applied Horology &middot; <a href="mailto:hello@appliedhorology.com">hello@appliedhorology.com</a></p>
+</main>
+</div>
+</body>
+</html>

@@ -133,7 +133,13 @@ needs a rebuild.
 
 ```bash
 cargo test -p trm-core --release                 # unit and protocol tests
-worker-build --release                           # Worker bundle
+cargo build --release -p trm-core --bin engine_eval
+python3 tests/oracle/differential.py             # engine vs Python zoneinfo, every zone, 1970-2100
+python3 tests/oracle/differential.py --quick     # subset
+worker-build --release                           # Worker bundle (build/)
+python3 tools/build_docs.py                     # docs/index.html, built from the engine (needs the trm-mcp binary)
+# The oracle scripts rebuild engine_eval themselves and refuse a stale binary;
+# set TRM_NO_REBUILD=1 to skip the build and only check freshness.
 
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 python3 tests/oracle/differential.py             # timezones vs Python zoneinfo
