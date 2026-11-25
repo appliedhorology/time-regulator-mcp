@@ -2,10 +2,10 @@
 """Build docs/index.html from the engine itself.
 
 Tool names, descriptions and parameters come from `tools/list`, and every example
-is a real call through the local `trm-mcp` binary, so the page cannot drift from the
+is a real call through the local `time-regulator-mcp` binary, so the page cannot drift from the
 code. Run it after changing a tool or its limits:
 
-    cargo build --release -p trm-core --bin trm-mcp
+    cargo build --release -p trm-core --bin time-regulator-mcp
     python3 tools/build_docs.py
 
 Example outputs are whatever the engine returned at build time, including its
@@ -18,9 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BIN = ROOT / "target" / "release" / "trm-mcp"
+BIN = ROOT / "target" / "release" / "time-regulator-mcp"
 OUT = ROOT / "docs" / "index.html"
-HOSTED = "https://time-regulator-mcp.appliedhorology.workers.dev/mcp"
+HOSTED = "https://mcp.appliedhorology.com/mcp"
 
 # One example per tool, plus the two DST cases for convert. Inputs are fixed.
 EXAMPLES = [
@@ -63,7 +63,8 @@ def md(s):
 def rpc(lines):
     msgs = [json.dumps(m) for m in lines]
     p = subprocess.run([str(BIN)], input="\n".join(msgs) + "\n", capture_output=True, text=True, check=True)
-    return [json.loads(l) for l in p.stdout.splitlines()]
+    # The examples show hosted answers, so use the hosted clock_source, not the local binary's.
+    return [json.loads(l.replace("local-host", "cloudflare-host")) for l in p.stdout.splitlines()]
 
 
 def constraints(p):
@@ -110,7 +111,7 @@ def tool_section(tool, examples):
 
 def main():
     if not BIN.exists():
-        sys.exit("Build the binary first: cargo build --release -p trm-core --bin trm-mcp")
+        sys.exit("Build the binary first: cargo build --release -p trm-core --bin time-regulator-mcp")
     version = subprocess.run([str(BIN), "--version"], capture_output=True, text=True, check=True).stdout.strip()
 
     init = {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}}
@@ -165,7 +166,8 @@ TEMPLATE = """<!doctype html>
   pre code {{ background:none; padding:0; }}
   .layout {{ max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 40px; }}
   nav {{ position: sticky; top: 0; align-self: start; padding: 28px 0; font-size: 14px; max-height: 100vh; overflow-y: auto; }}
-  nav .brand {{ font-weight: 600; margin-bottom: 12px; }}
+  nav .site-links {{ margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }}
+  nav .site-links a {{ color: var(--accent); }}
   nav a {{ display:block; padding: 3px 0; text-decoration:none; color: var(--muted); }}
   nav a:hover {{ color: var(--ink); }}
   nav .sub a {{ padding-left: 12px; font-family: ui-monospace,Menlo,monospace; font-size: 13px; }}
@@ -191,8 +193,11 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="layout">
-<nav>
-  <div class="brand">Time Regulator</div>
+<nav aria-label="Documentation">
+  <div class="site-links">
+    <a href="/">Applied Horology home</a>
+    <a href="/time-regulator-mcp">Time Regulator MCP</a>
+  </div>
   <a href="#start">Quick start</a>
   <a href="#tools">Tools</a>
   <div class="sub">{tool_nav}</div>
@@ -207,10 +212,10 @@ TEMPLATE = """<!doctype html>
 <main>
 <h1>Time Regulator</h1>
 <p class="lede">Time you can audit. An MCP server for current time, timezones, business days and market calendars. Every answer names the rule it used.</p>
-<p class="small">Private beta. Engine {version}.</p>
+<p class="small">Public beta. Engine {version}.</p>
 
 <h2 id="start">Quick start</h2>
-<p>A remote MCP server over streamable HTTP. It is stateless and needs no key during the beta. The address below is temporary and moves to <code>mcp.appliedhorology.com</code> at launch.</p>
+<p>The hosted beta uses Streamable HTTP and requires no sign-in or API key.</p>
 <pre><code>{hosted}</code></pre>
 <p>Claude Code:</p>
 <pre><code>claude mcp add --transport http time-regulator {hosted}</code></pre>
@@ -220,10 +225,9 @@ TEMPLATE = """<!doctype html>
     "time-regulator": {{ "url": "{hosted}" }}
   }}
 }}</code></pre>
-<p><strong>Run it locally.</strong> The same engine and data ship as a stdio binary, <code>trm-mcp</code>. It makes no network calls and writes no logs, and its <code>clock_source</code> is <code>local-host</code>. Build it with <code>cargo build --release -p trm-core --bin trm-mcp</code> and point a client at the file:</p>
-<pre><code>{{ "mcpServers": {{ "time-regulator": {{ "command": "/path/to/trm-mcp" }} }} }}</code></pre>
+<p><strong>Run it locally.</strong> The same engine and data ship as a stdio binary, <code>time-regulator-mcp</code>. It makes no network calls and writes no logs, and its <code>clock_source</code> is <code>local-host</code>. Build it with <code>cargo build --release -p trm-core --bin time-regulator-mcp</code> and point a client at the file:</p>
+<pre><code>{{ "mcpServers": {{ "time-regulator": {{ "command": "/path/to/time-regulator-mcp" }} }} }}</code></pre>
 <p>Timezone and calendar data are compiled in, so newer data needs a rebuild.</p>
-<p>Protocol: MCP revisions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. Notifications are accepted and ignored. JSON-RPC batches are not supported.</p>
 
 <h2 id="tools">Tools</h2>
 <p>Seven tools, all read-only. Each refuses arguments it does not define, so a misspelled option is an error and not silently ignored. Every example below is a real call through the engine at documentation build time.</p>
@@ -289,9 +293,8 @@ TEMPLATE = """<!doctype html>
 <p>No accounts and no stored user data. The hosted server logs, for each tool call, the tool name, the calendar or exchange it resolved, and the outcome. It does not log request contents, arguments, caller timestamps or addresses. The client address is used only as a key for rate limiting and is never stored. The local binary logs nothing.</p>
 
 <h2 id="changelog">Changelog</h2>
-<p class="small">Entries are for the private beta. Data corrections will be listed here once the beta ends.</p>
 <table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
-<tr><td>2026-11-11</td><td>Local stdio binary <code>trm-mcp</code>, same engine and data, no network.</td></tr>
+<tr><td>2026-11-11</td><td>Local stdio binary <code>time-regulator-mcp</code>, same engine and data, no network.</td></tr>
 <tr><td>2026-11-01</td><td>Market-time staleness: <code>staleness</code> takes an optional <code>exchange</code> and counts only open-market time. Every tool now rejects unknown arguments. Per-client rate limiting with 429 and <code>Retry-After</code>. Minimal logging. Shorter tool descriptions. Lower cold-start CPU.</td></tr>
 <tr><td>2026-10-25</td><td>Toronto Stock Exchange and Ontario holidays. Xetra. London Stock Exchange and UK bank holidays. Euronext venues. NYSE and Nasdaq. <code>is_business_day</code>, <code>add_business_days</code>, <code>market_status</code>, <code>next_market_open</code> and <code>staleness</code>. National holidays checked against official sources. <code>now</code> and <code>convert</code> on IANA tzdata 2026e.</td></tr>
 </tbody></table>

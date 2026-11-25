@@ -20,7 +20,8 @@
   pre code { background:none; padding:0; }
   .layout { max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 40px; }
   nav { position: sticky; top: 0; align-self: start; padding: 28px 0; font-size: 14px; max-height: 100vh; overflow-y: auto; }
-  nav .brand { font-weight: 600; margin-bottom: 12px; }
+  nav .site-links { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  nav .site-links a { color: var(--accent); }
   nav a { display:block; padding: 3px 0; text-decoration:none; color: var(--muted); }
   nav a:hover { color: var(--ink); }
   nav .sub a { padding-left: 12px; font-family: ui-monospace,Menlo,monospace; font-size: 13px; }
@@ -46,8 +47,11 @@
 </head>
 <body>
 <div class="layout">
-<nav>
-  <div class="brand">Time Regulator</div>
+<nav aria-label="Documentation">
+  <div class="site-links">
+    <a href="/">Applied Horology home</a>
+    <a href="/time-regulator-mcp">Time Regulator MCP</a>
+  </div>
   <a href="#start">Quick start</a>
   <a href="#tools">Tools</a>
   <div class="sub"><a href='#tool-now'>now</a><a href='#tool-convert'>convert</a><a href='#tool-is_business_day'>is_business_day</a><a href='#tool-add_business_days'>add_business_days</a><a href='#tool-market_status'>market_status</a><a href='#tool-next_market_open'>next_market_open</a><a href='#tool-staleness'>staleness</a></div>
@@ -62,23 +66,22 @@
 <main>
 <h1>Time Regulator</h1>
 <p class="lede">Time you can audit. An MCP server for current time, timezones, business days and market calendars. Every answer names the rule it used.</p>
-<p class="small">Private beta. Engine trm-mcp 0.1.0 (tzdata 2026e, calendars 2026-10-25+ee498718).</p>
+<p class="small">Public beta. Engine time-regulator-mcp 0.1.0 (tzdata 2026e, calendars 2026-10-25+ee498718).</p>
 
 <h2 id="start">Quick start</h2>
-<p>A remote MCP server over streamable HTTP. It is stateless and needs no key during the beta. The address below is temporary and moves to <code>mcp.appliedhorology.com</code> at launch.</p>
-<pre><code>https://time-regulator-mcp.appliedhorology.workers.dev/mcp</code></pre>
+<p>The hosted beta uses Streamable HTTP and requires no sign-in or API key.</p>
+<pre><code>https://mcp.appliedhorology.com/mcp</code></pre>
 <p>Claude Code:</p>
-<pre><code>claude mcp add --transport http time-regulator https://time-regulator-mcp.appliedhorology.workers.dev/mcp</code></pre>
+<pre><code>claude mcp add --transport http time-regulator https://mcp.appliedhorology.com/mcp</code></pre>
 <p>Cursor and other clients that read a JSON config:</p>
 <pre><code>{
   "mcpServers": {
-    "time-regulator": { "url": "https://time-regulator-mcp.appliedhorology.workers.dev/mcp" }
+    "time-regulator": { "url": "https://mcp.appliedhorology.com/mcp" }
   }
 }</code></pre>
-<p><strong>Run it locally.</strong> The same engine and data ship as a stdio binary, <code>trm-mcp</code>. It makes no network calls and writes no logs, and its <code>clock_source</code> is <code>local-host</code>. Build it with <code>cargo build --release -p trm-core --bin trm-mcp</code> and point a client at the file:</p>
-<pre><code>{ "mcpServers": { "time-regulator": { "command": "/path/to/trm-mcp" } } }</code></pre>
+<p><strong>Run it locally.</strong> The same engine and data ship as a stdio binary, <code>time-regulator-mcp</code>. It makes no network calls and writes no logs, and its <code>clock_source</code> is <code>local-host</code>. Build it with <code>cargo build --release -p trm-core --bin time-regulator-mcp</code> and point a client at the file:</p>
+<pre><code>{ "mcpServers": { "time-regulator": { "command": "/path/to/time-regulator-mcp" } } }</code></pre>
 <p>Timezone and calendar data are compiled in, so newer data needs a rebuild.</p>
-<p>Protocol: MCP revisions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26. Notifications are accepted and ignored. JSON-RPC batches are not supported.</p>
 
 <h2 id="tools">Tools</h2>
 <p>Seven tools, all read-only. Each refuses arguments it does not define, so a misspelled option is an error and not silently ignored. Every example below is a real call through the engine at documentation build time.</p>
@@ -90,20 +93,20 @@
 }</pre><p class='small'>Result</p><pre>{
   &quot;abbreviation&quot;: &quot;JST&quot;,
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
   },
   &quot;explain&quot;: &quot;Host clock instant shown in Asia/Tokyo using offset +09:00 from IANA tzdata 2026e. The clock is the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
   &quot;is_dst&quot;: false,
-  &quot;local_time&quot;: &quot;2026-11-21T09:02:12.679+09:00&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;local_time&quot;: &quot;2026-11-25T13:15:58.281+09:00&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;status&quot;: &quot;confirmed&quot;,
   &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
-  &quot;unix_ms&quot;: 1795219332679,
-  &quot;utc&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;unix_ms&quot;: 1795580158281,
+  &quot;utc&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;utc_offset&quot;: &quot;+09:00&quot;,
   &quot;utc_offset_seconds&quot;: 32400
 }</pre></details></section><section id='tool-convert'><h3><code>convert</code></h3><p>Convert a time between IANA timezones with correct DST. A nonexistent (gap) or repeated (overlap) wall time is rejected with both candidates unless <code>disambiguation</code> is set. Candidates give <code>read_with_offset</code> and <code>read_with_abbreviation</code>. <code>earlier</code> and <code>later</code> are instants on the UTC timeline, not wall-clock readings.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>time</code></td><td>string</td><td>yes</td><td>ISO 8601 date and time. Without an offset (2026-03-08T02:30:00) it is wall time in from_tz. With an offset or Z it must match from_tz at that instant. <span class="lim">max 64 characters</span></td></tr><tr><td><code>from_tz</code></td><td>string</td><td>yes</td><td>IANA timezone of the input time. <span class="lim">max 64 characters</span></td></tr><tr><td><code>to_tz</code></td><td>string</td><td>yes</td><td>IANA timezone to convert to. <span class="lim">max 64 characters</span></td></tr><tr><td><code>disambiguation</code></td><td>string</td><td>no</td><td>How to resolve a DST gap or overlap. <code>reject</code> (default) returns an error. <code>earlier</code> and <code>later</code> pick the earlier or later of the two candidate instants (by UTC time, not by wall clock). <span class="lim">one of <code>reject</code>, <code>earlier</code>, <code>later</code></span></td></tr></tbody></table><details><summary>A time that exists</summary><p class='small'>Call</p><pre>{
@@ -115,7 +118,7 @@
   }
 }</pre><p class='small'>Result</p><pre>{
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -130,7 +133,7 @@
     &quot;utc_offset_seconds&quot;: -14400
   },
   &quot;resolution&quot;: &quot;unique&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;status&quot;: &quot;confirmed&quot;,
   &quot;to&quot;: {
     &quot;abbreviation&quot;: &quot;GMT&quot;,
@@ -151,7 +154,7 @@
   }
 }</pre><p class='small'>Result (error)</p><pre>{
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -173,7 +176,7 @@
     &quot;message&quot;: &quot;This wall time does not exist in America/New_York (clocks go forward). It is skipped by the DST transition. Set disambiguation to earlier or later, or pick a different time.&quot;,
     &quot;summary&quot;: &quot;02:30:00 2026-03-08 does not exist in America/New_York because clocks jump forward. Read with the new offset it is 06:30Z on 2026-03-08 (read with EDT, -04:00); read with the old offset it is 07:30Z on 2026-03-08 (read with EST, -05:00). Set disambiguation to earlier or later, or pick another time.&quot;
   },
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;status&quot;: &quot;error&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;
 }</pre></details></section><section id='tool-is_business_day'><h3><code>is_business_day</code></h3><p>Whether a date is a business day on a calendar: not a weekend or holiday. Calendars: US, CA, GB, any EU state by ISO code, or an exchange (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX) for trading days. National holidays only: GB is England and Wales, CA is Ontario, no other regional ones. Returns the reason and holiday name. Covers 1990-2040; out-of-range dates are refused. Future dates are <code>projected</code>.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>date</code></td><td>string</td><td>yes</td><td>Calendar date, YYYY-MM-DD. <span class="lim">max 10 characters</span></td></tr><tr><td><code>calendar</code></td><td>string</td><td>yes</td><td>US, CA, GB, an EU member state code such as DE or FR, or an exchange such as NYSE, XPAR or XLON. <span class="lim">max 16 characters</span></td></tr></tbody></table><details><summary>Easter Monday on the London Stock Exchange</summary><p class='small'>Call</p><pre>{
@@ -189,7 +192,7 @@
   &quot;calendar_kind&quot;: &quot;exchange&quot;,
   &quot;calendar_name&quot;: &quot;London Stock Exchange&quot;,
   &quot;calendar_requested&quot;: &quot;LSE&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -199,7 +202,7 @@
   &quot;holiday_name&quot;: &quot;Easter Monday&quot;,
   &quot;is_business_day&quot;: false,
   &quot;reason&quot;: &quot;holiday&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
   &quot;weekday&quot;: &quot;Monday&quot;
@@ -218,7 +221,7 @@
   &quot;calendar_name&quot;: &quot;United Kingdom (England and Wales)&quot;,
   &quot;calendar_requested&quot;: &quot;GB&quot;,
   &quot;calendar_scope&quot;: &quot;Calendar scope: England and Wales bank holidays. Scotland and Northern Ireland holidays are not modeled.&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -227,7 +230,7 @@
   &quot;n&quot;: 3,
   &quot;result_date&quot;: &quot;2026-12-30&quot;,
   &quot;result_weekday&quot;: &quot;Wednesday&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
   &quot;skipped_holiday_count&quot;: 2,
   &quot;skipped_holidays&quot;: [
     {
@@ -253,7 +256,7 @@
   &quot;at&quot;: &quot;2026-11-27T19:00:00.000Z&quot;,
   &quot;calendar_coverage&quot;: &quot;1990-01-01 to 2040-12-31&quot;,
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -277,7 +280,7 @@
     &quot;weekday&quot;: &quot;Monday&quot;
   },
   &quot;reason&quot;: &quot;after_close&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.679Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
   &quot;seconds_until_open&quot;: 243000,
   &quot;session&quot;: {
     &quot;closes_at_local&quot;: &quot;2026-11-27T13:00:00-05:00&quot;,
@@ -303,7 +306,7 @@
   &quot;after&quot;: &quot;2026-12-24T18:00:00.000Z&quot;,
   &quot;calendar_coverage&quot;: &quot;2001-01-01 to 2040-12-31&quot;,
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -326,7 +329,7 @@
     &quot;opens_at_utc&quot;: &quot;2026-12-28T08:00:00.000Z&quot;,
     &quot;weekday&quot;: &quot;Monday&quot;
   },
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.680Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
   &quot;seconds_until_open&quot;: 309600,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;
@@ -340,7 +343,7 @@
 }</pre><p class='small'>Result</p><pre>{
   &quot;calendar_coverage&quot;: &quot;1990-01-01 to 2040-12-31&quot;,
   &quot;calendar_data_version&quot;: &quot;2026-10-25+ee498718&quot;,
-  &quot;clock_source&quot;: &quot;local-host&quot;,
+  &quot;clock_source&quot;: &quot;cloudflare-host&quot;,
   &quot;coverage&quot;: {
     &quot;calendars&quot;: &quot;1990-2040&quot;,
     &quot;timezones&quot;: &quot;1970-2100&quot;
@@ -351,21 +354,21 @@
     &quot;requested&quot;: &quot;XNYS&quot;,
     &quot;timezone&quot;: &quot;America/New_York&quot;
   },
-  &quot;explain&quot;: &quot;Market age is 4d 1h 30m of open XNYS session time (wall age 21d 4h 2m 12s), which is 4d 30m over the limit of 1h, so the data is stale. Market age counts only regular-session time on XNYS: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age. Includes dates after the calendar data was generated (2026-10-25), so later announcements are not reflected. Measured against the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
+  &quot;explain&quot;: &quot;Market age is 4d 14h 30m of open XNYS session time (wall age 25d 8h 15m 58s), which is 4d 13h 30m over the limit of 1h, so the data is stale. Market age counts only regular-session time on XNYS: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age. Includes dates after the calendar data was generated (2026-10-25), so later announcements are not reflected. Measured against the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
   &quot;is_future&quot;: false,
   &quot;is_stale&quot;: true,
-  &quot;margin_seconds&quot;: -347400.0,
-  &quot;market_age_seconds&quot;: 351000.0,
-  &quot;market_age_text&quot;: &quot;4d 1h 30m&quot;,
+  &quot;margin_seconds&quot;: -394200.0,
+  &quot;market_age_seconds&quot;: 397800.0,
+  &quot;market_age_text&quot;: &quot;4d 14h 30m&quot;,
   &quot;max_age_seconds&quot;: 3600,
   &quot;max_age_text&quot;: &quot;1h&quot;,
   &quot;measured_in&quot;: &quot;market_time&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-21T00:02:12.680Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;timestamp&quot;: &quot;2026-10-30T20:00:00.000Z&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
-  &quot;wall_age_seconds&quot;: 1828932.68,
-  &quot;wall_age_text&quot;: &quot;21d 4h 2m 12s&quot;
+  &quot;wall_age_seconds&quot;: 2189758.282,
+  &quot;wall_age_text&quot;: &quot;25d 8h 15m 58s&quot;
 }</pre></details></section>
 
 <h2 id="fields">Response fields</h2>
@@ -428,9 +431,8 @@
 <p>No accounts and no stored user data. The hosted server logs, for each tool call, the tool name, the calendar or exchange it resolved, and the outcome. It does not log request contents, arguments, caller timestamps or addresses. The client address is used only as a key for rate limiting and is never stored. The local binary logs nothing.</p>
 
 <h2 id="changelog">Changelog</h2>
-<p class="small">Entries are for the private beta. Data corrections will be listed here once the beta ends.</p>
 <table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
-<tr><td>2026-11-11</td><td>Local stdio binary <code>trm-mcp</code>, same engine and data, no network.</td></tr>
+<tr><td>2026-11-11</td><td>Local stdio binary <code>time-regulator-mcp</code>, same engine and data, no network.</td></tr>
 <tr><td>2026-11-01</td><td>Market-time staleness: <code>staleness</code> takes an optional <code>exchange</code> and counts only open-market time. Every tool now rejects unknown arguments. Per-client rate limiting with 429 and <code>Retry-After</code>. Minimal logging. Shorter tool descriptions. Lower cold-start CPU.</td></tr>
 <tr><td>2026-10-25</td><td>Toronto Stock Exchange and Ontario holidays. Xetra. London Stock Exchange and UK bank holidays. Euronext venues. NYSE and Nasdaq. <code>is_business_day</code>, <code>add_business_days</code>, <code>market_status</code>, <code>next_market_open</code> and <code>staleness</code>. National holidays checked against official sources. <code>now</code> and <code>convert</code> on IANA tzdata 2026e.</td></tr>
 </tbody></table>
