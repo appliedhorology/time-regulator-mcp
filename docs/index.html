@@ -51,6 +51,7 @@
   <div class="site-links">
     <a href="/">Applied Horology home</a>
     <a href="/time-regulator-mcp">Time Regulator MCP</a>
+    <a href="https://github.com/AppliedHorology/time-regulator-mcp">GitHub repository</a>
   </div>
   <a href="#start">Quick start</a>
   <a href="#tools">Tools</a>
@@ -100,13 +101,13 @@
   },
   &quot;explain&quot;: &quot;Host clock instant shown in Asia/Tokyo using offset +09:00 from IANA tzdata 2026e. The clock is the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
   &quot;is_dst&quot;: false,
-  &quot;local_time&quot;: &quot;2026-11-25T13:15:58.281+09:00&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;local_time&quot;: &quot;2026-11-25T13:17:37.469+09:00&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.469Z&quot;,
   &quot;status&quot;: &quot;confirmed&quot;,
   &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
-  &quot;unix_ms&quot;: 1795580158281,
-  &quot;utc&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;unix_ms&quot;: 1795580257469,
+  &quot;utc&quot;: &quot;2026-11-25T04:17:37.469Z&quot;,
   &quot;utc_offset&quot;: &quot;+09:00&quot;,
   &quot;utc_offset_seconds&quot;: 32400
 }</pre></details></section><section id='tool-convert'><h3><code>convert</code></h3><p>Convert a time between IANA timezones with correct DST. A nonexistent (gap) or repeated (overlap) wall time is rejected with both candidates unless <code>disambiguation</code> is set. Candidates give <code>read_with_offset</code> and <code>read_with_abbreviation</code>. <code>earlier</code> and <code>later</code> are instants on the UTC timeline, not wall-clock readings.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>time</code></td><td>string</td><td>yes</td><td>ISO 8601 date and time. Without an offset (2026-03-08T02:30:00) it is wall time in from_tz. With an offset or Z it must match from_tz at that instant. <span class="lim">max 64 characters</span></td></tr><tr><td><code>from_tz</code></td><td>string</td><td>yes</td><td>IANA timezone of the input time. <span class="lim">max 64 characters</span></td></tr><tr><td><code>to_tz</code></td><td>string</td><td>yes</td><td>IANA timezone to convert to. <span class="lim">max 64 characters</span></td></tr><tr><td><code>disambiguation</code></td><td>string</td><td>no</td><td>How to resolve a DST gap or overlap. <code>reject</code> (default) returns an error. <code>earlier</code> and <code>later</code> pick the earlier or later of the two candidate instants (by UTC time, not by wall clock). <span class="lim">one of <code>reject</code>, <code>earlier</code>, <code>later</code></span></td></tr></tbody></table><details><summary>A time that exists</summary><p class='small'>Call</p><pre>{
@@ -133,7 +134,7 @@
     &quot;utc_offset_seconds&quot;: -14400
   },
   &quot;resolution&quot;: &quot;unique&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.469Z&quot;,
   &quot;status&quot;: &quot;confirmed&quot;,
   &quot;to&quot;: {
     &quot;abbreviation&quot;: &quot;GMT&quot;,
@@ -176,7 +177,7 @@
     &quot;message&quot;: &quot;This wall time does not exist in America/New_York (clocks go forward). It is skipped by the DST transition. Set disambiguation to earlier or later, or pick a different time.&quot;,
     &quot;summary&quot;: &quot;02:30:00 2026-03-08 does not exist in America/New_York because clocks jump forward. Read with the new offset it is 06:30Z on 2026-03-08 (read with EDT, -04:00); read with the old offset it is 07:30Z on 2026-03-08 (read with EST, -05:00). Set disambiguation to earlier or later, or pick another time.&quot;
   },
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.469Z&quot;,
   &quot;status&quot;: &quot;error&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;
 }</pre></details></section><section id='tool-is_business_day'><h3><code>is_business_day</code></h3><p>Whether a date is a business day on a calendar: not a weekend or holiday. Calendars: US, CA, GB, any EU state by ISO code, or an exchange (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX) for trading days. National holidays only: GB is England and Wales, CA is Ontario, no other regional ones. Returns the reason and holiday name. Covers 1990-2040; out-of-range dates are refused. Future dates are <code>projected</code>.</p><table><thead><tr><th>Argument</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>date</code></td><td>string</td><td>yes</td><td>Calendar date, YYYY-MM-DD. <span class="lim">max 10 characters</span></td></tr><tr><td><code>calendar</code></td><td>string</td><td>yes</td><td>US, CA, GB, an EU member state code such as DE or FR, or an exchange such as NYSE, XPAR or XLON. <span class="lim">max 16 characters</span></td></tr></tbody></table><details><summary>Easter Monday on the London Stock Exchange</summary><p class='small'>Call</p><pre>{
@@ -202,7 +203,7 @@
   &quot;holiday_name&quot;: &quot;Easter Monday&quot;,
   &quot;is_business_day&quot;: false,
   &quot;reason&quot;: &quot;holiday&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.469Z&quot;,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
   &quot;weekday&quot;: &quot;Monday&quot;
@@ -230,7 +231,7 @@
   &quot;n&quot;: 3,
   &quot;result_date&quot;: &quot;2026-12-30&quot;,
   &quot;result_weekday&quot;: &quot;Wednesday&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.281Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.470Z&quot;,
   &quot;skipped_holiday_count&quot;: 2,
   &quot;skipped_holidays&quot;: [
     {
@@ -280,7 +281,7 @@
     &quot;weekday&quot;: &quot;Monday&quot;
   },
   &quot;reason&quot;: &quot;after_close&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.470Z&quot;,
   &quot;seconds_until_open&quot;: 243000,
   &quot;session&quot;: {
     &quot;closes_at_local&quot;: &quot;2026-11-27T13:00:00-05:00&quot;,
@@ -329,7 +330,7 @@
     &quot;opens_at_utc&quot;: &quot;2026-12-28T08:00:00.000Z&quot;,
     &quot;weekday&quot;: &quot;Monday&quot;
   },
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.470Z&quot;,
   &quot;seconds_until_open&quot;: 309600,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;
@@ -354,7 +355,7 @@
     &quot;requested&quot;: &quot;XNYS&quot;,
     &quot;timezone&quot;: &quot;America/New_York&quot;
   },
-  &quot;explain&quot;: &quot;Market age is 4d 14h 30m of open XNYS session time (wall age 25d 8h 15m 58s), which is 4d 13h 30m over the limit of 1h, so the data is stale. Market age counts only regular-session time on XNYS: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age. Includes dates after the calendar data was generated (2026-10-25), so later announcements are not reflected. Measured against the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
+  &quot;explain&quot;: &quot;Market age is 4d 14h 30m of open XNYS session time (wall age 25d 8h 17m 37s), which is 4d 13h 30m over the limit of 1h, so the data is stale. Market age counts only regular-session time on XNYS: weekends, holidays and hours outside a session add nothing, and early closes and late opens shorten the day; pre-market and after-hours are not modeled. Stale means strictly older than max_age. Includes dates after the calendar data was generated (2026-10-25), so later announcements are not reflected. Measured against the host&#x27;s synced clock, not an atomic or sub-second reference.&quot;,
   &quot;is_future&quot;: false,
   &quot;is_stale&quot;: true,
   &quot;margin_seconds&quot;: -394200.0,
@@ -363,12 +364,12 @@
   &quot;max_age_seconds&quot;: 3600,
   &quot;max_age_text&quot;: &quot;1h&quot;,
   &quot;measured_in&quot;: &quot;market_time&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-25T04:15:58.282Z&quot;,
+  &quot;retrieved_at&quot;: &quot;2026-11-25T04:17:37.470Z&quot;,
   &quot;status&quot;: &quot;projected&quot;,
   &quot;timestamp&quot;: &quot;2026-10-30T20:00:00.000Z&quot;,
   &quot;tzdata_version&quot;: &quot;2026e&quot;,
-  &quot;wall_age_seconds&quot;: 2189758.282,
-  &quot;wall_age_text&quot;: &quot;25d 8h 15m 58s&quot;
+  &quot;wall_age_seconds&quot;: 2189857.47,
+  &quot;wall_age_text&quot;: &quot;25d 8h 17m 37s&quot;
 }</pre></details></section>
 
 <h2 id="fields">Response fields</h2>

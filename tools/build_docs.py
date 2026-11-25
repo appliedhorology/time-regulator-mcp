@@ -197,6 +197,7 @@ TEMPLATE = """<!doctype html>
   <div class="site-links">
     <a href="/">Applied Horology home</a>
     <a href="/time-regulator-mcp">Time Regulator MCP</a>
+    <a href="https://github.com/AppliedHorology/time-regulator-mcp">GitHub repository</a>
   </div>
   <a href="#start">Quick start</a>
   <a href="#tools">Tools</a>
