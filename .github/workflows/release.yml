@@ -1,0 +1,102 @@
+name: Release
+
+# Push a tag such as v0.1.0 to build the local stdio binary for each platform
+# and attach the archives and checksums to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, musl: true }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, musl: true }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-latest, target: x86_64-apple-darwin }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, windows: true }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the crate version
+        shell: bash
+        run: |
+          version=$(grep -m1 '^version' core/Cargo.toml | cut -d '"' -f2)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match core/Cargo.toml version $version" >&2
+            exit 1
+          fi
+
+      - name: Install the musl toolchain
+        if: matrix.musl
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - run: rustup target add ${{ matrix.target }}
+
+      - run: cargo build --release --locked -p trm-core --bin time-regulator-mcp --target ${{ matrix.target }}
+
+      - name: Smoke test the binary
+        if: ${{ !contains(matrix.target, 'x86_64-apple') }}
+        shell: bash
+        run: target/${{ matrix.target }}/release/time-regulator-mcp --version
+
+      - name: Package
+        shell: bash
+        run: |
+          name="time-regulator-mcp-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          mkdir "$name"
+          if [ "${{ matrix.windows }}" = "true" ]; then
+            cp "target/${{ matrix.target }}/release/time-regulator-mcp.exe" "$name/"
+          else
+            cp "target/${{ matrix.target }}/release/time-regulator-mcp" "$name/"
+          fi
+          cp LICENSE THIRD_PARTY_NOTICES.md README.md "$name/"
+          if [ "${{ matrix.windows }}" = "true" ]; then
+            7z a "$name.zip" "$name" > /dev/null
+            echo "ASSET=$name.zip" >> "$GITHUB_ENV"
+          else
+            tar -czf "$name.tar.gz" "$name"
+            echo "ASSET=$name.tar.gz" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: ${{ env.ASSET }}
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Local stdio binary for the Time Regulator MCP server. It makes no network calls and writes no logs. Verify downloads against SHA256SUMS."
