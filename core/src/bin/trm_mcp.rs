@@ -44,18 +44,18 @@ fn main() {
         match arg.as_str() {
             "--version" | "-V" => {
                 println!(
-                    "trm-mcp {} (tzdata {}, calendars {})",
+                    "time-regulator-mcp {} (tzdata {}, calendars {})",
                     env!("CARGO_PKG_VERSION"),
                     trm_core::tzdata_version(),
                     trm_core::calendars::data_version()
                 );
             }
             "--help" | "-h" => {
-                println!("trm-mcp: Time Regulator MCP server over stdio (no network, no logging).");
+                println!("time-regulator-mcp: Time Regulator MCP server over stdio (no network, no logging).");
                 println!("Run it as an MCP stdio server; it takes no options besides --version.");
             }
             _ => {
-                eprintln!("trm-mcp: unknown option. Run it with no arguments as an MCP stdio server.");
+                eprintln!("time-regulator-mcp: unknown option. Run it with no arguments as an MCP stdio server.");
                 std::process::exit(2);
             }
         }

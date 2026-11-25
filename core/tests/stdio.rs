@@ -6,7 +6,7 @@ use std::process::{Command, Stdio};
 
 /// Feed `input` to the binary on stdin, return (stdout lines parsed, raw stderr, exit ok).
 fn run(input: &[u8]) -> (Vec<Value>, String, bool) {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_trm-mcp"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_time-regulator-mcp"))
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -103,10 +103,10 @@ fn last_message_without_a_trailing_newline_is_answered() {
 
 #[test]
 fn version_flag_prints_data_versions_and_unknown_flag_fails() {
-    let o = Command::new(env!("CARGO_BIN_EXE_trm-mcp")).arg("--version").output().unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_time-regulator-mcp")).arg("--version").output().unwrap();
     let s = String::from_utf8(o.stdout).unwrap();
-    assert!(o.status.success() && s.starts_with("trm-mcp ") && s.contains("tzdata") && s.contains("calendars"), "{s}");
-    let o = Command::new(env!("CARGO_BIN_EXE_trm-mcp")).arg("--bogus").output().unwrap();
+    assert!(o.status.success() && s.starts_with("time-regulator-mcp ") && s.contains("tzdata") && s.contains("calendars"), "{s}");
+    let o = Command::new(env!("CARGO_BIN_EXE_time-regulator-mcp")).arg("--bogus").output().unwrap();
     assert_eq!(o.status.code(), Some(2));
     assert!(o.stdout.is_empty());
 }

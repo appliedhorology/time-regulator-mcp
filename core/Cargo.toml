@@ -18,7 +18,7 @@ name = "engine_eval"
 path = "src/bin/engine_eval.rs"
 
 [[bin]]
-name = "trm-mcp"
+name = "time-regulator-mcp"
 path = "src/bin/trm_mcp.rs"
 
 [[test]]
