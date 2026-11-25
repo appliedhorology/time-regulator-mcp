@@ -6,7 +6,8 @@
   "build": {
     "command": "cargo install -q worker-build && worker-build --release"
   },
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "mcp.appliedhorology.com", "custom_domain": true }],
   "preview_urls": false,
   // Logs carry the tool name, calendar or exchange, and outcome only (see LogEntry in
   // core/src/mcp.rs). Invocation logs are off because they record each request's URL
@@ -22,6 +23,4 @@
       "simple": { "limit": 600, "period": 60 }
     }
   ]
-  // Custom domains (mcp.appliedhorology.com, api.appliedhorology.com) are
-  // added at launch. Until then this deploys to workers.dev only.
 }
