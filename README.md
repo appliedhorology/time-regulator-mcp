@@ -95,56 +95,31 @@ About 600 requests a minute per client address. Over that you get HTTP 429 with 
 
 ## Run it locally
 
-The same engine and data ship as a stdio binary. It makes no network calls and writes no logs.
+The same engine and data ship as a stdio binary, `time-regulator-mcp`. It makes no network calls and writes no logs. Prebuilt binaries for Linux, macOS and Windows are attached to each GitHub release. To build it yourself:
 
 ```bash
-cargo build --release -p trm-core --bin trm-mcp
+cargo build --release -p trm-core --bin time-regulator-mcp
 ```
 
 Point a client at the file:
 
 ```json
-{ "mcpServers": { "time-regulator": { "command": "/path/to/trm-mcp" } } }
+{ "mcpServers": { "time-regulator": { "command": "/path/to/time-regulator-mcp" } } }
 ```
 
 Timezone and calendar data are compiled in, so newer data needs a rebuild.
-
-## Run locally (stdio)
-
-`trm-mcp` is the same engine, tools and data as the hosted server, run on your own
-machine over stdio. It makes no network calls, has no rate limit and writes no logs.
-`retrieved_at` comes from this machine's clock and `clock_source` is `"local-host"`.
-
-```
-cargo build --release -p trm-core --bin trm-mcp   # target/release/trm-mcp
-target/release/trm-mcp --version                  # prints the tzdata and calendar data versions
-```
-
-Point an MCP client at the binary. Most clients take a config like this:
-
-```json
-{ "mcpServers": { "time-regulator": { "command": "/path/to/trm-mcp" } } }
-```
-
-Timezone and calendar data are compiled into the binary, so a newer release of either
-needs a rebuild.
 
 ## Development
 
 ```bash
 cargo test -p trm-core --release                 # unit and protocol tests
-cargo build --release -p trm-core --bin engine_eval
-python3 tests/oracle/differential.py             # engine vs Python zoneinfo, every zone, 1970-2100
-python3 tests/oracle/differential.py --quick     # subset
-worker-build --release                           # Worker bundle (build/)
-python3 tools/build_docs.py                     # docs/index.html, built from the engine (needs the trm-mcp binary)
-# The oracle scripts rebuild engine_eval themselves and refuse a stale binary;
-# set TRM_NO_REBUILD=1 to skip the build and only check freshness.
+worker-build --release                           # Worker bundle
 
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 python3 tests/oracle/differential.py             # timezones vs Python zoneinfo
 .venv/bin/python tests/oracle/calendars_differential.py   # calendars vs reference libraries
 python3 tests/oracle/official_holidays.py        # national holidays vs official sources
+python3 tools/build_docs.py                      # docs/index.html, built from the engine (needs the local binary)
 ```
 
 Data is refreshed with `python3 tools/build_tzdata.py` and `python3 tools/export_calendars.py`, each with a `--check` or `--verify` mode. The full list of verification scripts is in `tests/oracle/`.
