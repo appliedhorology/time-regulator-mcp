@@ -3,7 +3,11 @@
 all-features = false
 
 [advisories]
-ignore = []
+ignore = [
+  # chrono is unmaintained and has no fix. It comes in through the worker crate (workers-rs),
+  # which we do not control. Our own code uses jiff. Revisit when worker drops chrono.
+  { id = "RUSTSEC-2026-0543", reason = "unmaintained, transitive through worker, no vulnerability" },
+]
 
 [licenses]
 # Every license in the dependency tree today. Anything new needs a review.
