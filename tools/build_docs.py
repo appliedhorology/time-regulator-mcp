@@ -208,7 +208,6 @@ TEMPLATE = """<!doctype html>
   <a href="#limits">Limits</a>
   <a href="#data">Data and checks</a>
   <a href="#privacy">Privacy</a>
-  <a href="#changelog">Changelog</a>
 </nav>
 <main>
 <h1>Time Regulator</h1>
@@ -293,14 +292,7 @@ TEMPLATE = """<!doctype html>
 <h2 id="privacy">Privacy</h2>
 <p>No accounts and no stored user data. The hosted server logs, for each tool call, the tool name, the calendar or exchange it resolved, and the outcome. It does not log request contents, arguments, caller timestamps or addresses. The client address is used only as a key for rate limiting and is never stored. The local binary logs nothing.</p>
 
-<h2 id="changelog">Changelog</h2>
-<table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
-<tr><td>2026-11-11</td><td>Local stdio binary <code>time-regulator-mcp</code>, same engine and data, no network.</td></tr>
-<tr><td>2026-11-01</td><td>Market-time staleness: <code>staleness</code> takes an optional <code>exchange</code> and counts only open-market time. Every tool now rejects unknown arguments. Per-client rate limiting with 429 and <code>Retry-After</code>. Minimal logging. Shorter tool descriptions. Lower cold-start CPU.</td></tr>
-<tr><td>2026-10-25</td><td>Toronto Stock Exchange and Ontario holidays. Xetra. London Stock Exchange and UK bank holidays. Euronext venues. NYSE and Nasdaq. <code>is_business_day</code>, <code>add_business_days</code>, <code>market_status</code>, <code>next_market_open</code> and <code>staleness</code>. National holidays checked against official sources. <code>now</code> and <code>convert</code> on IANA tzdata 2026e.</td></tr>
-</tbody></table>
-
-<p class="small" style="margin-top:48px">Apache-2.0 &middot; &copy; 2026 Applied Horology &middot; Designed by <a href="https://amandoti.win">amandoti.win</a></p>
+<p class="small" style="margin-top:48px">Apache-2.0 &middot; &copy; 2026 Applied Horology</p>
 </main>
 </div>
 </body>
