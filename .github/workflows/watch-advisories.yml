@@ -1,0 +1,25 @@
+name: Watch advisories
+
+# Runs the cargo-deny policy in deny.toml: RustSec advisories, licenses, bans and
+# sources. A failed run means a dependency has a known vulnerability or a new license.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Cargo.lock"
+      - "deny.toml"
+
+permissions:
+  contents: read
+
+jobs:
+  deny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo install --locked cargo-deny
+      - run: cargo deny check

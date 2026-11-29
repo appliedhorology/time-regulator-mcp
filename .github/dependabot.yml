@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Rust crates for the engine and the Worker (one workspace, one lockfile).
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      rust-minor-and-patch:
+        update-types: [minor, patch]
+
+  # Build-time Python tools. holidays and exchange_calendars change the calendar
+  # data, so an update here needs a re-export and the official-source checks.
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # pandas 3.1.0 broke the Athens and Bucharest calendars.
+      - dependency-name: pandas
+        versions: [">=3.1"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

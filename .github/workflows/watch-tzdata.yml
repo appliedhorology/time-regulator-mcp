@@ -1,0 +1,31 @@
+name: Watch tzdata
+
+# Fails when IANA publishes a timezone release newer than the one in the repo, so
+# GitHub emails a failed run. A government DST change is the case that matters.
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tzdata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare with the latest IANA release
+        run: |
+          latest=$(curl -fsS --retry 3 https://data.iana.org/time-zones/tzdb/version | tr -d '[:space:]')
+          current=$(tr -d '[:space:]' < core/data/TZDATA_VERSION)
+          echo "latest IANA release: $latest, in this repo: $current"
+          if ! echo "$latest" | grep -Eq '^[0-9]{4}[a-z]$'; then
+            echo "::error::Unexpected version string from IANA: $latest"
+            exit 1
+          fi
+          if [ "$latest" != "$current" ]; then
+            echo "::error::tzdata $latest is out. Run python3 tools/build_tzdata.py, run the tests, then redeploy."
+            exit 1
+          fi
