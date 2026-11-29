@@ -16,7 +16,7 @@ crate-type = ["cdylib"]
 [dependencies]
 trm-core = { path = "core" }
 jiff = { version = "0.2", default-features = false, features = ["std"] }
-worker = "0.8.7"
+worker = "0.9.0"
 
 [dev-dependencies]
 serde_json = "1"
