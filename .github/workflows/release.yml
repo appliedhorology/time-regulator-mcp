@@ -92,11 +92,17 @@ jobs:
         working-directory: dist
         run: sha256sum * > SHA256SUMS
 
-      - name: Create the release
+      - name: Attach the files to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --title "$GITHUB_REF_NAME" \
-            --notes "Local stdio binary for the Time Regulator MCP server. It makes no network calls and writes no logs. Verify downloads against SHA256SUMS."
+          # If the release was already created on github.com, add the files to it.
+          # Otherwise create it.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Local stdio binary for the Time Regulator MCP server. It makes no network calls and writes no logs. Verify downloads against SHA256SUMS."
+          fi
