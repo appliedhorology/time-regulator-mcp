@@ -2,4 +2,4 @@
 # Bucharest calendars in exchange_calendars, so stay on 3.0.x until that is fixed.
 pandas==3.0.6
 exchange_calendars==4.13.2
-holidays==0.107
+holidays==0.109
