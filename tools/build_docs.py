@@ -300,7 +300,7 @@ TEMPLATE = """<!doctype html>
 <tr><td>2026-10-25</td><td>Toronto Stock Exchange and Ontario holidays. Xetra. London Stock Exchange and UK bank holidays. Euronext venues. NYSE and Nasdaq. <code>is_business_day</code>, <code>add_business_days</code>, <code>market_status</code>, <code>next_market_open</code> and <code>staleness</code>. National holidays checked against official sources. <code>now</code> and <code>convert</code> on IANA tzdata 2026e.</td></tr>
 </tbody></table>
 
-<p class="small" style="margin-top:48px">Apache-2.0 &middot; &copy; 2026 Applied Horology &middot; hello [at] appliedhorology.com</p>
+<p class="small" style="margin-top:48px">Apache-2.0 &middot; &copy; 2026 Applied Horology &middot; Designed by <a href="https://amandoti.win">amandoti.win</a></p>
 </main>
 </div>
 </body>
