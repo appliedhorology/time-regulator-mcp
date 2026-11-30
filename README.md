@@ -6,6 +6,9 @@
 
 [Website](https://appliedhorology.com/time-regulator-mcp) | [Docs](https://appliedhorology.com/time-regulator-mcp/docs)
 
+[![appliedhorology/time-regulator-mcp MCP server](https://glama.ai/mcp/servers/appliedhorology/time-regulator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/appliedhorology/time-regulator-mcp)
+[![tests](https://img.shields.io/github/actions/workflow/status/appliedhorology/time-regulator-mcp/ci.yml?branch=main&label=tests)](https://github.com/appliedhorology/time-regulator-mcp/actions/workflows/ci.yml)
+
 </div>
 
 An MCP server for current time, timezone conversion, business days and market calendars. It computes every answer itself from open data, and every answer names the rule it used, the data versions, and whether the result is confirmed or projected. It does not call any third-party time, holiday or market API.
