@@ -23,6 +23,15 @@ Server address:
 https://mcp.appliedhorology.com/mcp
 ```
 
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=time-regulator&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHBsaWVkaG9yb2xvZ3kuY29tL21jcCJ9)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=time-regulator&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.appliedhorology.com%2Fmcp%22%7D)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http time-regulator https://mcp.appliedhorology.com/mcp
+```
+
 Any client that supports remote MCP servers over Streamable HTTP can use the same address with no authentication. Step-by-step instructions for each client are in the [documentation](https://appliedhorology.com/time-regulator-mcp/docs).
 
 ## Tools
@@ -108,6 +117,12 @@ Point a client at the file:
 
 ```json
 { "mcpServers": { "time-regulator": { "command": "/path/to/time-regulator-mcp" } } }
+```
+
+Or run it in Docker:
+
+```bash
+docker build -t time-regulator-mcp https://github.com/appliedhorology/time-regulator-mcp.git && docker run -i --rm time-regulator-mcp
 ```
 
 Timezone and calendar data are compiled in, so newer data needs a rebuild.
