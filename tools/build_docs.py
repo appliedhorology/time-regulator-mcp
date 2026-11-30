@@ -151,14 +151,28 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Regulator docs</title>
 <meta name="description" content="Documentation for Time Regulator, an MCP server for current time, timezones, business days and market calendars.">
+<link rel="canonical" href="https://appliedhorology.com/time-regulator-mcp/docs">
+<meta name="theme-color" content="#9b3b28">
+<meta property="og:site_name" content="Applied Horology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Regulator docs">
+<meta property="og:description" content="Documentation for Time Regulator, an MCP server for current time, timezones, business days and market calendars.">
+<meta property="og:url" content="https://appliedhorology.com/time-regulator-mcp/docs">
+<meta property="og:image" content="https://appliedhorology.com/og/time-regulator-mcp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Time Regulator MCP by Applied Horology: time you can audit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://appliedhorology.com/og/time-regulator-mcp.jpg">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  :root {{ --bg:#f6f4ef; --surface:#fff; --ink:#1b1a17; --muted:#6a665e; --line:#dcd7cb; --accent:#8a5a12; --code:#efece4; }}
+  :root {{ --bg:#fff0e8; --surface:#fff8f3; --ink:#3a0d14; --muted:#6e4a4c; --line:rgba(58,13,20,.2); --accent:#9b3b28; --code:#f8e3d8; }}
   @media (prefers-color-scheme: dark) {{
-    :root:not([data-theme="light"]) {{ --bg:#12110f; --surface:#1a1916; --ink:#efece4; --muted:#a39e92; --line:#2e2c27; --accent:#d9a24a; --code:#211f1b; }}
+    :root:not([data-theme="light"]) {{ --bg:#1c0b08; --surface:#26120d; --ink:#fff0e8; --muted:#cfaea3; --line:rgba(255,240,232,.18); --accent:#e3a291; --code:#2d1710; }}
   }}
-  :root[data-theme="dark"] {{ --bg:#12110f; --surface:#1a1916; --ink:#efece4; --muted:#a39e92; --line:#2e2c27; --accent:#d9a24a; --code:#211f1b; }}
+  :root[data-theme="dark"] {{ --bg:#1c0b08; --surface:#26120d; --ink:#fff0e8; --muted:#cfaea3; --line:rgba(255,240,232,.18); --accent:#e3a291; --code:#2d1710; }}
   * {{ box-sizing: border-box; }}
-  body {{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }}
+  body {{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }}
   a {{ color: var(--accent); }}
   code, pre {{ font: 14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace; }}
   code {{ background: var(--code); padding: 1px 5px; border-radius: 4px; }}
@@ -172,7 +186,8 @@ TEMPLATE = """<!doctype html>
   nav a:hover {{ color: var(--ink); }}
   nav .sub a {{ padding-left: 12px; font-family: ui-monospace,Menlo,monospace; font-size: 13px; }}
   main {{ padding: 28px 0 60px; min-width: 0; }}
-  h1 {{ font-size: 2rem; margin: 0 0 6px; letter-spacing: -.01em; }}
+  h1, h2, h3 {{ font-family: "Gilda Display", Georgia, serif; font-weight: 400; }}
+  h1 {{ font-size: 2.4rem; margin: 0 0 6px; letter-spacing: -.01em; }}
   h2 {{ font-size: 1.4rem; margin: 48px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }}
   h3 {{ font-size: 1.1rem; margin: 32px 0 8px; }}
   p {{ margin: 0 0 12px; }}
@@ -219,7 +234,7 @@ TEMPLATE = """<!doctype html>
 <pre><code>{hosted}</code></pre>
 <p>Claude Code:</p>
 <pre><code>claude mcp add --transport http time-regulator {hosted}</code></pre>
-<p>Cursor and other clients that read a JSON config:</p>
+<p>Clients that read a JSON config:</p>
 <pre><code>{{
   "mcpServers": {{
     "time-regulator": {{ "url": "{hosted}" }}
