@@ -80,7 +80,7 @@ The clock is the host's synced clock. It is not an atomic or sub-second referenc
 ## How it is checked
 
 - Timezones come from IANA tzdata. Holidays and sessions are exported from open-source libraries into JSON at build time and are never typed by hand.
-- Differential tests compare the engine with independent Python reference libraries (`zoneinfo`, `holidays`, `exchange_calendars`) for every date in the window, per country and exchange. They run on every change.
+- Differential tests compare the engine with independent Python reference libraries (`zoneinfo`, `holidays`, `exchange_calendars`) for every date in the window, per country and exchange. A quick subset runs on every push and the full set runs nightly.
 - The six exchanges are compared with their official published schedules.
 - National holidays for the US and 21 of the 27 EU members are compared with government, gazette or central-bank sources. Every known difference is listed with its explanation.
 - Not yet verified against an official source: Bulgaria, Estonia, Finland, Hungary, Lithuania and Portugal. Their holidays come from the open-source library only.
