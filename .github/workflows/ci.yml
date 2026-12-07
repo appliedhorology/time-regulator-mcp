@@ -80,3 +80,27 @@ jobs:
         run: python tests/oracle/official_tsx.py
       - name: National holidays vs government sources
         run: python tests/oracle/official_holidays.py
+
+  worker:
+    name: Worker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-worker-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-worker-${{ runner.os }}-
+      - run: rustup target add wasm32-unknown-unknown
+      # Run the exact build command from wrangler.jsonc, so this cannot drift from the deploy.
+      - name: Build the Worker
+        run: |
+          cmd=$(grep -o '"command": *"[^"]*"' wrangler.jsonc | cut -d'"' -f4)
+          test -n "$cmd"
+          echo "$cmd"
+          bash -ec "$cmd"
