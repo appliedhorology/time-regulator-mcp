@@ -90,8 +90,11 @@ class Oracle:
         if not self.covers(d):
             return {"error": {"code": "out_of_coverage"}}
         reason, name = self.classify(d)
+        if exchange:
+            reason = {"business_day": "trading_day", "holiday": "market_holiday"}.get(reason, reason)
+        key = "is_trading_day" if exchange else "is_business_day"
         e = {"date": d.isoformat(), "calendar": self.code, "reason": reason,
-             "is_business_day": reason == "business_day", "status": status_for(d),
+             key: reason in ("business_day", "trading_day"), "status": status_for(d),
              "weekday": d.strftime("%A")}
         if reason == "holiday" and not exchange:
             e["holiday_name"] = name

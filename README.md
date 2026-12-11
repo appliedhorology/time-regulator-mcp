@@ -42,7 +42,7 @@ Seven tools, all read-only. Each rejects arguments it does not define.
 |---|---|
 | `now` | Current time in an IANA timezone, with UTC offset, abbreviation and DST flag. |
 | `convert` | A time converted between timezones. DST gaps and overlaps are rejected with both candidates unless you choose one. |
-| `is_business_day` | Whether a date is a business day: weekends and national holidays for a country, or an exchange's calendar. |
+| `is_business_day` | Whether a date is a business day (weekends and national holidays, for a country) or a trading day (an exchange's calendar). They can differ, such as Good Friday. |
 | `add_business_days` | A date moved forward or back by a number of business days. |
 | `market_status` | Whether an exchange is open right now, with the last close and the next open. |
 | `next_market_open` | The next time an exchange opens, in local time and UTC. |

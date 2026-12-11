@@ -172,8 +172,20 @@ fn skipped_holiday_list_is_capped_but_counted() {
 
 #[test]
 fn exchanges_work_as_trading_day_calendars() {
-    assert_eq!(ibd("2026-04-03", "NYSE").unwrap()["reason"], "holiday"); // Good Friday
-    assert_eq!(ibd("2026-04-03", "US").unwrap()["reason"], "business_day"); // not a US federal holiday
+    // Good Friday: an NYSE market holiday but a US business day. The two answers use different
+    // fields so an agent never reads them as one conflicting "business day" answer.
+    let nyse = ibd("2026-04-03", "NYSE").unwrap();
+    assert_eq!((nyse["reason"].clone(), nyse["is_trading_day"].clone(), nyse["day_type"].clone()), ("market_holiday".into(), false.into(), "trading_day".into()));
+    assert!(nyse.get("is_business_day").is_none());
+    assert_eq!(nyse["holiday_name"], "Good Friday");
+    let us = ibd("2026-04-03", "US").unwrap(); // not a US federal holiday
+    assert_eq!((us["reason"].clone(), us["is_business_day"].clone(), us["day_type"].clone()), ("business_day".into(), true.into(), "business_day".into()));
+    assert!(us.get("is_trading_day").is_none());
+    assert_eq!(ibd("2026-04-02", "NYSE").unwrap()["is_trading_day"], true);
+    assert_eq!(ibd("2026-04-04", "NYSE").unwrap()["reason"], "weekend");
+    let a = add("2026-04-02", 1, "NYSE").unwrap();
+    assert_eq!(a["day_type"], "trading_day");
+    assert!(a["explain"].as_str().unwrap().contains("trading day"));
     assert_eq!(add("2026-04-02", 1, "NASDAQ").unwrap()["result_date"], "2026-04-06");
     assert_eq!(ibd("2026-04-03", "nyse").unwrap()["calendar"], "XNYS");
 }
@@ -387,7 +399,7 @@ fn euronext_venues_differ_where_euronext_publishes_differences() {
 #[test]
 fn euronext_coverage_starts_2001() {
     assert_eq!(code(ibd("2000-12-29", "XPAR")), "out_of_coverage");
-    assert_eq!(ibd("2001-01-02", "XPAR").unwrap()["is_business_day"], true);
+    assert_eq!(ibd("2001-01-02", "XPAR").unwrap()["is_trading_day"], true);
     let r = markets::next_market_open("XOSL", Some("2026-04-01T20:00:00Z"), clock()).unwrap();
     // Wednesday 1 April 2026 is Oslo's half day; Maundy Thursday and Good Friday, Easter Monday follow.
     assert_eq!(r["next_open"]["date"], "2026-04-07");

@@ -301,7 +301,7 @@ fn tool_definitions() -> Value {
         {
             "name": "is_business_day",
             "title": "Is it a business day",
-            "description": "Whether a date is a business day on a calendar: not a weekend or holiday. Calendars: US, CA, GB, any EU state by ISO code, or an exchange (NYSE, NASDAQ, Euronext, LSE, Xetra, TSX) for trading days. National holidays only: GB is England and Wales, CA is Ontario, no other regional ones. Returns the reason and holiday name. Covers 1990-2040; out-of-range dates are refused. Future dates are `projected`.",
+            "description": "Whether a date is a business day (country calendar: US, CA, GB, EU states) or a trading day (exchange: NYSE, NASDAQ, Euronext, LSE, Xetra, TSX). They differ, e.g. Good Friday. Returns is_business_day or is_trading_day, plus day_type, reason and holiday name. National holidays only (GB England and Wales, CA Ontario). Covers 1990-2040. Future dates are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -316,7 +316,7 @@ fn tool_definitions() -> Value {
         {
             "name": "add_business_days",
             "title": "Add business days",
-            "description": "Move a date by n business days on a calendar, skipping weekends and holidays and naming those skipped. The start date is not counted; n may be negative; n=0 returns the date. |n| is at most 3650 and the result must fall in 1990-2040. Calendars as in is_business_day. Results after today are `projected`.",
+            "description": "Move a date by n business days on a country calendar, or n trading days on an exchange calendar (day_type says which), skipping weekends and holidays and naming those skipped. The start date is not counted; n may be negative; n=0 returns the date. |n| is at most 3650 and the result must fall in 1990-2040. Calendars as in is_business_day. Results after today are `projected`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

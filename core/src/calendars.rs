@@ -397,9 +397,18 @@ pub fn is_business_day(date: &str, calendar: &str, clock: Timestamp) -> Result<V
     if !cal.covers(d) {
         return Err(out_of_coverage(&cal, "Date"));
     }
+    // An exchange calendar answers "does this market trade", a country calendar answers
+    // "is this a working day". They differ (Good Friday), so they get different names.
+    let trading = cal.kind == "exchange";
     let (reason, holiday, why) = match cal.day(d) {
+        Day::Open if trading => ("trading_day", None, format!("{} is a weekday and the {} market is open (not a market holiday).", day_label(d), cal.code)),
         Day::Open => ("business_day", None, format!("{} is a weekday and not a holiday on the {} calendar.", day_label(d), cal.code)),
         Day::Weekend => ("weekend", None, format!("{} falls on a weekend on the {} calendar.", day_label(d), cal.code)),
+        Day::Closed(n) if trading => (
+            "market_holiday",
+            Some(n.to_string()),
+            format!("{} is a market holiday on the {} calendar: {n}.", day_label(d), cal.code),
+        ),
         Day::Closed(n) => (
             "holiday",
             Some(n.to_string()),
@@ -414,12 +423,16 @@ pub fn is_business_day(date: &str, calendar: &str, clock: Timestamp) -> Result<V
         "calendar_requested": requested_code(calendar),
         "calendar_name": cal.name,
         "calendar_kind": cal.kind,
-        "is_business_day": reason == "business_day",
+        "day_type": if trading { "trading_day" } else { "business_day" },
         "reason": reason,
         "status": status,
         "explain": format!("{why}{} {status_note}", scope_suffix(&cal)),
         "calendar_coverage": cal.coverage_text(),
     });
+    // Exchange calendars never carry is_business_day, so an agent cannot read it next to a
+    // country's answer for the same date and see a contradiction.
+    let open = matches!(reason, "business_day" | "trading_day");
+    out[if trading { "is_trading_day" } else { "is_business_day" }] = json!(open);
     if let Some(n) = &cal.scope_note {
         out["calendar_scope"] = json!(n);
     }
@@ -439,6 +452,7 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
     if !cal.covers(start) {
         return Err(out_of_coverage(&cal, "Start date"));
     }
+    let unit = if cal.kind == "exchange" { "trading day" } else { "business day" };
     let mut cur = start;
     let mut left = n.abs();
     let mut weekend_days = 0u32;
@@ -487,7 +501,7 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
         format!("n is 0, so the date is returned unchanged.{start_note} {status_note}")
     } else {
         format!(
-            "Counted {} business day{} {dir} from {} on the {} calendar ({}), skipping {weekend_days} weekend day{} and {skipped_text}. {status_note}{start_note}",
+            "Counted {} {unit}{} {dir} from {} on the {} calendar ({}), skipping {weekend_days} weekend day{} and {skipped_text}. {status_note}{start_note}",
             n.abs(),
             if n.abs() == 1 { "" } else { "s" },
             day_label(start),
@@ -503,6 +517,7 @@ pub fn add_business_days(date: &str, n: i64, calendar: &str, clock: Timestamp) -
         "calendar_requested": requested_code(calendar),
         "calendar_name": cal.name,
         "calendar_kind": cal.kind,
+        "day_type": if cal.kind == "exchange" { "trading_day" } else { "business_day" },
         "result_date": cur.to_string(),
         "result_weekday": weekday_of(cur),
         "skipped_weekend_days": weekend_days,
