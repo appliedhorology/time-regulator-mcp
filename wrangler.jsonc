@@ -4,7 +4,7 @@
   "main": "build/worker/shim.mjs",
   "compatibility_date": "2026-08-01",
   "build": {
-    "command": "cargo install -q --locked worker-build --version =0.8.7 && worker-build --release"
+    "command": "curl -sSf https://sh.rustup.rs | sh -s -- -y -q --profile minimal --target wasm32-unknown-unknown --no-modify-path && . $HOME/.cargo/env && cargo install -q --locked worker-build --version =0.8.7 && worker-build --release"
   },
   "workers_dev": false,
   "routes": [{ "pattern": "mcp.appliedhorology.com", "custom_domain": true }],
