@@ -1,5 +1,5 @@
 # Pinned for tools/export_calendars.py. pandas 3.1.0 broke the Athens and
 # Bucharest calendars in exchange_calendars, so stay on 3.0.x until that is fixed.
 pandas==3.0.6
-exchange_calendars==4.13.2
+exchange_calendars==4.13.4
 holidays==0.107
