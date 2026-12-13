@@ -364,7 +364,7 @@ fn out_of_coverage(cal: &DayCalendar, what: &str) -> ToolError {
 /// `confirmed` only for dates up to the data generation date and up to the host clock.
 /// Everything later is computed from rules and can still change.
 pub fn status_for(latest: Date, clock: Timestamp) -> (&'static str, String) {
-    let today = clock.to_zoned(jiff::tz::TimeZone::UTC).date();
+    let today = clock.to_zoned_datetime(jiff::tz::TimeZone::UTC).date();
     let gen = data_generated();
     if latest <= today && latest <= gen {
         ("confirmed", format!("Dates up to {latest} are covered by calendar data generated on {gen}."))

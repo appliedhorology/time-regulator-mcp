@@ -98,7 +98,7 @@ pub fn safe_echo(s: &str) -> String {
 }
 
 pub(crate) fn year_of(ts: Timestamp) -> i16 {
-    ts.to_zoned(TimeZone::UTC).year()
+    ts.to_zoned_datetime(TimeZone::UTC).year()
 }
 
 pub(crate) fn fmt_civil(d: DateTime) -> String {
@@ -110,7 +110,7 @@ pub(crate) fn fmt_civil(d: DateTime) -> String {
 }
 
 pub(crate) fn fmt_utc(ts: Timestamp) -> String {
-    format!("{}Z", fmt_civil(ts.to_zoned(TimeZone::UTC).datetime()))
+    format!("{}Z", fmt_civil(ts.to_zoned_datetime(TimeZone::UTC).datetime()))
 }
 
 /// `+HH:MM`, or `+HH:MM:SS` for the few historical offsets with seconds

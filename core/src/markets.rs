@@ -107,7 +107,7 @@ fn era_at(eras: &[(Option<Date>, Hm)], d: Date) -> Hm {
 impl Exchange {
     fn at(&self, d: Date, hm: Hm) -> Timestamp {
         let wall = d.at(hm.0, hm.1, 0, 0);
-        self.zone.tz.to_zoned(wall).expect("session time in range").timestamp()
+        self.zone.tz.to_zoned_datetime(wall).expect("session time in range").timestamp()
     }
 
     /// The session on `d`, if the exchange is open that day.
