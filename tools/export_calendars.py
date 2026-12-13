@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "core" / "data" / "calendars"
 
-PINS = {"pandas": "3.0.6", "exchange_calendars": "4.13.2", "holidays": "0.107"}
+PINS = {"pandas": "3.0.6", "exchange_calendars": "4.13.4", "holidays": "0.107"}
 WINDOW_START = dt.date(1990, 1, 1)
 WINDOW_END = dt.date(2040, 12, 31)
 
