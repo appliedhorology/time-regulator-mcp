@@ -107,7 +107,7 @@ About 600 requests a minute per client address. Over that you get HTTP 429 with 
 
 ## Run it locally
 
-The same engine and data ship as a stdio binary, `time-regulator-mcp`. It makes no network calls and writes no logs. Prebuilt binaries for Linux, macOS and Windows are attached to each GitHub release. To build it yourself:
+The same engine and data ship as a stdio binary, `time-regulator-mcp`. It makes no network calls and writes no logs. Prebuilt binaries for Linux, macOS (Apple Silicon) and Windows are attached to each GitHub release. To build it yourself:
 
 ```bash
 cargo build --release -p trm-core --bin time-regulator-mcp
