@@ -105,7 +105,7 @@ fn responses_carry_audit_fields() {
     assert_eq!(r["retrieved_at"], "2026-10-25T12:00:00.000Z");
     assert_eq!(r["tzdata_version"].as_str().unwrap().len(), 5);
     let v = r["calendar_data_version"].as_str().unwrap();
-    assert!(v.starts_with("2026-12-13+") && v.len() == 19, "{v}");
+    assert!(v.starts_with("2026-12-22+") && v.len() == 19, "{v}");
     assert_eq!(r["coverage"]["calendars"], "1990-2040");
     assert_eq!(r["calendar_coverage"], "1990-01-01 to 2040-12-31");
     assert!(!r["explain"].as_str().unwrap().is_empty());
@@ -613,10 +613,10 @@ fn market_staleness_reports_both_ages_exchange_and_status() {
         assert!(r.get(k).is_some(), "missing {k}");
     }
     assert!(r.get("age_seconds").is_none(), "market mode has no ambiguous age_seconds");
-    // Dates up to the calendar generation date (2026-12-13) and the clock are confirmed.
+    // Dates up to the calendar generation date (2026-12-22) and the clock are confirmed.
     assert_eq!(r["status"], "confirmed");
     // Later dates are projected.
-    assert_eq!(mkt("2026-12-14T21:00:00Z", "1h", "NYSE", "2026-12-16T15:30:00Z")["status"], "projected");
+    assert_eq!(mkt("2026-12-23T21:00:00Z", "1h", "NYSE", "2026-12-28T15:30:00Z")["status"], "projected");
     // Wall mode is unchanged and says so.
     let w = staleness("2026-10-21T15:00:00Z", "1d", ts("2026-10-22T15:00:00Z")).unwrap();
     assert_eq!(w["measured_in"], "wall_time");

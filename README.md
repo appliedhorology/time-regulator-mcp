@@ -62,7 +62,7 @@ A shortened reply from `market_status` for the NYSE:
     "opens_at_local": "2026-11-10T09:30:00-05:00",
     "closes_at_local": "2026-11-10T16:00:00-05:00"
   },
-  "calendar_data_version": "2026-12-13+6547405d",
+  "calendar_data_version": "2026-12-22+cb01641a",
   "tzdata_version": "2026f",
   "status": "projected"
 }
