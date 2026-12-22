@@ -575,7 +575,7 @@ dependencies = [
 
 [[package]]
 name = "time-regulator-mcp"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "jiff",
  "serde_json",
@@ -604,7 +604,7 @@ dependencies = [
 
 [[package]]
 name = "trm-core"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64",
  "jiff",
